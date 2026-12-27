@@ -12,10 +12,11 @@ function voiceTitle(){
   if(winterOn){
     document.documentElement.classList.add('snow');
     $('#station').hidden=true;
-    $('.signal').innerHTML='<i></i> 第一教学馆 <b>/</b> 考完见';
+    const place=['第一教学馆','中心食堂','伯川 101','凌水西门','凌水广播站'][Number(winter)-1];
+    $('.signal').innerHTML='<i></i> '+place+' <b>/</b> 考完见';
     $('#launch span').textContent='进入冬季篇';
     document.title='凌水 · 晚点名 | 考完见';
-    $('#desc').textContent='考完见  /  '+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后'][Number(winter)-1]+'　·　冬季篇普通话，原作可切换频道';
+    $('#desc').textContent='考完见  /  '+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后'][Number(winter)-1]+'　·　普通话配音，中文字幕';
     return;
   }
   document.title = '凌水 · 晚点名  |  '+(locales[lang.value] || '在线游玩');
@@ -163,11 +164,28 @@ document.addEventListener('pointerlockchange',()=>{
   refreshControls();
 });
 window.addEventListener('resize',refreshControls);
+// Godot pauses on canvas blur. Keep focus on the game while the user clicks
+// either overlay control, including after a download outlasts user activation.
+$('#lock').addEventListener('mousedown', e=>e.preventDefault());
+const rawLock=canvas.requestPointerLock?.bind(canvas);
+if(rawLock){
+  // The engine also requests capture after timers and scene changes. Defer
+  // those requests to a real click when the browser requires a fresh gesture.
+  canvas.requestPointerLock=(...args)=>{
+    if(document.pointerLockElement===canvas)return;
+    if(navigator.userActivation && !navigator.userActivation.isActive){
+      refreshControls();return;
+    }
+    try{
+      return Promise.resolve(rawLock(...args)).catch(()=>refreshControls());
+    }catch{refreshControls()}
+  };
+}
 $('#pause').onclick=pauseGame;
 $('#resume').onclick=()=>{
   canvas.focus();
   try{
-    Promise.resolve(canvas.requestPointerLock()).catch(()=>{if(game==='play')pauseGame()});
+    Promise.resolve(rawLock()).catch(()=>{if(game==='play')pauseGame()});
   }catch{pauseGame()}
 };
 canvas.addEventListener('contextmenu', e=>e.preventDefault());
@@ -193,8 +211,16 @@ launch.onclick=async()=>{
     }
     $('.buttons').hidden=true;$('.loader').hidden=false;
     $('#info').textContent=winterOn?'WASD 移动，E 互动，X 自动引路。按 Esc 暂停。':'按 K 进入冬季篇，按 L 切换广播，按 Esc 暂停。';
-    const res=await fetchBytes('maps.json?v=__MANIFEST__',request.signal);
-    manifest=JSON.parse(new TextDecoder().decode(res));
+    for(let attempt=0;attempt<4;attempt++){
+      try{
+        const res=await fetchBytes('maps.json?v=__MANIFEST__',request.signal);
+        manifest=JSON.parse(new TextDecoder().decode(res));
+        break;
+      }catch(e){
+        if(attempt===3||request.signal.aborted)throw e;
+        await delay(500*2**attempt);
+      }
+    }
     const args=['--main-pack','Lingshui.pck'];
     if(winterOn||Object.hasOwn(locales,lang.value))args.push('--');
     if(Object.hasOwn(locales,lang.value))args.push('--voice='+lang.value);
