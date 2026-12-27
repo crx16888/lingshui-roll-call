@@ -13,3 +13,5 @@ python3 verification/winter_qa.py --godot "$GODOT_BIN" --import
 - 默认运行上述两组。加 `--trace` 可查看每步任务。每组结尾应出现 `QA-END` 与 `failed 0`，进程退出码应为 0。
 
 两个套件均用安静模式或剧情中的只收听选项。测试不评估战斗难度、真实帧率或美术质量。选项测试会在空白临时目录读写专用存档，结束后清理。启动器隔离 HOME、CFFIXED_USER_HOME 和 XDG 目录。脚本在进入游戏前再次检查 Godot 的用户目录和存档路径，发现未隔离或已有存档就退出。
+
+发行包可另用 Godot 参数 `--headless -- --winter-checks` 运行 166 项检查，包含摄影展实际行走、交替落脚、暂停、选片表情恢复、旧存档和语音分析数据。

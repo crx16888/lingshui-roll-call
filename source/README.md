@@ -1,10 +1,10 @@
 # 凌水 · 晚点名　开发者入口
 
-这是 0.8.0 公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.8.0)。
+这是 0.9.0 公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.9.0)。
 
 - [项目背景、设计决定和续做任务](CONTEXT.md)
 - [地图覆盖与场景来源](ASSETS.md) · [建模与烘焙流程](pipeline/BUILD.md) · [许可清单](licenses/署名与许可.txt)
-- [验证范围和已知问题](TESTING.md) · [0.8 检验记录](verification/release-0.8.json) · [旧版记录](verification/release-0.2.json)
+- [验证范围和已知问题](TESTING.md) · [0.9 检验记录](verification/release-0.9.json) · [旧版记录](verification/release-0.2.json)
 
 ## 冬季篇《考完见》
 
@@ -12,7 +12,7 @@
 
 ## 最快启动
 
-使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/GodotProject-0.8.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
+使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.9.0/GodotProject-0.9.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
 
 从 GitHub 获取源码时，请使用 [完整 main 分支 ZIP](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 或下面的命令。首次打开编辑器前，运行随附脚本，从同一份仓库的 `docs/play/data/` 还原 21 个完整地图文件。该步骤使用 Python 3.9 及以上版本的标准库，仅在本机读取文件。项目与网页版共用同一份大型场景数据。
 

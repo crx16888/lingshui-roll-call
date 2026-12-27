@@ -182,7 +182,7 @@ func play(h,w):
   h.word(s,800,719,25,Color(WHITE,a),h.bold,1)
 func pin(h,w,d):
  var g=h.g
- var mark=w.b.marks[w.goal]
+ var mark=w.stroll.pin(w)
  var q=w.b.world_point(w.nav.hint,.55)
  var indirect=w.nav.hint.distance_to(w.nav.target)>2.45
  if not indirect:q=Vector3(mark.x,maxf(.84,mark.y+.22),mark.z)

@@ -1,6 +1,8 @@
 """Bake seven original articulated characters and the seated classroom outfit."""
 from sculpt import *
-from portrait import head,hair,accessory
+from portrait import accessory
+from locks import hair
+from features import head
 from winter_clothes import clothes
 def avatar(i):
  random.seed(934+i)

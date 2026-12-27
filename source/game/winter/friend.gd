@@ -1,5 +1,16 @@
 extends Node3D
 var parts={}
+var gait=preload("res://winter/gait.gd").new()
+var speech=Vector2.ZERO
+var expression=0
+var question=false
+var expression_value=Vector3.ZERO
+var lip_curve=.0
+var blink_time=1.28
+var blink_count=0
+var blink_clock=.0
+var dart=Vector2.ZERO
+var fixation=.1
 var peer=0
 var seated=false
 var posing=false
@@ -7,7 +18,6 @@ var wave=false
 var relaxed=false
 var height=.0
 var elapsed=.0
-var step=.0
 var frozen=false
 var physiognomy:ShaderMaterial
 var hair:ShaderMaterial
@@ -46,7 +56,7 @@ func setup(models,id:int,sitting=false):
  joint("hair","face",Vector3.ZERO)
  parts.hair.material_override=hair
  if parts.has("locks"):
-  joint("locks","coat",Vector3(0,.633 if id in [0,5,6] else .65,-.018))
+  joint("locks","face",Vector3.ZERO)
   parts.locks.material_override=hair
  for j in [-1,1]:
   var s=str(j)
@@ -61,12 +71,12 @@ func setup(models,id:int,sitting=false):
  models.contact(self,Vector3(0,.015,-.146 if seated else -.04),Vector2(.82,.79),.58)
  phase=peer*2.178+1.27
  elapsed=1.5*peer
+ blink_time+=fmod(phase*.683,2.18)
  tick(.1,position+Vector3(0,1.4,-1.))
  return self
 func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  if frozen:return
  elapsed+=dt
- step+=speed*dt*2.6
  var t=elapsed
  var breath=sin(t*2.78)
  var turn=sin(t*.47+phase)*.63+.37*sin(t*.86+phase)
@@ -80,8 +90,9 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  var q=to_local(at)-Vector3.UP*(height+.64)
  var glance=-atan2(q.x,-q.z)
  if absf(glance)>2.1 or q.length()>10.:glance=sin(t*.6)*.26
- var yaw=clampf(glance*attention+.081*turn+sin(t*.86)*.019,-.93,.93)
- var tilt=clampf(atan2(q.y,Vector2(q.x,q.z).length()),-.165,.17)
+ var tracking=attention*(1.-.75*smoothstep(.1,1.2,speed))
+ var yaw=clampf(glance*tracking+.081*turn+sin(t*.86)*.019,-.93,.93)
+ var tilt=clampf(atan2(q.y,Vector2(q.x,q.z).length()),-.165,.17)*tracking
  var smile=clampf(sin(t*.86+phase)*.31+.49+mood*.24,0.,1.)
  var sway=sin(t*1.26)*.025
  var slant=.043*signum+.013*turn if woman else 0.
@@ -91,23 +102,43 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
   parts.hem.rotation=Vector3(.012+.018*wind*sin(t*1.9),-parts.coat.rotation.y*.55+.025*wind*sin(t*1.1),-parts.coat.rotation.z*.66+.017*sin(t*1.7)*wind)
  var f=parts.face
  f.rotation=f.rotation.lerp(Vector3(tilt*.77+nod+breath*.012+.019,yaw*.69,.041*smile-.02+slant*.42+.021*sin(t*1.68+phase)),1.-exp(-dt*8.1))
- var blink=1.-smoothstep(.014,.109,absf(fmod(t,3.23+.16*peer)-1.277))
- if turn>.4:blink=maxf(blink,1.-smoothstep(.008,.095,absf(fmod(t,3.23+.16*peer)-1.62)))
- var dart=Vector2(.46*sin(floor(t*.84)*8.+phase),.43*cos(floor(t*.74)+phase))
- var follow=Vector2(clampf(glance-yaw*.77,-.52,.52),-tilt)
- gaze=gaze.lerp(follow+dart*(.23 if posing else .47),1.-exp(-dt*18.))
- physiognomy.set_shader_parameter("glance",gaze)
- physiognomy.set_shader_parameter("detail",1. if peer in [0,5,6] else .55)
- lips=lerpf(lips,absf(sin(t*17.2)*cos(t*7.84)) if speaking else 0.,1.-exp(-dt*24.))
+ var intent=Vector3(.07+.17*smile,.049*sin(t*.92+phase),.03)
+ if speaking:intent=Vector3(.24+.27*pulse,.59 if question else .16+.18*turn,.12)
+ elif speed>.08:intent=Vector3(.02,.05,.19)
+ elif posing:
+  intent=[Vector3(-.072+.105*smile,.03,.0),Vector3(.85,.18,.13),Vector3(-.435,-.34,.41),Vector3(1.,.23,.46)][expression]
+ expression_value=expression_value.lerp(intent,1.-exp(-dt*9.6))
+ var face_look=expression_value
+ # Asymmetric close, hold, then relax. Each actor has a different blink cycle.
+ blink_clock+=dt
+ var blink=smoothstep(.0,.068,blink_clock-blink_time)*(1.-smoothstep(.095,.218,blink_clock-blink_time))
+ if blink_clock>blink_time+.224:
+  blink_clock=.0;blink_count+=1
+  blink_time=.14 if (blink_count+peer)%6==0 else 2.86+1.25*sin(phase+blink_count*4.57)
+ fixation-=dt
+ if fixation<0.:
+  fixation=.48+.835*absf(sin(t*2.16+phase))
+  dart=Vector2(sin(t*5.147+phase)*.066,cos(t*3.41+phase)*.047)
+ var local_eye=f.to_local(at)-Vector3(0.,.006,-.074)
+ var eye_aim=Vector2(atan2(local_eye.x,-local_eye.z),atan2(local_eye.y,Vector2(local_eye.x,local_eye.z).length()))
+ var follow=eye_aim.clamp(Vector2(-.32,-.18),Vector2(.32,.18))*tracking
+ if absf(eye_aim.x)>1.47 or q.length()>10.:follow=Vector2.ZERO
+ if posing and expression==2:follow+=Vector2(.175,-.103)
+ gaze=gaze.lerp(follow+dart*(.42 if posing else 1.),1.-exp(-dt*24.))
+ var mouth=speech.x if speaking else .64 if posing and expression==3 else .0
+ lips=lerpf(lips,mouth,1.-exp(-dt*36.))
+ lip_curve=lerpf(lip_curve,speech.y if speaking else .0,1.-exp(-dt*22.))
  physiognomy.set_shader_parameter("blink",0. if posing else blink)
+ physiognomy.set_shader_parameter("glance",gaze)
+ physiognomy.set_shader_parameter("detail",1. if peer in [0,5,6] else .0)
  physiognomy.set_shader_parameter("breath",lips)
- physiognomy.set_shader_parameter("smile",.62+.24*smile if posing else smile*.61)
+ physiognomy.set_shader_parameter("smile",face_look.x)
+ physiognomy.set_shader_parameter("brow",face_look.y)
+ physiognomy.set_shader_parameter("focus",face_look.z)
+ physiognomy.set_shader_parameter("round_lips",lip_curve)
  hair.set_shader_parameter("drape",f.basis.inverse()*Basis.from_scale(f.scale))
  hair.set_shader_parameter("sway",-.012*yaw+.005*sin(t*1.36))
  hair.set_shader_parameter("air",wind)
- if parts.has("locks"):
-  parts.locks.rotation.y=f.rotation.y*.72
-  parts.locks.rotation.z=f.rotation.z*.72
  for j in [-1,1]:
   var s=str(j)
   var arm=parts["arm"+s]
@@ -133,7 +164,7 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
     fore.rotation.x=.47
     fore.rotation.z=.04*j
     fore.rotation.y=.11*j
-   if not lead and peer==6 and gesture==0 and speed<.01:
+   if not lead and peer==6 and gesture==0:
     arm.rotation.x+=.3;fore.rotation=Vector3(1.44,1.15*j,-.3*j)
    if not lead and peer==5 and gesture==0:
     arm.rotation.x-=.02;arm.rotation.z+=.012*j;fore.rotation.z-=.046*j
@@ -145,9 +176,8 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
    arm.rotation=Vector3(1.2,.528*j,.717*j) if peer==0 else Vector3(1.162,.575*j,.725*j)
    fore.rotation=Vector3(.585,1.739*j,.441*j) if peer==0 else Vector3(.566,1.803*j,.464*j)
   if not seated:
-   var walk=clampf(speed*.37,0.,1.)*sin(step)*j
-   parts["leg"+s].rotation.x=walk*(.18 if parts.has("hem") else .51)
-   parts["shin"+s].rotation.x=minf(.0,walk*.47)
+   parts["leg"+s].rotation.x=0.
+   parts["shin"+s].rotation.x=0.
    if woman:
     var leg=parts["leg"+s];var calf=parts["shin"+s]
     var loose=j!=int(signum)
@@ -162,4 +192,4 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
     else:
      leg.rotation.x-=.025;calf.rotation.x+=.025
      leg.position.z=.028
-   arm.rotation.x-=walk*.42
+ gait.apply(self,dt,speed)

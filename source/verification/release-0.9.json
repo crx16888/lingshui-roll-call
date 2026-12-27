@@ -1,0 +1,46 @@
+{
+  "version": "0.9.0",
+  "engine": "Godot 4.8",
+  "preview": true,
+  "main": 5,
+  "short": 8,
+  "notes": 21,
+  "verification": {
+    "choices": 731,
+    "save_reloads_included": 25,
+    "walking": 264,
+    "packaged_winter": 166,
+    "original_game": 82,
+    "original_voice_macos": 55,
+    "failed": 0,
+    "combat_probes": "scripted aim and damage guard; not a difficulty benchmark",
+    "desktop": [
+      "macOS arm64",
+      "macOS x64 via Rosetta",
+      "Windows x64 via Wine headless",
+      "Linux x64 via QEMU headless"
+    ],
+    "web": "Desktop Chrome WebGL. W1 through W7 chapter entry, W1 study, W7 expression key, invitation, three photo downloads and summary",
+    "linux_retest": "First base-game run logged resources in use at exit. Clean rerun of both suites with verbose logging and a longer frame limit."
+  },
+  "audio": {
+    "winter_language": "zh-CN",
+    "spoken_lines": 22,
+    "partially_subtitled_only": true,
+    "jaw_guides": 15
+  },
+  "desktop_files": {
+    "Lingshui-0.9.0-Windows-x64.zip": {
+      "bytes": 266138232,
+      "sha256": "00383d643bc4e8aef310b427df85bbe1a0dc9398f9e20dfa936734d1da4e1bf8"
+    },
+    "Lingshui-0.9.0-macOS-Universal.zip": {
+      "bytes": 286305227,
+      "sha256": "7b6f114b1544a68ca9c3d60b59bdf8c2d34ae5b50cda28b34cce22c2496d2709"
+    },
+    "Lingshui-0.9.0-Linux-x64.zip": {
+      "bytes": 258999413,
+      "sha256": "f843df604a693cbf99271f43d91433594164d5b261fd3979da718d37bfa6f248"
+    }
+  }
+}

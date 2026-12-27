@@ -3,6 +3,8 @@ const S=preload("res://winter/story.gd")
 const STORY=preload("res://winter/director.gd")
 const SAVE="user://winter_06.cfg"
 const SCENES=["hall","dining","cafe","street","studio","autumn","sea","gallery"]
+var stroll=preload("res://winter/promenade.gd").new()
+var dubbed=""
 var exhibit=preload("res://winter/exhibit.gd").new()
 var painter=preload("res://winter/ink.gd").new()
 var radio=preload("res://winter/radio.gd").new()
@@ -82,6 +84,11 @@ func read_saves(data):
   for id in ["study","invite","message","mistake","reply","channel","note","drink","side","paper","inscription","walk","tide","ocean","take0","take1","take2","partner"]:
    var item=choices.get(id)
    if item is int and item>=0 and item<=(3 if id=="drink" else 2):flags[id]=item
+  # The original gallery saves have poses only. A missing face defaults
+  # to the neutral expression when the corresponding portrait opens.
+  for id in ["face0","face1","face2"]:
+   var face=choices.get(id)
+   if face is int and face>=0 and face<exhibit.FACES.size():flags[id]=face
   for id in ["dry","egg","fresh"]:
    if choices.get(id) is bool:flags[id]=choices[id]
   for id in ["chess","audio","draw","unfinished"]:
@@ -96,13 +103,16 @@ func read_saves(data):
   var cap=S.LONG[i].size() if i<5 else S.SHORT[i-5].size()
   if entries is Dictionary and entries.get(id) is int and entries[id]>=0 and entries[id]<cap:saved[id]=entries[id]
   if finished is Dictionary and finished.get(id) is bool and finished[id]:done[id]=true
-func store_game():
- if g.auto_test:return
+func save_data():
  var f=ConfigFile.new()
  f.set_value("winter","choices",flags)
  f.set_value("winter","steps",saved)
  f.set_value("winter","complete",done)
  f.set_value("winter","peace",quiet)
+ return f
+func store_game():
+ if g.auto_test:return
+ var f=save_data()
  var dest=SAVE+".tmp"
  var err=f.save(dest)
  if err==OK:err=DirAccess.rename_absolute(ProjectSettings.globalize_path(dest),ProjectSettings.globalize_path(SAVE))
@@ -148,6 +158,7 @@ func clear_fight():
  g.health=100.;g.pending_sounds.clear()
  fight=false;armed=false
 func mount(n):
+ stroll.clear()
  exhibit.leave()
  if b:
   b.visible=false;b.queue_free()
@@ -307,6 +318,7 @@ func task():
   count=10.;radio.say("zhao5");look(b.marks.self+Vector3.UP*1.34)
  if key in ["replay","number","pod","align","battery","tripod"]:
   radio.say({"replay":"studio0","number":"zhao2","pod":"studio3","align":"studio4","battery":"zhao4","tripod":"studio6"}[key])
+ stroll.begin(self)
  saved[str(slot)]=idx
  store_game()
 func next(skip_count=1):
@@ -323,6 +335,7 @@ func reveal():
  var glass=b.get_node_or_null("HallFrost")
  if glass:glass.material_override.set_shader_parameter("trace",1.)
 func dialogue(id,who,words,choices=["继续"],vo="",tag=""):
+ dubbed=vo
  by=who;line=words;branch=id;prompt=choices;special=tag
  if vo!="":
   radio.say(vo)
@@ -339,6 +352,8 @@ func interact():
   else:toast("靠近标记再互动　 ·　 "+guide_label()+" 自动走过去",1.9)
   return
  nav.follow=false;g.velocity3=Vector3.ZERO;g.clear_buttons()
+ stroll.arrive(self)
+ for actor in actors.values():actor.gait.reset(actor)
  if lvl==7:exhibit.start(self)
  else:STORY.start(self,key)
 func use_hand():
@@ -602,11 +617,20 @@ func frame(dt):
  book.tick(self)
  hand.dialogue=ui=="talk"
  hand.tick(dt,g.player_speed if ui=="" else .0)
+ stroll.tick(self,dt)
+ var speaker={"林夏":"lin","小舟":"zhou","赵原":"zhao","沈弦":"shen","许棠":"tang"}.get(by,"")
  for k in actors:
   var a=actors[k]
   if a.visible:
-   var talking=(k==radio.who and radio.voice.playing) or (ui=="talk" and ui_time<minf(4.5,line.length()*.125) and by in ["林夏","小舟","赵原","沈弦","许棠"] and k=={"林夏":"lin","小舟":"zhou","赵原":"zhao","沈弦":"shen","许棠":"tang"}.get(by))
-   a.tick(dt,g.camera.position,talking)
+   var id="lin" if k=="date" else k
+   var voiced=id==radio.who and radio.voice.playing
+   var subtitles=ui=="talk" and id==speaker and dubbed=="" and ui_time*7.36<line.length()
+   a.speech=radio.articulation() if voiced else radio.subtitle(line,ui_time) if subtitles else Vector2.ZERO
+   a.question=subtitles and "？" in line
+   a.tick(dt,g.camera.position,voiced or subtitles,stroll.speed(k))
+   if a.gait.footfall!=0 and ui=="" and g.camera.position.distance_squared_to(a.position)<72.:
+    var clip="step"+str((a.peer+1+a.gait.footfall)%3)
+    g.sound.at(clip,a.position,-27.+5.*a.gait.impact,1.03+.026*a.gait.footfall+.014*a.peer)
  weather.tick(b,g.position3,dt)
  var values={"pain":g.ouch,"critical":1. if g.health<31. else .0,"healing":g.heal_fx,"storm":.12 if night and not weather.indoor else 0.,"menu":0.,"veil":.0,"fl":0.}
  for k in values:g.screen_shader.set_shader_parameter(k,values[k])

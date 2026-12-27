@@ -18,6 +18,8 @@ var selected=0
 var final=false
 var mode=0
 var gesture=0
+var expression=0
+const FACES=["自然","浅笑","思索","开怀"]
 var pending=false
 var orbit=.0
 var target=.0
@@ -33,6 +35,7 @@ func mount(w):
   a.wind=.76
  w.friend(3,"self_photo","self").visible=false
 func prepare(w):
+ for k in PEOPLE:w.actors[k].expression=0
  if w.idx==4:
   for k in PEOPLE:
    var a=w.actors[k]
@@ -89,6 +92,7 @@ func answer(w,k,i):
   w.dialogue("date_yes",NAMES[i],TREAT[i],["把最后一张留给我们"])
  elif k=="date_yes":w.next()
 func open(w,is_final):
+ expression=1 if is_final else int(w.flags.get("face"+str(selected),0))%4
  final=is_final;mode=1 if final else 0
  w.pair=final;w.solo=not final;w.taken=true;w.image_saved=false;w.fade=0.
  w.panel("album")
@@ -109,8 +113,8 @@ func compose(w):
  var group=mode==2
  var pair=mode==1
  var h=a.scale.y
- var height=[.924,1.315,1.504][w.lens]*h
- var distance=[3.48,2.24,1.14][w.lens]
+ var height=[.924,1.315,1.512][w.lens]*h
+ var distance=[3.48,2.24,.926][w.lens]
  var angle=[35.,32.,27.][w.lens]
  var elevation=[1.158,1.46,1.562][w.lens]*h
  if group or pair:
@@ -138,6 +142,7 @@ func compose(w):
    face-=orbit
    yaw0=[.30,-.24,.36][selected]
   person.rotation.y=face+yaw0
+  person.expression=expression if k==name_key else 1 if pair else 0
   person.gesture=gesture if k==name_key else 0
   person.attention=.35 if gesture==1 else .97
   person.tick(.24 if w.ui_time<.09 else .0,pt)
@@ -152,6 +157,7 @@ func handle(w,k):
  if k==KEY_Q or k==KEY_E:
   target=clampf(target+(.134 if k==KEY_E else -.134),-1.19 if final else -3.14,1.19 if final else 3.14)
  elif k==KEY_F:action(w,"lens")
+ elif k==KEY_Y:action(w,"feeling")
  elif k==KEY_T:action(w,"stance")
  elif k==KEY_J:w.choose("save")
  elif k==KEY_C:action(w,"center")
@@ -163,6 +169,7 @@ func action(w,id):
  if pending or w.g.gallery.writing:return
  match id:
   "lens":w.lens=(w.lens+1)%3
+  "feeling":expression=(expression+1)%4
   "stance":gesture=(gesture+1)%3
   "center":target=.0;orbit=.0
   "model":
@@ -197,6 +204,7 @@ func develop(w):
  accept(w)
 func accept(w):
  w.fx("snap",-7.);w.flash=.24
+ w.flags["face"+str(selected)]=expression
  w.flags["take"+str(selected)]=gesture
  for k in PEOPLE:w.actors[k].visible=true;w.actors[k].attention=1.
  w.next()
@@ -221,12 +229,13 @@ func proof(h,w,u):
 func hud(h,w,u):
  u.frame(h,42,40,1516,822,28.)
  h.word(("最后一张" if final else "第 %02d 幅   /   "%(selected+1)+TITLE[selected]),78,88,24,u.WHITE,h.bold,0,4)
- h.word("Q / E  环绕     C  回正     F  焦距     T  姿势     J  存照片",1516,88,18,u.WHITE,h.bold,2,4)
+ h.word("Q / E  环绕     C  回正     F  焦距     T  姿势     Y  表情     J  存照片",1516,88,18,u.WHITE,h.bold,2,4)
  h.word("全员" if mode==2 else NAMES[selected]+"    /    "+ROLE[selected],78,739,20,u.WHITE,h.bold,0,4)
  var opts=[["save","保存 PNG"],["lens","镜头  /  "+["全身","中景","特写"][w.lens]],["stance","姿势  /  "+["自然","抬手","迎风"][gesture]],["center","机位回正"]]
  if final:
   opts[3]=["model","换人  /  "+NAMES[(selected+1)%3]]
   opts.append(["type",["双人照","四人合照","单人照"][mode]])
+ opts.insert(3,["feeling","表情  /  "+FACES[expression]])
  opts.append(["print","完成番外" if final else "选入摄影展"])
  var gap=1434./opts.size()
  for i in opts.size():

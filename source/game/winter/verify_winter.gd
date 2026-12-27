@@ -21,6 +21,108 @@ func walk():
   w.frame(1./30.)
  g.wish=Vector2.ZERO;g.sprint_input=false
  expect(w.nav.close(w),"walk "+w.key)
+# Test the same per-frame path and actor code used while exploring. The
+# player stays still here so changes to the person cannot be camera bob.
+func approach(k):
+ var a=w.actors[k]
+ var mark=w.b.marks[k]
+ var start=a.position
+ var peak=.0
+ var facing=true
+ var contacts=[]
+ var walking=false
+ var clear=true
+ var alternating=true
+ for i in 104:
+  var prev=a.position
+  w.frame(1./30.)
+  var d=a.position-prev
+  var speed=d.length()*30.
+  peak=maxf(peak,speed)
+  if speed>.88 and d.normalized().dot(-a.basis.z.normalized())<.77:facing=false
+  clear=clear and w.b.available(w.b.xz(a.position))
+  if a.gait.weight>.62 and absf(a.parts.leg1.rotation.x-a.parts["leg-1"].rotation.x)>.19:walking=true
+  var foot=a.gait.footfall
+  if foot!=0:
+   if not contacts.is_empty() and contacts.back()==foot:alternating=false
+   contacts.append(foot)
+  if i==16 and k=="lin":
+   var frozen=a.position
+   var cycle=a.gait.phase
+   press(KEY_ESCAPE);w.frame(.31)
+   expect(w.ui=="pause" and a.position==frozen and a.gait.phase==cycle,"pause mid-stride")
+   press(KEY_ESCAPE)
+ expect(start.distance_to(a.position)>.71 and peak>1. and peak<1.32,"approach "+k)
+ expect(clear and facing,"path and facing "+k)
+ expect(walking and alternating and 1 in contacts and -1 in contacts,"alternating steps "+k)
+ expect(a.position.distance_to(mark)<.02 and a.gait.weight<.03,"stop on mark "+k)
+ expect(w.b.marks[k]==mark and w.nav.target==w.b.xz(mark),"fixed destination "+k)
+ print("WINTER walk ",k," metres=",snappedf(start.distance_to(a.position),.01)," peak=",snappedf(peak,.01)," contacts=",contacts)
+func gather():
+ var cast=w.exhibit.PEOPLE
+ var start={}
+ for k in cast:start[k]=w.actors[k].position
+ var separated=true
+ for frame in 59:
+  w.frame(1./30.)
+  for i in 3:
+   var a=w.actors[cast[i]]
+   var other=w.actors[cast[(i+1)%3]]
+   if a.position.distance_to(other.position)<.56:separated=false
+ for k in cast:expect(start[k].distance_to(w.actors[k].position)>.61,"towards group "+k)
+ expect(separated and w.goal=="tripod","independent approaches to tripod")
+func expressions():
+ var before=w.exhibit.expression
+ var subject=w.exhibit.selected
+ var pose=w.exhibit.gesture
+ for n in 4:
+  press(KEY_Y);w.frame(.05)
+  var face=w.actors[w.exhibit.PEOPLE[subject]].expression
+  expect(face==w.exhibit.expression and face==(before+n+1)%4,"expression "+str(n)+" subject "+str(subject))
+ expect(w.ui=="album" and w.exhibit.selected==subject and w.exhibit.gesture==pose,"expression preserves portrait")
+func mouth():
+ var clip=load("res://winter/mix/lin0.ogg")
+ var lo=Vector2.ONE
+ var hi=Vector2(0.,-1.)
+ var bounded=true
+ var changes=0
+ var prev=Vector2.ZERO
+ for i in ceili(clip.get_length()*60.):
+  var p=w.radio.mouth_at("lin0",i/60.)
+  bounded=bounded and p.is_finite() and p.x>=.0 and p.x<=1. and absf(p.y)<=1.
+  lo=lo.min(p);hi=hi.max(p)
+  if prev.distance_to(p)>.015:changes+=1
+  prev=p
+ expect(bounded,"lin0 mouth range")
+ expect(w.radio.mouth_at("lin0",-.1)==Vector2.ZERO and w.radio.mouth_at("lin0",clip.get_length()+1.)==Vector2.ZERO,"silent beyond lin0")
+ expect(hi.x-lo.x>.18 and changes>16,"lin0 speech and rests")
+ expect(hi.y-lo.y>.08,"lin0 lip rounding")
+ print("WINTER lin0 range ",lo," to ",hi," changes=",changes)
+func saved_faces():
+ # Use the production serializer without touching user:// or profile files.
+ var data=ConfigFile.new()
+ var text=w.save_data().encode_to_text()
+ expect(data.parse(text)==OK,"parse gallery save")
+ w.flags.clear();w.saved.clear();w.done.clear()
+ w.read_saves(data)
+ expect(w.flags.get("face0")==1 and w.flags.get("face1")==2 and w.flags.get("face2")==3,"three saved expressions")
+ w.begin(12,true)
+ w.nav.nearby(w);press(KEY_E);press(KEY_1)
+ expect(w.ui=="album" and w.exhibit.expression==1 and w.actors.lin.expression==1,"replay saved expression")
+func resume_gallery():
+ # Recreate a 0.8 mid-visit save in memory. There are no expression fields.
+ var prior=ConfigFile.new()
+ prior.set_value("winter","steps",{"12":2})
+ prior.set_value("winter","choices",{"take0":1,"take1":2,"ocean":0})
+ prior.set_value("winter","complete",{"11":true})
+ w.flags.clear();w.saved.clear();w.done.clear()
+ w.read_saves(prior)
+ w.hub();press(KEY_7)
+ expect(w.idx==2 and w.goal=="tang" and w.done.get("11",false),"legacy checkpoint")
+ expect(w.flags.get("take0")==1 and w.flags.get("take1")==2,"legacy poses")
+ w.nav.nearby(w);press(KEY_E);press(KEY_1)
+ expect(w.ui=="album" and w.exhibit.selected==2 and w.exhibit.expression==0,"legacy portrait defaults to neutral")
+ expect(w.actors.tang.position==w.b.marks.tang,"early arrival mark")
 func prepare(game):
  g=game
  seed(6161)
@@ -32,10 +134,11 @@ func prepare(game):
  w=g.winter
  expect(w.ui=="hub","title")
  var cfg=ConfigFile.new()
- cfg.set_value("winter","choices",{"study":7,"invite":-6,"drink":"wrong","pages":[-4,99]})
+ cfg.set_value("winter","choices",{"study":7,"invite":-6,"drink":"wrong","pages":[-4,99],"face0":-1,"face1":4,"face2":"1"})
  cfg.set_value("winter","steps",{"0":"7","4":17})
  w.read_saves(cfg)
  expect(w.saved.is_empty() and w.flags.get("pages",[]).is_empty() and not w.flags.has("study"),"invalid data")
+ expect(not w.flags.has("face0") and not w.flags.has("face1") and not w.flags.has("face2"),"invalid expressions")
  for i in 12:
   w.begin(i,true)
   expect(w.ui=="" and w.b.available(w.b.xz(g.position3)),"spawn "+str(i))
@@ -113,20 +216,38 @@ func prepare(game):
  expect(w.key=="shutter" and w.ui=="","retake on promenade")
  w.hub();press(KEY_7)
  expect(w.slot==12 and w.lvl==7,"direct lighthouse")
+ mouth()
  for i in 3:
-  walk();press(KEY_E);press(KEY_1+i)
+  var k=w.exhibit.PEOPLE[i]
+  approach(k)
+  var before=g.position3
+  walk()
+  expect(before.distance_to(g.position3)>2. and w.goal==k,"walk to photographer "+k)
+  press(KEY_E)
+  expect(w.ui=="talk" and w.actors[k].position==w.b.marks[k],"portrait dialogue "+k)
+  press(KEY_1+i)
   expect(w.ui=="album" and w.exhibit.selected==i,"enter shoot")
   press(KEY_F);press(KEY_Q);press(KEY_T);w.frame(.4)
   expect(w.exhibit.gesture==(i+1)%3,"pose")
+  expressions()
+  for n in i+1:press(KEY_Y)
   press(KEY_SPACE)
+  expect(w.flags.get("face"+str(i))==i+1,"accept expression "+k)
+ gather()
  walk();press(KEY_E);press(KEY_2);press(KEY_1)
  expect(w.flags.get("partner")==1,"invite Shen")
+ for i in 64:w.frame(1./30.)
+ for k in w.exhibit.PEOPLE:
+  expect(w.actors[k].position.distance_to(w.b.marks[k+"_photo"])<.02,"group mark "+k)
  walk();press(KEY_E)
  expect(w.pair and w.actors.shen.visible and w.actors.self.visible,"duo in wind")
+ expressions()
  w.choose("type")
  expect(w.actors.tang.visible and w.actors.lin.visible,"all at lighthouse")
  press(KEY_SPACE)
  expect(w.ui=="summary" and w.done.get("12"),"gallery complete")
+ saved_faces()
+ resume_gallery()
  w.hub()
  expect(not w.radio.at_sea and g.camera.far<500.,"return to snow")
  g.home()

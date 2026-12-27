@@ -3,6 +3,7 @@ var voice
 var wind
 var music
 var script_lines
+var tracks
 var title=""
 var caption=""
 var remain=0.
@@ -17,6 +18,7 @@ func make(key=""):
   p.stream.loop=true;p.volume_db=-50.;p.play()
  return p
 func setup(g):
+ tracks=JSON.parse_string(FileAccess.get_file_as_string("res://winter/articulation.json"))
  script_lines=JSON.parse_string(FileAccess.get_file_as_string("res://winter/lines.json"))
  for k in ["snap","crunch","bag","card","paper"]:
   g.sound.clips["winter_"+k]=load("res://winter/mix/"+k+".ogg")
@@ -59,3 +61,23 @@ func tick(w,dt):
  wind.volume_db=move_toward(wind.volume_db,((-5. if w.key=="waves" else -10.) if at_sea else -39. if w.weather.indoor or w.lvl==5 else -21.)-vol*6.,dt*23.)
  var gain=-72. if (at_sea and w.key=="waves") or w.fight or w.ui=="puzzle" else (-14. if w.ui in ["summary","hub","album"] else -19. if w.night else -17.)-vol*9.
  music.volume_db=move_toward(music.volume_db,gain+linear_to_db(maxf(.0001,g.options.music)),dt*36.)
+
+func mouth_at(k,t):
+ if t<0. or not tracks.has(k):return Vector2.ZERO
+ var data=tracks[k]
+ var now=t*40.
+ var i=floori(now)*2
+ if i+3>=data.size():return Vector2.ZERO
+ return Vector2(data[i],data[i+1]).lerp(Vector2(data[i+2],data[i+3]),fmod(now,1.))*.01
+func articulation():
+ if not voice.playing or voice.stream_paused:return Vector2.ZERO
+ return mouth_at(last,voice.get_playback_position()+.045)
+# Timed syllables for unvoiced scenes. Punctuation releases the jaw.
+func subtitle(words,time):
+ var at=time*7.36
+ var pos=floori(at)
+ if pos>=len(words) or words[pos] in " ，。！？、：……—「」\n":return Vector2.ZERO
+ var c=words.unicode_at(pos)
+ var amplitude=.32+float(c%11)*.045
+ var roundness=.67 if words[pos] in "五我午不屋出么说和风过有要多我" else -.17
+ return Vector2(amplitude,roundness)*(.18+.82*sin(PI*fmod(at,1.)))

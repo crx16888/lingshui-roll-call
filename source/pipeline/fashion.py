@@ -71,15 +71,15 @@ def _buckle(g,f,x,y,width,h,z,material):
 
 
 def _neck(g,k):
-    neck=PALETTE[k][-1]
+    neck=PALETTE[k][-1]+':8'
     def shade_chin(x,y,z,a,ao):
         front=np.maximum(0.,np.sin(a))
         tension=np.exp(-((np.abs(x)-.31*(y-503.))/9.)**2)
         z-=1.2*front*tension
-        ao*=.87-.173*front**2*np.exp(-((y-560)/31.)**2)+.021*tension
+        ao*=.96-.18*front**2*np.exp(-((y-553)/29.)**2)+.021*tension
     _loft(g,[(451,71,57,0,2,.61),(488,50,51,0,0,.79),(512,44,47,0,-4,.84),
              (531,41,45,0,-4,.94),(548,40,44,0,-3,.99),(568,41,45,0,-3,.96),
-             (591,45,47,0,-5,.86),(620,46,47,0,-5,.72)],neck,24,.97,shade_chin)
+             (591,45,47,0,-5,.86),(620,46,47,0,-5,.72)],neck,42,.98,shade_chin)
 
 
 def _bodice(g,k,short):

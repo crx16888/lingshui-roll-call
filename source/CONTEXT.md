@@ -1,6 +1,6 @@
 # 凌水 · 晚点名　项目交接
 
-[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/GodotProject-0.8.0.zip)　·　[0.8.0 测试和已知限制](TESTING.md)
+[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.9.0/GodotProject-0.9.0.zip)　·　[0.9.0 测试和已知限制](TESTING.md)
 
 立项稿保留了最初的首关脚本、声音设计、场景标准、原型测试目标和工作量预估。参考图取自上游模型，时间和指标是当时的计划。当前实际功能、覆盖范围和测试结果以本文及版本记录为准。
 
@@ -8,11 +8,21 @@
 
 冬季扩展篇已完成五章、六个日常短篇、海边番外《考完去看海》和《风从海上来》，共有二十一张随手记。开发细节、地图边界、配音覆盖、选项与兼容性见 [《考完见》开发交接](WINTER.md)。[冬季初版企划](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf) 中的时长和验收样本数是目标。以下保留原作设计与取舍。
 
+## 人物篇交接
+
+去摄影展之前，在栈道边等一会儿，林夏会迎面走来。沿西门、银杏路和海边的部分任务也增加了同行与会合动作。拍摄时按 **Y** 可以换表情，**F** 切到特写，**Q / E** 环绕人物。
+
+三位主角分别标记眼角、眼睑曲线、唇缘和下颌，七位冬季角色都重建了眼窝、眼球、嘴唇、口腔和耳廓。发束随转头和海风摆动。角色沿任务路线移动，双腿按实际位移交替支撑，前脚掌与鞋跟分段着地。脚底使用角色当前位置的平面，未对每级台阶单独采样。
+
+林夏和赵原的 15 段冬季录音以声音强弱和频段估计开口与圆唇。无配音的对白按文字和标点驱动口型。角色使用合成美术参考、程序建模和实时动作，未采用真人扫描或动捕。
+
+入口在 [头部模型](pipeline/features.py)、[头发](pipeline/locks.py)、[对白曲线](pipeline/articulation.py)、[骨骼控制](game/winter/friend.gd)、[步行](game/winter/gait.gd)、[路线](game/winter/promenade.gd) 和 [拍摄模式](game/winter/exhibit.gd)。表情编号保存在原有本地进度里，旧进度缺少该项时会选自然。
+
 ## 最初的目标
 
 让熟悉大连理工大学凌水校区的人，一进游戏就能认出主楼广场。玩家作为校园中的一名学生，在架空的丧尸入侵事件里寻找失联同伴。希望第一次就能玩到一个有结局的第一人称射击游戏，之后还能把体验版发给朋友。独立虚构作品，与学校、原模型作者没有隶属或背书关系。
 
-第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.8.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
+第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.9.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
 
 ## 一局的节奏
 
