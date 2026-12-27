@@ -4,22 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#081015">
-<meta name="description" content="凌水校区校园生存 FPS。在冬季篇《考完见》里和林夏一起备考，或直达海边番外《考完去看海》，在星海湾留下合影。免费在线玩或下载 Windows、macOS 和 Linux 版。">
-<meta property="og:title" content="凌水·晚点名 v0.7.0　｜　海边番外《考完去看海》">
-<meta property="og:description" content="“考完就去看海。” 从一馆的自习室到星海湾的落日，和林夏一起赴约。冬季篇五章、海边番外、原作四章和四个广播频道均可免费体验。">
+<meta name="description" content="校园生存 FPS《凌水·晚点名》。在星海湾摄影展番外《风从海上来》里，和林夏、沈弦、许棠走到海边，选搭档、拍照片，一起办展。免费在线玩或下载 Windows、macOS 和 Linux 版。">
+<meta property="og:title" content="凌水·晚点名 v0.8.0　｜　星海湾摄影展《风从海上来》">
+<meta property="og:description" content="灯塔、咖啡和一场海边摄影展。和林夏、沈弦、许棠去星海湾，选一位搭档，拍下你的参展作品。也可以从一馆开始冬季篇。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://crx16888.github.io/lingshui-roll-call/">
-<meta property="og:image" content="https://crx16888.github.io/lingshui-roll-call/media/bay-cover.webp">
+<meta property="og:image" content="https://crx16888.github.io/lingshui-roll-call/media/beacon-cover.webp">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://crx16888.github.io/lingshui-roll-call/">
 <link rel="icon" href="media/icon.png" type="image/png">
 <link rel="apple-touch-icon" href="media/icon.png">
-<link rel="preload" href="media/bay-cover.webp" as="image" fetchpriority="high">
+<link rel="preload" href="media/beacon-cover.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="font.css">
-<link rel="stylesheet" href="site.css?v=0.7.0">
-<title>凌水·晚点名 v0.7.0　｜　海边番外《考完去看海》　·　校园生存 FPS</title>
+<link rel="stylesheet" href="site.css?v=0.8.0">
+<title>凌水·晚点名 v0.8.0　｜　星海湾摄影展《风从海上来》　·　校园生存 FPS</title>
 <script defer src="samples.js"></script>
-<script defer src="site.js?v=0.7.0"></script>
+<script defer src="site.js?v=0.8.0"></script>
 <script defer src="tour.js"></script>
 </head>
 <body>
@@ -41,38 +41,76 @@
 <a class="skip" href="#download">跳到下载区</a>
 <main>
 <section class="hero ts-terrain" aria-labelledby="gametitle" id="top">
- <img class="backdrop" src="media/bay-cover.webp" alt="" width="1440" height="810" fetchpriority="high">
+ <img class="backdrop" src="media/beacon-cover.webp" alt="" width="1440" height="810" fetchpriority="high">
  <canvas id="flurry" aria-hidden="true"></canvas>
  <nav class="topbar bound" aria-label="游戏导航">
   <a class="brand" href="./" rel="home"><svg><use href="#tower"/></svg><span>凌水广播站</span></a>
-  <div class="links"><a href="#winter">章节试玩</a><a href="#radio">方言试听</a><a href="#story">原作四章</a><a href="#campus">全景漫游</a><a href="#download">下载游戏</a></div>
+  <div class="links"><a href="#partners">摄影搭档</a><a href="#winter">章节试玩</a><a href="#radio">方言试听</a><a href="#story">原作四章</a><a href="#campus">全景漫游</a><a href="#download">下载游戏</a></div>
   <button class="send" data-share="home"><svg><use href="#share"/></svg>分享<span>给朋友</span></button>
  </nav>
  <div class="hero-body bound">
-  <div class="eyebrow"><i class="live"></i> 大连 <span>/</span> 星海湾 <span>/</span> v0.7.0</div>
+  <div class="eyebrow"><i class="live"></i> 大连 <span>/</span> 星海湾 <span>/</span> v0.8.0</div>
   <h1 class="title" id="gametitle"><img src="media/title.png" width="1200" height="240" alt="凌水·晚点名"></h1>
-  <p class="subtitle">海边番外 <span> / </span> 考完去看海</p>
-  <p class="lede">“考完就去看海。”</p>
-  <p class="blurb">在一馆录的那句话，到这里就停了。<br>林夏在星海湾等你。剩下五秒，留给海浪。</p>
-  <div class="action"><a class="ts-button" href="play/?winter=6&amp;voice=zh"><svg><use href="#play"/></svg>去星海湾</a><a class="alternate" href="play/?winter=1&amp;voice=zh"><svg><use href="#restart"/></svg>从一馆开始</a></div>
+  <p class="subtitle">摄影展番外 <span> / </span> 风从海上来</p>
+  <p class="lede">“这次，换你来拍。”</p>
+  <p class="blurb">海风吹过灯塔，咖啡还热着。<br>和<a href="#partners" aria-label="认识林夏、沈弦和许棠">林夏、沈弦、许棠</a>一起办场海边摄影展。</p>
+  <div class="action"><a class="ts-button" href="play/?winter=7&amp;voice=zh"><svg><use href="#play"/></svg>去办摄影展</a><a class="alternate" href="play/?winter=1&amp;voice=zh"><svg><use href="#restart"/></svg>从一馆开始</a></div>
   <div class="hero-note">免费单人 FPS <b>·</b> 建议电脑键鼠 <b>·</b> <a href="#download">下载桌面版 ↓</a></div>
  </div>
  <div class="hero-tail bound">
   <a class="to-tuner" href="#radio"><svg><use href="#listen"/></svg><span id="tease">普通话　东北话　四川话　粤语</span><svg class="arr"><use href="#arrow"/></svg></a>
-  <button class="clip" data-film="winter"><span class="thumb"><img src="media/winter-6.webp" alt="" width="1280" height="720"><svg><use href="#play"/></svg></span><span>实机演示<small>00:47</small></span></button>
+  <button class="clip" data-film="winter"><span class="thumb"><img src="media/winter-7.webp" alt="" width="1280" height="720"><svg><use href="#play"/></svg></span><span>实机演示<small>00:55</small></span></button>
+ </div>
+</section>
+<section id="partners" class="section partners" aria-labelledby="partners-title" data-portrait="lin">
+ <div class="bound contact-sheet">
+  <div class="cast-head">
+   <div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h4l2-3h6l2 3h4a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="4.15"/><path d="M18.5 9h.5"/></svg>星海湾摄影展 <i></i> <span>人物</span></div>
+   <h2 id="partners-title">想和谁一起拍？</h2>
+  </div>
+  <div id="partner-tabs" role="tablist" aria-label="查看摄影搭档介绍">
+   <button id="tab-lin" data-face="lin" aria-label="林夏" role="tab" aria-selected="true" aria-controls="profile-lin"><small>01</small>林夏</button>
+   <button id="tab-shen" data-face="shen" aria-label="沈弦" role="tab" aria-selected="false" aria-controls="profile-shen" tabindex="-1"><small>02</small>沈弦</button>
+   <button id="tab-tang" data-face="tang" aria-label="许棠" role="tab" aria-selected="false" aria-controls="profile-tang" tabindex="-1"><small>03</small>许棠</button>
+  </div>
+  <div class="contact-photo" aria-label="摄影搭档实机画面" role="group">
+   <div class="print">
+    <img data-face="lin" src="media/cast-lin.webp" alt="林夏，黑色长直发，象牙白风衣配红围巾" width="1440" height="810" loading="lazy">
+    <img data-face="shen" src="media/cast-shen.webp" alt="沈弦，深栗色长发，黑风衣和长靴" width="1440" height="810" loading="lazy" aria-hidden="true">
+    <img data-face="tang" src="media/cast-tang.webp" alt="许棠，茶棕色短发，驼色风衣，带着相机" width="1440" height="810" loading="lazy" aria-hidden="true">
+    <button id="enlarge" aria-haspopup="dialog" aria-controls="lightbox" aria-label="放大林夏的照片"><svg aria-hidden="true"><use href="#expand"/></svg></button>
+   </div>
+   <div class="print-line" aria-hidden="true"><span>星海湾　/　风从海上来</span><i></i><span id="print-index">01 / 03</span></div>
+  </div>
+  <div class="cast-copy">
+   <div id="profile-lin" role="tabpanel" aria-labelledby="tab-lin" tabindex="0">
+    <h3>林夏<span>一馆的备考搭档</span></h3>
+    <p>在一馆，她背不出最后一句，总要你再等五秒。现在红围巾被风吹得老高，刚好按下快门。</p>
+   </div>
+   <div id="profile-shen" role="tabpanel" aria-labelledby="tab-shen" tabindex="0" hidden>
+    <h3>沈弦<span>海洋工程研究生</span></h3>
+    <p>她能从涌浪里看出下一道浪会打在哪儿。听她的，等一会儿，把灯塔和飞起来的浪花拍在一起。</p>
+   </div>
+   <div id="profile-tang" role="tabpanel" aria-labelledby="tab-tang" tabindex="0" hidden>
+    <h3>许棠<span>摄影社成员</span></h3>
+    <p>她给每个人都拍了照。翻到最后一张，你才发现少了谁。把相机接过来，让她也站到阳光里。</p>
+   </div>
+   <div class="shoot-link"><a href="play/?winter=7&amp;voice=zh">进游戏选搭档 <svg><use href="#arrow"/></svg></a><span>标题页按 <kbd>K</kbd> 再按 <kbd>7</kbd></span></div>
+  </div>
  </div>
 </section>
 <section class="section winter" id="winter" aria-labelledby="winter-title">
  <div class="bound">
-  <div class="kicker">冬季篇与海边番外 <i></i> <span>v0.7.0</span></div>
-  <div class="section-head"><h2 id="winter-title">考完见</h2><p>五章故事从一馆开始，也可以直接去星海湾。<br>冬季篇以普通话配音和中文字幕为主。</p></div>
+  <div class="kicker">冬季篇与海边番外 <i></i> <span>v0.8.0</span></div>
+  <div class="section-head"><h2 id="winter-title">考完见</h2><p>五章冬季故事从一馆开始，也可直达两篇海边番外。<br>冬季篇以普通话配音和中文字幕为主。</p></div>
   <div class="reel" role="group" aria-label="选择冬季篇章节或海边番外">
    <button aria-pressed="true" aria-controls="frame-copy"><span>01</span> 一馆</button>
    <button aria-pressed="false" aria-controls="frame-copy"><span>02</span> 食堂</button>
    <button aria-pressed="false" aria-controls="frame-copy"><span>03</span> 伯川</button>
    <button aria-pressed="false" aria-controls="frame-copy"><span>04</span> 西门</button>
    <button aria-pressed="false" aria-controls="frame-copy"><span>05</span> 电台</button>
-   <button aria-pressed="false" aria-controls="frame-copy"><span>番外</span> 星海湾</button>
+   <button aria-pressed="false" aria-controls="frame-copy"><span>06</span> 星海湾</button>
+   <button aria-pressed="false" aria-controls="frame-copy"><span>07</span> 摄影展</button>
   </div>
   <div class="exposure">
    <figure><img id="winter-img" src="media/winter-1.webp" alt="第一教学馆 201 教室游戏画面" width="1440" height="810" loading="lazy">
@@ -177,14 +215,14 @@
 </section>
 <section class="section download" id="download" aria-labelledby="downloadh">
  <div class="bound">
-  <div class="kicker">公开体验版 <i></i> <span>v0.7.0</span></div>
-  <div class="section-head"><h2 id="downloadh">把凌水带回去。</h2><p>每个压缩包都含海边番外、冬季篇、原作和四个广播频道。<br>完整解压后即可离线游玩，存档保存在本机。</p></div>
+  <div class="kicker">公开体验版 <i></i> <span>v0.8.0</span></div>
+  <div class="section-head"><h2 id="downloadh">把凌水带回去。</h2><p>每个压缩包都含两篇海边番外、冬季篇、原作和四个广播频道。<br>完整解压后即可离线游玩，存档保存在本机。</p></div>
   <div class="packages">
-   <a data-os="Windows" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-Windows-x64.zip"><strong>Windows</strong><span>Windows 10 / 11 · x64</span><span>打开 Lingshui.exe</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
-   <a data-os="macOS" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-macOS-Universal.zip"><strong>macOS</strong><span>13 及以上 · Apple 芯片和 Intel</span><span>打开 凌水·晚点名.app</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
-   <a data-os="Linux" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-Linux-x64.zip"><strong>Linux</strong><span>x86_64 图形桌面</span><span>运行 Lingshui.x86_64</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
+   <a data-os="Windows" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/Lingshui-0.8.0-Windows-x64.zip"><strong>Windows</strong><span>Windows 10 / 11 · x64</span><span>打开 Lingshui.exe</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
+   <a data-os="macOS" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/Lingshui-0.8.0-macOS-Universal.zip"><strong>macOS</strong><span>13 及以上 · Apple 芯片和 Intel</span><span>打开 凌水·晚点名.app</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
+   <a data-os="Linux" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/Lingshui-0.8.0-Linux-x64.zip"><strong>Linux</strong><span>x86_64 图形桌面</span><span>运行 Lingshui.x86_64</span><em>下载 ZIP</em><svg><use href="#down"/></svg></a>
   </div>
-  <div class="sub-links"><a href="https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.7.0">GitHub 下载页 ↗</a><a href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/SHA256SUMS.txt">SHA-256 校验文件 ↓</a></div>
+  <div class="sub-links"><a href="https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.8.0">GitHub 下载页 ↗</a><a href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/SHA256SUMS.txt">SHA-256 校验文件 ↓</a></div>
   <p class="caution">Mac 应用已做本地临时签名，未通过 Apple 公证。Windows 程序未用商业证书签名。系统若提示无法确认发布者，也可选择 <a href="play/" class="playlink">在线游玩</a>。</p>
  </div>
 </section>
@@ -192,11 +230,11 @@
  <div class="bound faq-inner">
   <h2 id="questions">开局前</h2>
   <div class="questions">
-   <details><summary>网页版和下载版有什么区别？</summary><p>网页需要支持 WebGL 2 的现代浏览器。首次加载约 83 MB，请稍候。显示效果随设备而异。桌面版可离线玩，网页进度只保存在当前浏览器。两边存档互相独立。</p></details>
+   <details><summary>网页版和下载版有什么区别？</summary><p>网页需要支持 WebGL 2 的现代浏览器。首次进入会加载游戏资源，请稍候。显示效果随设备而异。桌面版可离线玩，网页进度只保存在当前浏览器。两边存档互相独立。</p></details>
    <details><summary>怎么单独换语音和字幕？</summary><p>冬季篇以普通话配音和中文字幕为主。更换原作广播时，在标题页按 L，或点右上角「广播语言」。数字 1 到 4 切换频道，左右键选角色，空格试听，Tab 改字幕，回车保存。游戏中按 Esc 在「设置」里也可以调整。</p><p>原作四个频道均有 70 句字幕。普通话和四川话各有 70 句语音。东北话开场 5 句、粤语彩虹桥后 4 句与银杏路 7 句保留普通话。合成声音的口音、声线与部分读音可能有差异。</p></details>
    <details><summary>能和朋友联机吗？</summary><p>目前是单人游戏。可以分享同一个方言频道，或在「最后一圈」选择相同难度，分别挑战自己的最快时间。</p></details>
    <details><summary>解压后打不开，或进游戏画面卡顿？</summary><p>请完整解压，Windows 和 Linux 上需将可执行文件与 Lingshui.pck 放在同一目录。遇到启动限制时可用电脑浏览器试玩。画面卡顿可在「设置」降低画质，另可减弱闪电、枪口强光和镜头晃动。</p><p>各平台硬件、显卡驱动和系统版本不同，实际表现可能有差异。</p></details>
-   <details><summary>校园是实景吗？</summary><p>场景改编自大连理工大学凌水校区的公开三维模型，针对游戏重做了材质、天气、碰撞和部分植被。冬季篇走进第一教学馆、西山生活区的中心食堂和伯川图书馆 101，出西门可以逛凌水路和栾金东街。海边番外取景于星海广场一带，重建了海滨步道和星海湾跨海大桥的轮廓。路网参考公开地图，室内陈设和街边店铺含虚构设计，部分路段与建筑尺度经过简化。请勿用于实地导航。</p></details>
+   <details><summary>校园是实景吗？</summary><p>场景改编自大连理工大学凌水校区的公开三维模型，针对游戏重做了材质、天气、碰撞和部分植被。冬季篇走进第一教学馆、西山生活区的中心食堂和伯川图书馆 101，出西门可以逛凌水路和栾金东街。海边番外取景于星海广场一带，重建了海滨步道和星海湾跨海大桥的轮廓。摄影展里的灯塔和咖啡平台为剧情设计。路网参考公开地图，室内陈设和街边店铺含虚构设计，部分路段与建筑尺度经过简化。请勿用于实地导航。</p></details>
   </div>
  </div>
 </section>
@@ -206,6 +244,15 @@
  <p>独立虚构作品，非校方项目，未获学校或原模型作者背书。含感染体、射击与光闪。实机演示中部分场景为拍摄布置。</p>
  <p>校园场景改编自 <a href="https://github.com/ruihong1109-ctrl/DUT-Modeling">DUT-Modeling</a> © 2026 DUT-Modeling contributors，相关模型按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权。地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，地形采用 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>。</p>
 </div></footer>
+<dialog id="lightbox" aria-label="摄影搭档大图">
+ <button data-close aria-label="关闭大图"><svg><use href="#close"/></svg></button>
+ <img id="large-photo" width="1440" height="810" alt="">
+ <div class="photo-controls">
+  <span id="photo-name" aria-live="polite" aria-atomic="true"></span>
+  <button id="earlier-photo" aria-label="上一张照片"><svg class="flip"><use href="#arrow"/></svg></button>
+  <button id="later-photo" aria-label="下一张照片"><svg><use href="#arrow"/></svg></button>
+ </div>
+</dialog>
 <dialog id="watch" aria-label="原作实机演示"><button data-close aria-label="关闭影片"><svg><use href="#close"/></svg></button><video id="movie" preload="none" poster="media/burst.webp" controls playsinline><source src="media/campus.mp4" type="video/mp4"><track src="captions.vtt" kind="captions" label="简体中文" srclang="zh-CN"></video></dialog>
 <dialog id="sharebox" aria-labelledby="sharetitle"><button data-close aria-label="关闭分享"><svg><use href="#close"/></svg></button><h2 id="sharetitle">分享给朋友</h2><img id="code" alt="手机扫码打开游戏分享页" width="200" height="200"><p id="shareinfo">手机可以看演示、听广播、逛校园。建议用电脑游玩。</p><input id="shareurl" readonly aria-label="分享链接"><button id="copyurl" class="ts-button"><svg><use href="#copy"/></svg>复制链接</button><span role="status" id="copied"></span></dialog>
 </body>

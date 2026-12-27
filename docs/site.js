@@ -79,7 +79,7 @@ for(const b of many('[data-film]'))b.onclick=async()=>{
  listen.pause();
  if(source.getAttribute('src')!==src){
   watch.setAttribute('aria-label',winter?'冬季篇与海边番外实机演示':'原作实机演示');
-  movie.poster=winter?'media/winter-6.webp':'media/burst.webp';
+  movie.poster=winter?'media/winter-7.webp':'media/burst.webp';
   source.src=src;
   movie.querySelector('track').src=winter?'winter.vtt':'captions.vtt';
   movie.load();
@@ -141,34 +141,80 @@ if(!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.maxTouchPoin
  const label=$('a[data-os="'+os+'"] strong');
  if(label){const hint=document.createElement('small');hint.textContent='当前系统';label.append(hint)}
 }
+// Portraits are previews. The playable chapter owns the partner choice.
+const partnerTabs=many('#partner-tabs [role=tab]');
+const lightbox=$('#lightbox');
+const photoCount=partnerTabs.length;
+let selectedPhoto=0;
+function showPrint(){
+ const portrait=$('.print img:not([aria-hidden=true])');
+ const large=$('#large-photo');
+ large.alt=portrait.alt;
+ large.src=portrait.src;
+ $('#photo-name').textContent=$('#print-index').textContent+'　'+partnerTabs[selectedPhoto].getAttribute('aria-label');
+}
+$('#enlarge').onclick=()=>{
+ showPrint();
+ lightbox.showModal();
+};
+$('#earlier-photo').onclick=()=>previewPartner((selectedPhoto+photoCount-1)%photoCount);
+$('#later-photo').onclick=()=>previewPartner((selectedPhoto+1)%photoCount);
+lightbox.addEventListener('keydown',event=>{
+ if(event.key==='ArrowRight'||event.key==='ArrowLeft'){
+  event.preventDefault();
+  previewPartner((selectedPhoto+(event.key==='ArrowRight'?1:-1)+photoCount)%photoCount);
+ }
+});
+function previewPartner(next){
+ partnerTabs.forEach((tab,i)=>{
+  const chosen=i===next;
+  tab.setAttribute('aria-selected',String(chosen));
+  tab.tabIndex=chosen?0:-1;
+  document.getElementById(tab.getAttribute('aria-controls')).hidden=!chosen;
+ });
+ selectedPhoto=next;
+ const face=partnerTabs[next].dataset.face;
+ $('#partners').dataset.portrait=face;
+ for(const picture of many('.print img'))picture.setAttribute('aria-hidden',String(picture.dataset.face!==face));
+ $('#print-index').textContent='0'+(next+1)+' / 03';
+ $('#enlarge').setAttribute('aria-label','放大'+partnerTabs[next].getAttribute('aria-label')+'的照片');
+ if(lightbox.open)showPrint();
+}
+function navigateRow(buttons,activate){
+ buttons.forEach((button,i)=>{
+  button.addEventListener('click',()=>activate(i));
+  button.addEventListener('keydown',e=>{
+   const n=buttons.length;
+   const next={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+   if(!Number.isInteger(next))return;
+   e.preventDefault();
+   activate(next);
+   buttons[next].focus({preventScroll:true});
+  });
+ });
+}
+navigateRow(partnerTabs,previewPartner);
 const winterChapters=[
  ['第一教学馆 201','再背一遍','林夏卡在了最后一句。给她一点提示，还是再等五秒？记住她的停顿，雪夜里你会用得上。'],
  ['西山生活区 · 中心食堂','趁热吃','赵原要的煎饼，别放葱，也别放香菜。一年后食堂停了电，取餐屏上只剩一个号码。'],
  ['伯川图书馆 101','靠窗的座位','点杯咖啡，坐到林夏身边。考完最后一科，想不想一起去西门走走？'],
  ['凌水路 / 栾金东街','西门见','出西门取那张没拍清的合照，捎两个橘子。等雪落下来，试着从同一个角度再看一次橱窗。'],
  ['凌水广播站','十秒以后','接通广播，守住设备。相机已经架好了，这一次，别忘了把自己也拍进去。'],
- ['星海广场 · 星海湾','考完去看海','等跨海大桥的灯亮起来，和林夏一起走进镜头。只拍一张双人照，还是把大家都叫来？']
+ ['星海广场 · 星海湾','考完去看海','等跨海大桥的灯亮起来，和林夏一起走进镜头。只拍一张双人照，还是把大家都叫来？','去星海湾'],
+ ['星海湾 · 灯塔','风从海上来','沿着海岸走到咖啡平台，选一位摄影搭档。灯塔、海浪和眼前的人，你会把谁拍进展览？','去办摄影展']
 ];
 const frames=many('.reel button');
 function showFrame(index){
  select(frames,index);
- const [place,title,task]=winterChapters[index];
+ const [place,title,task,action]=winterChapters[index];
  $('#frame-title').textContent=title;
  $('#frame-task').textContent=task;
- $('#frame-label').textContent=(index===5?'番外':'0'+(index+1))+'　/　'+place;
- $('#winter-play span').textContent=index===5?'去星海湾':'进入第'+'一二三四五'[index]+'章';
+ $('#frame-label').textContent='0'+(index+1)+'　/　'+place;
+ $('#winter-play span').textContent=action||'进入第'+'一二三四五'[index]+'章';
  $('#winter-play').setAttribute('href','play/?winter='+(index+1)+'&voice=zh');
  slide($('#winter-img'),'winter-'+(index+1),place+'游戏画面');
 }
-frames.forEach((button,i)=>{
- button.onclick=()=>showFrame(i);
- button.addEventListener('keydown',e=>{
-  const n=frames.length;
-  const key={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
-  if(!Number.isInteger(key))return;
-  e.preventDefault();frames[key].focus();showFrame(key);
- });
-});
+navigateRow(frames,showFrame);
 const sky=$('#flurry'),bounds=$('.hero'),context=sky.getContext('2d',{alpha:true});
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 let visible=false,timer=0,last=0,glints=[];
