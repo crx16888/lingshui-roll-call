@@ -78,8 +78,8 @@ for(const b of many('[data-film]'))b.onclick=async()=>{
  const source=movie.querySelector('source');
  listen.pause();
  if(source.getAttribute('src')!==src){
-  watch.setAttribute('aria-label',winter?'冬季篇实机演示':'原作实机演示');
-  movie.poster=winter?'media/winter-2.webp':'media/burst.webp';
+  watch.setAttribute('aria-label',winter?'冬季篇与海边番外实机演示':'原作实机演示');
+  movie.poster=winter?'media/winter-6.webp':'media/burst.webp';
   source.src=src;
   movie.querySelector('track').src=winter?'winter.vtt':'captions.vtt';
   movie.load();
@@ -143,10 +143,11 @@ if(!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.maxTouchPoin
 }
 const winterChapters=[
  ['第一教学馆 201','再背一遍','林夏卡在了最后一句。给她一点提示，还是再等五秒？记住她的停顿，雪夜里你会用得上。'],
- ['中心食堂一楼','趁热吃','赵原要的煎饼，别放葱，也别放香菜。一年后食堂停了电，取餐屏上只剩一个号码。'],
+ ['西山生活区 · 中心食堂','趁热吃','赵原要的煎饼，别放葱，也别放香菜。一年后食堂停了电，取餐屏上只剩一个号码。'],
  ['伯川图书馆 101','靠窗的座位','点杯咖啡，坐到林夏身边。考完最后一科，想不想一起去西门走走？'],
- ['西门 · 凌水路','西门见','出西门取那张没拍清的合照，捎两个橘子。等雪落下来，试着从同一个角度再看一次橱窗。'],
- ['广播制作间','十秒以后','接通广播，守住设备。相机已经架好了，这一次，别忘了把自己也拍进去。']
+ ['凌水路 / 栾金东街','西门见','出西门取那张没拍清的合照，捎两个橘子。等雪落下来，试着从同一个角度再看一次橱窗。'],
+ ['凌水广播站','十秒以后','接通广播，守住设备。相机已经架好了，这一次，别忘了把自己也拍进去。'],
+ ['星海广场 · 星海湾','考完去看海','等跨海大桥的灯亮起来，和林夏一起走进镜头。只拍一张双人照，还是把大家都叫来？']
 ];
 const frames=many('.reel button');
 function showFrame(index){
@@ -154,8 +155,8 @@ function showFrame(index){
  const [place,title,task]=winterChapters[index];
  $('#frame-title').textContent=title;
  $('#frame-task').textContent=task;
- $('#frame-label').textContent='0'+(index+1)+'　/　'+place;
- $('#winter-play span').textContent='进入第'+'一二三四五'[index]+'章';
+ $('#frame-label').textContent=(index===5?'番外':'0'+(index+1))+'　/　'+place;
+ $('#winter-play span').textContent=index===5?'去星海湾':'进入第'+'一二三四五'[index]+'章';
  $('#winter-play').setAttribute('href','play/?winter='+(index+1)+'&voice=zh');
  slide($('#winter-img'),'winter-'+(index+1),place+'游戏画面');
 }
@@ -168,12 +169,12 @@ frames.forEach((button,i)=>{
   e.preventDefault();frames[key].focus();showFrame(key);
  });
 });
-const snow=$('#flurry'),bounds=$('.hero'),context=snow.getContext('2d',{alpha:true});
+const sky=$('#flurry'),bounds=$('.hero'),context=sky.getContext('2d',{alpha:true});
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let visible=false,timer=0,last=0,flakes=[];
-function layoutSnow(){
- const w=snow.width=bounds.clientWidth,h=snow.height=bounds.clientHeight;
- flakes=Array.from({length:Math.min(320,Math.ceil(w*h/8200))},()=>[Math.random()*w,Math.random()*h,.55+Math.random()**3*1.75,Math.random()*6.28]);
+let visible=false,timer=0,last=0,glints=[];
+function layoutGlow(){
+ const w=sky.width=bounds.clientWidth,h=sky.height=bounds.clientHeight;
+ glints=Array.from({length:Math.min(78,Math.ceil(w*h/23500))},()=>[Math.random()*w,Math.random()*h,.55+Math.random()**3*1.75,Math.random()*6.28]);
 }
 function drift(time){
  timer=0;
@@ -181,22 +182,22 @@ function drift(time){
  const dt=Math.min(70,time-last);
  if(dt>30){
   last=time;
-  context.clearRect(0,0,snow.width,snow.height);
-  context.fillStyle='rgba(230,245,255,.75)';context.beginPath();
-  for(const p of flakes){
-   const r=p[2],speed=(r+1)*dt*.017;
-   p[0]+=speed*(Math.sin(time*.0011+p[3])*.53-.25);
-   p[1]+=speed;
-   if(p[1]>snow.height+3){p[1]=-3;p[0]=Math.random()*snow.width}
-   if(p[0]<-3)p[0]+=snow.width+6;
+  context.clearRect(0,0,sky.width,sky.height);
+  context.fillStyle='rgba(255,211,152,.46)';context.beginPath();
+  for(const p of glints){
+   const r=p[2],speed=(r+1)*dt*.006;
+   p[0]+=speed*(Math.sin(time*.0011+p[3])*.38-.82);
+   p[1]-=speed*(.38+Math.cos(time*.001+p[3])*.23);
+   if(p[1]<-3){p[1]=sky.height+3;p[0]=Math.random()*sky.width}
+   if(p[0]<-3)p[0]+=sky.width+6;
    context.moveTo(p[0]+r,p[1]);context.arc(p[0],p[1],r,0,Math.PI*2);
   }
   context.fill();
  }
  timer=requestAnimationFrame(drift);
 }
-function resumeSnow(){if(!timer&&visible)timer=requestAnimationFrame(drift)}
-new ResizeObserver(layoutSnow).observe(bounds);
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resumeSnow()}).observe(bounds);
-reduced.addEventListener('change',resumeSnow);document.addEventListener('visibilitychange',resumeSnow);
+function resumeGlow(){if(!timer&&visible)timer=requestAnimationFrame(drift)}
+new ResizeObserver(layoutGlow).observe(bounds);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resumeGlow()}).observe(bounds);
+reduced.addEventListener('change',resumeGlow);document.addEventListener('visibilitychange',resumeGlow);
 window.addEventListener('pagehide',()=>{movie.pause();listen.pause()});

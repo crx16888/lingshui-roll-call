@@ -5,18 +5,19 @@ const canvas = $('#canvas'), gate = $('#front'), lang = $('#lang'), launch = $('
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
 const locales = {zh:'普通话',db:'东北话',sc:'四川话',yue:'粤语'};
 const winter = new URL(location.href).searchParams.get('winter');
-const winterOn = /^[1-5]$/.test(winter || '');
+const winterOn = /^[1-6]$/.test(winter || '');
 const voice = new URL(location.href).searchParams.get('voice');
 if(Object.hasOwn(locales, voice)) lang.value=voice;
 function voiceTitle(){
   if(winterOn){
     document.documentElement.classList.add('snow');
     $('#station').hidden=true;
-    const place=['第一教学馆','中心食堂','伯川 101','凌水西门','凌水广播站'][Number(winter)-1];
+    const place=['第一教学馆','中心食堂','伯川 101','凌水西门','凌水广播站','星海湾'][Number(winter)-1];
     $('.signal').innerHTML='<i></i> '+place+' <b>/</b> 考完见';
-    $('#launch span').textContent='进入冬季篇';
-    document.title='凌水 · 晚点名 | 考完见';
-    $('#desc').textContent='考完见  /  '+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后'][Number(winter)-1]+'　·　普通话配音，中文字幕';
+    $('#launch span').textContent=winter==='6'?'去星海湾':'进入冬季篇';
+    if(winter==='6')document.documentElement.classList.add('shore');
+    document.title='凌水 · 晚点名 | '+(winter==='6'?'考完去看海':'考完见');
+    $('#desc').textContent=(winter==='6'?'海边番外  /  ':'考完见  /  ')+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后','考完去看海'][Number(winter)-1]+'　·　普通话配音，中文字幕';
     return;
   }
   document.title = '凌水 · 晚点名  |  '+(locales[lang.value] || '在线游玩');
@@ -133,7 +134,7 @@ window.LingshuiMaps={
   },
   started(selected){
     this.channel=selected;sessionStarted=true;
-    document.title='凌水 · 晚点名  |  '+(winterOn?'考完见':locales[selected]);
+    document.title='凌水 · 晚点名  |  '+(winterOn?(winter==='6'?'考完去看海':'考完见'):locales[selected]);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{gate.hidden=true;canvas.focus();refreshControls()}));
   },
   setState(state,playmode){
@@ -213,7 +214,7 @@ launch.onclick=async()=>{
     $('#info').textContent=winterOn?'WASD 移动，E 互动，X 自动引路。按 Esc 暂停。':'按 K 进入冬季篇，按 L 切换广播，按 Esc 暂停。';
     for(let attempt=0;attempt<4;attempt++){
       try{
-        const res=await fetchBytes('maps.json?v=5e9adae44a',request.signal);
+        const res=await fetchBytes('maps.json?v=8ff719c71e',request.signal);
         manifest=JSON.parse(new TextDecoder().decode(res));
         break;
       }catch(e){

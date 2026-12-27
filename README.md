@@ -1,12 +1,20 @@
 # 凌水 · 晚点名　/　Lingshui Roll Call
 
-**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.6.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
+**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.7.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
 
 原作广播入口　[普通话](https://crx16888.github.io/lingshui-roll-call/play/?voice=zh)　 [东北话](https://crx16888.github.io/lingshui-roll-call/play/?voice=db)　 [四川话](https://crx16888.github.io/lingshui-roll-call/play/?voice=sc)　 [粤语](https://crx16888.github.io/lingshui-roll-call/play/?voice=yue)
 
-手机可用 [广播试听](https://crx16888.github.io/lingshui-roll-call/#radio) 和 [校园全景](https://crx16888.github.io/lingshui-roll-call/#campus)。建议用电脑键鼠游玩，网页首次传输约 74 MB，后续地图按需加载。
+手机可用 [广播试听](https://crx16888.github.io/lingshui-roll-call/#radio) 和 [校园全景](https://crx16888.github.io/lingshui-roll-call/#campus)。建议用电脑键鼠游玩，网页首次传输约 83 MB，后续地图按需加载。
 
-## 0.6.0 冬季篇《考完见》
+## 0.7.0 《考完去看海》
+
+**[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)**　·　[47 秒实机演示](https://crx16888.github.io/lingshui-roll-call/media/winter.mp4)　·　[取景笔记和出处](source/PLACES.md)
+
+![林夏和星海湾跨海大桥](docs/media/bay-cover.webp)
+
+从标题页按 **K → 6**，把一馆那盘磁带带到海边。录下五秒潮声，在大桥前和林夏碰面。走到三脚架旁，选择林夏独照、双人照或四人合照。**Q / E** 调角度，**F** 换镜头，**J** 存 PNG。五位角色重新建模，一馆、中心食堂和伯川 101 补充了实景细节。
+
+## 冬季篇《考完见》
 
 > “你先别翻面，再给我五秒，这题我真会。”
 
@@ -24,19 +32,19 @@
 | [第四章 · 西门见](https://crx16888.github.io/lingshui-roll-call/play/?winter=4&voice=zh) | [第五章 · 重拍合照](https://crx16888.github.io/lingshui-roll-call/play/?winter=5&voice=zh) |
 | ![西门](docs/media/winter-4.webp) | ![合照](docs/media/winter-5.webp) |
 
-还有六个独立日常短篇，包括秋日的银杏路。沿途有 15 张可收集的随手记。冬季篇的室内布局、店面和街道有艺术加工，未做实地测量。原作故事、漫游和四个广播频道均保留。
+还有六个独立日常短篇，包括秋日的银杏路。加上海边共有 18 张可收集的随手记。冬季篇的室内布局、店面和街道有艺术加工，未做实地测量。原作故事、漫游和四个广播频道均保留。
 
-## 下载 0.6.0 公开体验版
+## 下载 0.7.0 公开体验版
 
 **每个桌面版 ZIP 都含冬季篇、原作四章、四个原作广播频道和其他模式。只需按电脑系统选一份，完整解压后启动。** 无需账号、联网或安装 Godot。
 
 | 系统 | 直接下载 | 解压后打开 |
 | --- | --- | --- |
-| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/Lingshui-0.6.0-Windows-x64.zip) | `Lingshui.exe` |
-| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/Lingshui-0.6.0-macOS-Universal.zip) | `凌水·晚点名.app` |
-| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/Lingshui-0.6.0-Linux-x64.zip) | `Lingshui.x86_64` |
+| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-Windows-x64.zip) | `Lingshui.exe` |
+| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-macOS-Universal.zip) | `凌水·晚点名.app` |
+| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/Lingshui-0.7.0-Linux-x64.zip) | `Lingshui.x86_64` |
 
-下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/SHA256SUMS.txt)。
+下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/SHA256SUMS.txt)。
 
 ## 原作广播
 
@@ -75,7 +83,7 @@
 
 ## 接手开发
 
-**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/GodotProject-0.6.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
+**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/GodotProject-0.7.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
 
 解压后使用 Godot 4.8 导入 `game/project.godot`，等资源导入后按 **F5**。这个独立压缩包包含完整地图。GitHub 自动生成的 Source code 对应发布当时的早期快照，请使用这里的工程包或 main 分支。
 

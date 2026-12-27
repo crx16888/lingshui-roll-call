@@ -22,3 +22,7 @@ select{height:60px;border:1px solid #82929b80;padding:0 32px 0 55px;background:#
 @media(max-height:510px) and (orientation:landscape){#front{padding:2.6vh 5vw}.box{padding-block:1.8vh}h1{margin:2vh 0}h1 img{max-width:310px}.buttons,.loader{margin-top:2.2vh;max-width:380px;min-height:46px}#desc{font-size:14px}#info{font-size:11px;margin-top:2vh}button,select{height:46px;font-size:15px}footer{display:none}.signal{font-size:12px}header a{font-size:13px}.box{margin-top:0;align-self:flex-start;margin-block:auto}}
 
 .snow #front{background-image:linear-gradient(90deg,#050d12f4 0%,#031018d6 32%,#0a1b2377 52%,#07131a1f 100%),linear-gradient(0deg,#050e15a6,transparent 30%,transparent 78%,#02090e66),url(../media/winter-1.webp);background-size:cover;background-position:center} .snow .signal{color:#ffd999} .snow #desc{max-width:460px}
+
+.shore #front{background-image:linear-gradient(90deg,#0e1823fa 0%,#151e2fd6 29%,#1e253448 58%,transparent 89%),linear-gradient(0deg,#07111dbf,transparent 29%,transparent 80%,#15223770),url(../media/bay-cover.webp);background-position:65% center}
+.shore .signal{color:#ffdaaa}
+@media(max-width:750px){.shore #front{background-image:linear-gradient(0deg,#0d1826 0%,#101d30ed 31%,#14213120 77%,#08111c91),url(../media/bay-cover.webp);background-position:67% top}}
