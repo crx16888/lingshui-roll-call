@@ -29,3 +29,14 @@ https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 © 2014-2021 Adobe (http://www.adobe.com/). SIL Open Font License 1.1，详见 Noto-SIL-OFL.txt。
 引擎 Godot Engine 4.8，MIT License，https://godotengine.org/license/
 引擎使用的第三方组件与许可详见 Godot-LICENSE.txt、Godot-COPYRIGHT.txt。
+
+0.6.0 冬季扩展篇《考完见》
+一馆、主楼窗景几何来自上列 DUT-Modeling v1.0，经拆分、变换、简化、着色并配合游戏动线重新铺设。相关校园几何改编沿用 CC BY 4.0。橱窗和桌上的校园照片来自本游戏实机画面。室内、积雪、街道两侧的建筑、商铺、广播制作间和秋日短篇另行绘制或建模，带有艺术加工。
+西门及凌水路、栾金东街、栾金中街的中心线经局部投影和简化。地图数据 © OpenStreetMap contributors，ODbL 1.0。
+https://www.openstreetmap.org/node/347234263
+https://www.openstreetmap.org/way/1123476792
+https://www.openstreetmap.org/way/33077669
+https://www.openstreetmap.org/way/33126271
+本作使用的街道坐标表位于公开工程的 game/winter/street.gd（ROAD），该表按 ODbL 1.0 提供。
+https://github.com/crx16888/lingshui-roll-call/blob/main/source/game/winter/street.gd
+冬季篇三位配音角色使用虚构合成声音。普通话片段、钢琴配乐、风声、翻纸、刷卡、快门、纸袋与咬脆声使用 Sound 生成并剪辑，另有仅用字幕的对白。

@@ -155,6 +155,7 @@ func tick(delta,mode,pressure):
  var menu=mode in ["menu","tuner","archive","site","chapters","district","credits","help","victory","ending"]
  var duck=8. if speech.playing or (preview!=null and preview.playing) else 0.
  var levels_target={"storm":(-24. if menu else -19.)-duck*.5,"theme":(-12. if menu else -32.)-duck, "danger":(-14.-duck) if tension>.35 and mode=="play" else -61.}
+ if mode=="winter":levels_target={"storm":-72.,"theme":-72.,"danger":-14. if tension>.35 else -72.}
  if mode=="photo":levels_target={"storm":-70.,"theme":-18.,"danger":-70.}
  if mode in ["pause","settings","dead"]:levels_target={"storm":-31.,"theme":-25.,"danger":-49.}
  focus_gain=move_toward(focus_gain,-44. if background else .0,delta*67.)

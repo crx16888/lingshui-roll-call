@@ -13,7 +13,7 @@ chars=set(range(32,127))
 chars.update(range(0x3000,0x3040))
 chars.update(range(0xff01,0xff5f))
 chars.update(map(ord,"©　↗←↑→↓↖↘↙–—…·×÷±°√△○●□■◆◇▸▪▶◀「」『』—～『』《》＂粤語四川話东北话普通话分享版广播放送人声试听片段配音字幕跟随沿用转写关剧情选择切换临时电台应答播放档案角色合成保留口音预览设置温馨提示音轨加载缺失返听残留站点进度调频启用恢复本局键盘可互动发车前后下一句覆盖听不懂数字播放间隙距离开默认支持窗口鼠标警告不代表方言发音来自录制演绎游戏还原风格供体验各地模拟蓝色功能按键方框战斗可回到任务存档应用测试语言共条句返回保存频道台词切至上一段放映启听角色快捷按钮轮换方案增益未实测系统下载菜单压缩包请手动解压选择资料意外退出有一定区别人工校对调试位置常用口语体验文件"))
-for path in list((base/'code').rglob('*.gd'))+[base/'audio/voice.json',base/'radio/lines.json']:
+for path in list((base/'code').rglob('*.gd'))+list((base/'winter').rglob('*.gd'))+list((base/'winter').rglob('*.json'))+[base/'audio/voice.json',base/'radio/lines.json']:
  chars.update(map(ord,path.read_text()))
 chars={c for c in chars if c>=32}
 fonts=ap.parse_args().source

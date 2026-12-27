@@ -270,7 +270,7 @@ func motion(dt):
   var step=minf(turn_remaining,dt*13.6)
   turn_remaining-=step
   yaw=wrapf(yaw+turn_sign*step,-PI,PI)
- var photo=playmode=="photo"
+ var photo=playmode=="photo" or (playmode=="winter" and not gun.visible)
  ads=aim_input and not photo and reload_dt<0 and not use_input
  sprint=sprint_input and wish.y<-.32 and not ads and not use_input and fatigue<=0 and not shoot_input and elapsed-last_shot_at>.24
  if sprint and not photo:
@@ -556,7 +556,7 @@ func take_hit(amount,pt):
  sound.fx("claw",-6.3)
  if health<39. and warnings<=.0:
   warnings=35.
-  if not sound.speech.playing and sound.queue.is_empty():sound.speak("control12")
+  if playmode!="winter" and not sound.speech.playing and sound.queue.is_empty():sound.speak("control12")
  if health<=0.:on_death()
 func on_death():pass
 

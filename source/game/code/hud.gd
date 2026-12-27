@@ -130,6 +130,8 @@ func _draw():
  spots.clear();hover=""
  if not g or g.gallery.writing:return
  time=g.scene_time
+ if g.winter!=null and g.state not in ["settings","keys","tuner","credits"]:
+  g.winter.draw(self);return
  match g.state:
   "menu":menu()
   "site":site_picker()
@@ -187,6 +189,14 @@ func menu():
  arrow(550,y+43,RUST)
  if has:
   word("存档  /  "+["轻松","标准","险境"][record.difficulty]+"    "+g.STORY_TITLES[n],467,y+95,16,DIM)
+ var open_winter=hot("winter",Rect2(1134,412,393,186))
+ box(1134,412,393,186,Color("ffdaa0") if open_winter else Color("f7ecd9"))
+ box(1134,412,7,186,Color("d4552e"))
+ word("冬季扩展篇    /    WINTER",1166,455,17,Color("97502d"),bold)
+ word("考完见",1164,520,52,INK,bold)
+ word("五章故事    ·    六段校园日常",1168,570,19,Color("274347"),bold)
+ keycap("K",1452,438,39)
+ arrow(1476,510,INK)
  box(1184,696,343,103,Color(.023,.063,.082,.79))
  box(1184,696,3,103,RUST)
  var trial=hover=="lap"
@@ -217,7 +227,7 @@ func menu():
  button("help","操作说明",1000,834,134,45,false,true)
  button("exit","退出游戏",1311,834,215,45,false,true)
  button("credits","制作与来源",1145,834,153,45,false,true)
- word("v0.2",939,864,16,DIM,mono,2)
+ word("v0.6",939,864,16,DIM,mono,2)
  var tuning=hot("tuner",Rect2(1205,51,322,61))
  box(1205,51,322,61,Color(.023,.063,.082,.93 if tuning else .75))
  wave(1229,82,8,RUST,14.,time*2.)
@@ -888,6 +898,8 @@ func play():
   if g.evacuating and not g.in_zone:pin(g.world.exit_pos,"信号区",SEA,2.34)
  if g.nearest_item>=0:pin(g.world.supply_pos[g.nearest_item],"",SEA,.67,true)
  if g.lure_timer>0 and g.lure_elapsed>=g.lure_flight:pin(Vector2(g.lure_pos.x,g.lure_pos.z),"信标",GOLD,.72,true)
+ combat_display(campaign,echo)
+func combat_display(campaign=false,echo=false):
  if not g.ads or g.last_hit>0.:
   var gap=6.+g.speed_factor*3.+g.burst_bloom*6.+(9. if g.gun_id==1 else 0.)
   if not g.ads:

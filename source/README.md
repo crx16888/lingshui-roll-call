@@ -1,14 +1,18 @@
 # 凌水 · 晚点名　开发者入口
 
-这是 0.2.0 公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.2.0)。
+这是 0.6.0 公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.6.0)。
 
 - [项目背景、设计决定和续做任务](CONTEXT.md)
 - [地图覆盖与场景来源](ASSETS.md) · [建模与烘焙流程](pipeline/BUILD.md) · [许可清单](licenses/署名与许可.txt)
-- [验证范围和已知问题](TESTING.md) · [测试结果](verification/release-0.2.json)
+- [验证范围和已知问题](TESTING.md) · [0.6 检验记录](verification/release-0.6.json) · [旧版记录](verification/release-0.2.json)
+
+## 冬季篇《考完见》
+
+启动标题页后按 K。也可以把 `-- --winter=1` 追加到 Godot 启动命令后面。[关卡、脚本和素材交接](WINTER.md) · [冬季回归测试](verification/winter_qa.md)。`-- --winter-checks` 会在隔离的游戏状态下检查五章、日常、四段枪战、失败重试和合照，不改玩家存档。
 
 ## 最快启动
 
-使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/GodotProject-0.2.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
+使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.6.0/GodotProject-0.6.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
 
 从 GitHub 获取源码时，请使用 [完整 main 分支 ZIP](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 或下面的命令。首次打开编辑器前，运行随附脚本，从同一份仓库的 `docs/play/data/` 还原 21 个完整地图文件。该步骤使用 Python 3.9 及以上版本的标准库，仅在本机读取文件。项目与网页版共用同一份大型场景数据。
 
@@ -19,7 +23,7 @@ python3 prepare_maps.py
 godot --editor --path game
 ```
 
-Windows 上也可以在仓库的 `source` 目录运行 `py -3 prepare_maps.py`，然后用图形界面导入项目。若已修改本地地图，脚本会提示冲突，请先备份自己的改动。GitHub 自动生成的 v0.2.0 标签快照早于源码整理，建议使用上面的 main 分支。
+Windows 上也可以在仓库的 `source` 目录运行 `py -3 prepare_maps.py`，然后用图形界面导入项目。若已修改本地地图，脚本会提示冲突，请先备份自己的改动。保留仓库中的 docs/play/data，地图还原脚本会校验分块。
 
 ## 复现玩法检查
 

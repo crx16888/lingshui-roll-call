@@ -22,12 +22,13 @@ func tick(dt):
  fade=maxf(.0,fade-dt)
  toast=maxf(.0,toast-dt)
 func can_capture(g):
+ if g.winter!=null:return g.winter.ui=="album" or (g.state=="play" and not g.winter.fight)
  return g.state=="play" and g.playmode in ["sky","photo"] and not g.mappressed
 func capture(g):
  if writing or fade>.0 or not can_capture(g) or DisplayServer.get_name()=="headless":return
  var path=directory(g)
  if path.is_empty():return
- var title=g.location if g.playmode=="photo" else g.overview.SCENES[g.overview.where] if g.overview.walking and g.overview.where>=0 else g.overview.VIEWS[g.overview.index][0] if g.overview.autopilot else "凌水主校区"
+ var title=("考完见 "+g.winter.title) if g.winter!=null else g.location if g.playmode=="photo" else g.overview.SCENES[g.overview.where] if g.overview.walking and g.overview.where>=0 else g.overview.VIEWS[g.overview.index][0] if g.overview.autopilot else "凌水主校区"
  var kind=g.playmode
  var world=g.world
  var file=Time.get_datetime_string_from_system(false,true).replace(":","-")+" "+title

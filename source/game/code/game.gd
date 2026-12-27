@@ -1,6 +1,12 @@
 extends "res://code/mission.gd"
 const Hud=preload("res://code/hud.gd")
 const SLIDERS={"sensitivity":[.2,2.6,.05],"fov":[53.,87.,1.],"shake":[0.,1.,.05],"volume":[0.,1.,.05],"music":[0.,1.,.05],"brightness":[.64,1.57,.03]}
+var winter
+func enter_winter(id=-1):
+ if winter!=null:return
+ winter=preload("res://winter/play.gd").new()
+ add_child(winter)
+ winter.setup(self,id)
 var hud
 var webmaps=preload("res://code/webmaps.gd").new()
 var screen_shader:ShaderMaterial
@@ -168,7 +174,7 @@ func fly_overview(mode="sky",restore=false):
 func _ready():
  ready_at=Time.get_ticks_msec()
  test_args=OS.get_cmdline_user_args()
- auto_test=test_args.has("--hands") or test_args.has("--line") or test_args.has("--sequence") or test_args.has("--qa") or test_args.has("--walkthrough") or test_args.has("--soak") or test_args.has("--checks") or test_args.has("--tour") or test_args.has("--gallery") or test_args.has("--model-qa") or test_args.has("--bridge") or test_args.has("--cards") or test_args.has("--waves") or test_args.has("--stadium") or test_args.has("--shots") or test_args.has("--lap") or test_args.has("--roam") or test_args.has("--wide") or test_args.has("--hours") or test_args.has("--coda") or test_args.has("--stills") or test_args.has("--books") or test_args.has("--details")
+ auto_test=test_args.has("--winter-checks") or test_args.has("--hands") or test_args.has("--line") or test_args.has("--sequence") or test_args.has("--qa") or test_args.has("--walkthrough") or test_args.has("--soak") or test_args.has("--checks") or test_args.has("--tour") or test_args.has("--gallery") or test_args.has("--model-qa") or test_args.has("--bridge") or test_args.has("--cards") or test_args.has("--waves") or test_args.has("--stadium") or test_args.has("--shots") or test_args.has("--lap") or test_args.has("--roam") or test_args.has("--wide") or test_args.has("--hours") or test_args.has("--coda") or test_args.has("--stills") or test_args.has("--books") or test_args.has("--details")
  get_tree().auto_accept_quit=false
  options.brightness=1.
  start_opt=options.duplicate()
@@ -201,7 +207,12 @@ func _ready():
  home()
  initialized=true
  get_window().size_changed.connect(rescale)
- if auto_test and ResourceLoader.exists("res://code/verify.gd"):
+ for item in test_args:
+  if not auto_test and item.begins_with("--winter="):enter_winter(int(item.get_slice("=",1))-1)
+ if auto_test and test_args.has("--winter-checks"):
+  var probe=load("res://winter/verify_winter.gd").new()
+  add_child(probe);probe.call_deferred("prepare",self)
+ elif auto_test and ResourceLoader.exists("res://code/verify.gd"):
   task=load("res://code/verify.gd").new()
   add_child(task)
   task.call_deferred("prepare",self,test_args)
@@ -246,6 +257,8 @@ func mouse_for_state():
  drag_key=""
  delay_capture=.13
 func home():
+ if winter!=null:
+  winter.end_session();winter=null
  lap.hide();coda.hide();lastbus.hide()
  sky_generation+=1
  restore_plaza()
@@ -284,6 +297,9 @@ func begin(mode,load_saved=false,site=0):
  mouse_for_state()
  apply_options()
 func pause_game():
+ if winter!=null:
+  if state=="play":winter.pause()
+  return
  if state!="play":return
  state="pause";clear_buttons();mappressed=false
  sound.freeze(true);mouse_for_state()
@@ -308,6 +324,7 @@ func option(key:String,step=1,frac=-1.):
  elif options.has(key):options[key]=not options[key]
  apply_options()
 func execute(key:String,move=1,mouse_pos=-1.):
+ if key=="winter":enter_winter();return
  if key.is_empty() or exiting:return
  if state=="streaming":
   webmaps.button(self,key)
@@ -421,6 +438,8 @@ func shutdown():
  if initialized:
   write_profile()
   sound.clear()
+  if winter!=null:
+   winter.radio.voice.stop();winter.radio.wind.stop();winter.radio.music.stop()
   coda.hide();lastbus.hide()
   for a in sound.loops.values():a.stop()
   await get_tree().create_timer(.25).timeout
@@ -429,6 +448,9 @@ func _input(event):
  if not initialized or exiting or (auto_test and not probing_event):return
  handle(event)
 func handle(e):
+ if winter!=null and winter.handle(e):return
+ if state=="menu" and e is InputEventKey and e.pressed and not e.echo and (e.physical_keycode==KEY_K or e.keycode==KEY_K):
+  enter_winter();return
  if e is InputEventMouseMotion:
   if state=="play":
    if delay_capture<=0. and not mappressed:
@@ -611,6 +633,8 @@ func _process(delta):
  scene_time+=dt
  gallery.tick(dt)
  delay_capture=maxf(.0,delay_capture-dt)
+ if winter!=null:
+  winter.frame(dt);hud.queue_redraw();return
  if not auto_test:
   if state=="play":axes(dt)
   run(dt)
