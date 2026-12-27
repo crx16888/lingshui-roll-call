@@ -195,21 +195,6 @@ def _body(g,idx):
             ao*=1.-.22*np.exp(-(x/19.)**2)*np.maximum(0,s)
     xyz=_loft(g,profile,coat,36,.86,folds)
     f=_front(xyz)
-    def neck(x,y,z,a,ao):
-        # The skin recedes under the jaw; the two faint creases follow the
-        # throat rather than being aligned with the garment.
-        q=np.clip(np.sin(a),0.,1.)
-        d=np.exp(-((np.abs(x)-18.-.34*(y-530.))/10.)**2)*q
-        z-=1.55*d
-        ao*=.915+.026*d-.112*q**2*np.exp(-((y-558.)/33.)**2)
-        ao*=1.-.103*np.exp(-((y-518.)/11.)**2)
-    _loft(g,[(431,67,61,0,3,.71),(486,54,55,0,0,.79),
-             (515,46 if woman else 53,47,0,-5,.83),
-             (531,45 if woman else 51,46,0,-4,.97),
-             (547,43 if woman else 49,46,0,-4,.94),
-             (574,44 if woman else 51,46,0,-3,.89),
-             (593,46 if woman else 52,48,0,-5,.87),
-             (614,45 if woman else 51,47,0,-6,.74)],NECK[idx],28,.98,neck)
     if idx==0:
         # Offset button stand, notched lapels and turned pocket welts.
         _edge(g,f,[(56,y,1) for y in [-192,-143,-80,0,59,125,163,207,240]],'bca88d',1.85)

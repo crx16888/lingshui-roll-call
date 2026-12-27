@@ -32,7 +32,35 @@ float knee_pressure(vec3 p, mat3 joints, float margin) {
  float panel=ref*sqrt(max(.32,1.-.59*pow(abs(p.x)/.18,2.)));
  return (extent-panel)*wrap;
 }
-float folds(vec3 p) {
+// The short closed hem ends above the knees. Use a separate envelope for
+// each upper leg to keep the whole side seam on the moving thigh.
+float thigh_clearance(vec3 p,mat3 joints){
+ vec3 hip=joints[0];
+ vec3 knee=joints[1];
+ float t=clamp((hip.y-p.y)/max(.12,hip.y-knee.y),0.,1.);
+ vec3 axis=mix(hip,knee,t);
+ float r=.088-.014*t+.018*abs(knee.z-hip.z);
+ float d=(axis.x-p.x)/(r*1.57);
+ float extent=r*sqrt(max(.0,1.-d*d*.69));
+ float width=mix(.164,.185,smoothstep(.028,.158,-p.y));
+ float depth=mix(.118,.15,smoothstep(.028,.264,-p.y));
+ float panel=depth*sqrt(max(.12,1.-.94*p.x*p.x/(width*width)));
+ return (sign(p.z)*(axis.z-.005)+extent-panel+.008)*(1.-smoothstep(.59,1.23,abs(d)));
+}
+// On a tight turn the outside knee travels sideways, so a forward-only
+// offset would let the leg pass through the side seam.
+float side_seam(vec3 p, mat3 joints, float side) {
+ float t=clamp((joints[0].y-p.y)/max(.12,joints[0].y-joints[1].y),0.,1.);
+ float axis=mix(joints[0].x,joints[1].x,t);
+ float spread=max(.0,side*axis-.092);
+ return walk_weight*side*spread*smoothstep(.0,.144,p.x*side)*smoothstep(.073,.219,-p.y);
+}
+float folds(vec3 p, float tag) {
+ if(walking_layer==3 && tag>.041 && tag<.046) {
+  float room=max(thigh_clearance(p,leg_pos),thigh_clearance(p,leg_neg));
+  float strength=smoothstep(.067,.171,-p.y)*smoothstep(.012,.071,abs(p.z));
+  return sign(p.z)*max(.0,room)*strength*walk_weight;
+ }
  bool coat=walking_layer==3;
  float room=coat?.052:.005;
  float amount=max(knee_pressure(p,leg_pos,room),knee_pressure(p,leg_neg,room));
@@ -55,7 +83,7 @@ void vertex(){
   VERTEX=mix(VERTEX,joint+ankle_pose*(VERTEX-joint),w);
   NORMAL=normalize(mix(NORMAL,ankle_pose*NORMAL,w));
  }else if(walking_layer>=2 && pos.y<-.009 && walk_weight>.0) {
-  float bend=folds(pos);
+  float bend=folds(pos,clr.a);
   VERTEX.z+=bend;
   if(walking_layer==3) {
    // Let the back edge trail the hips. Keep the contrasting lining on the
@@ -65,6 +93,9 @@ void vertex(){
    VERTEX.z+=back*(.024*walk_weight+.013*trail.x);
    VERTEX.y+=back*(.01*walk_weight+.007*trail.y);
    VERTEX.x+=hem*.009*trail.y;
+   if(clr.a>.041 && clr.a<.046) {
+    VERTEX.x+=side_seam(pos,leg_pos,1.)+side_seam(pos,leg_neg,-1.);
+   }
    if(clr.r>1.74*clr.g && clr.r>1.49*clr.b) {
     VERTEX.z-=sign(pos.z)*.005*hem*walk_weight;
    }
@@ -72,8 +103,8 @@ void vertex(){
   // Inverse transpose for z'=z+d(x,y,z). Preserve the orientation of
   // both sides, even when several garment layers contact one knee.
   if(abs(bend)>.0001) {
-   float dx=(folds(pos+vec3(.004,0.,0.))-folds(pos-vec3(.004,0.,0.)))/.008;
-   float dy=(folds(pos+vec3(0.,.004,0.))-folds(pos-vec3(0.,.004,0.)))/.008;
+   float dx=(folds(pos+vec3(.004,0.,0.),clr.a)-folds(pos-vec3(.004,0.,0.),clr.a))/.008;
+   float dy=(folds(pos+vec3(0.,.004,0.),clr.a)-folds(pos-vec3(0.,.004,0.),clr.a))/.008;
    NORMAL=normalize(NORMAL-vec3(clamp(vec2(dx,dy),vec2(-1.1),vec2(1.1)),0.)*NORMAL.z);
   }
  }
@@ -109,6 +140,50 @@ void fragment(){
   SPECULAR=.155;
   ROUGHNESS=.72;
  }
+ if(kind>=11 && kind<=15) {
+  vec3 N=normalize(NORMAL);
+  vec3 R=normalize((INV_VIEW_MATRIX*vec4(reflect(-VIEW,N),0.)).xyz);
+  float softbox=pow(clamp(dot(R,normalize(vec3(.78,.46,.12))),0.,1.),4.);
+  float diffuse_edge=pow(1.-clamp(abs(dot(VIEW,N)),.0,1.),2.6);
+  vec3 ink=pow(clr.rgb,vec3(2.22));
+  if(kind==11) {
+   // Low sheen wool serge, with a diagonal weave fading at a distance.
+   float twill=1.-smoothstep(.0008,.00337,length(fwidth(uv)));
+   float threads=sin(dot(uv,vec2(1632.,943.)))*.042*twill;
+   ALBEDO=ink*(.82+nap*.48+threads);
+   EMISSION=ink*.462+vec3(.024,.028,.039)*diffuse_edge+vec3(.008,.008,.014)*softbox;
+   METALLIC=.0;
+   SPECULAR=.269;
+   ROUGHNESS=.73+nap*.229;
+  }else if(kind==15) {
+   ALBEDO=ink*.71;
+   EMISSION=ink*.215;
+   METALLIC=.0;SPECULAR=.17;ROUGHNESS=.70;
+  }else {
+   // Soft environment streaks in the curved boot. These also work on
+   // mobile without reflection probes, and track the ankle in motion.
+   float sky=smoothstep(-.06,.32,R.y);
+   float strip=pow(max(.0,1.-abs(R.x+.54)*1.69),5.)*(.39+.61*sky);
+   float second=pow(max(.0,1.-abs(R.x-.29)*2.7),4.9)*(.15+.57*sky);
+   float horizon=exp(-pow(abs(R.y-.104)*7.,2.));
+   float crown=smoothstep(.55,.98,R.y);
+   vec3 window=vec3(.93,.801,.642)*strip+vec3(.677,.757,1.)*second;
+   vec3 gloss=vec3(.032,.038,.054)*sky+vec3(.041,.036,.034)*horizon+
+     vec3(.64,.716,.813)*(diffuse_edge*.16+.04*crown)+window*.226;
+   float patent=kind==14?1.:.346;
+   if(kind==13) {
+    ALBEDO=ink*.994;
+    EMISSION=ink*(.41+.35*softbox+.84*gloss);
+    ROUGHNESS=.34+nap*.149;
+    METALLIC=.64;SPECULAR=.56;
+   }else {
+    ALBEDO=ink*.87;
+    EMISSION=ink*.19+gloss*patent*(.81+nap*.207);
+    ROUGHNESS=(kind==14?.244:.357)+nap*.13;
+    METALLIC=.116;SPECULAR=.485;
+   }
+  }
+ }
  if(plain_cloth) {
   vec2 p=(pos.xy+pos.z*vec2(.712,.61))*1.8;
   vec4 noise=texture(pattern,p*.25);
@@ -123,5 +198,11 @@ void fragment(){
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
  ALBEDO=pow(max(ALBEDO,vec3(.0)),vec3(.55));
  EMISSION=pow(max(EMISSION,vec3(.0)),vec3(.59))*.69;
+ // Keep fine dark seams visible in the strongly backlit sunset.
+ if(kind==11 || kind==12 || kind==14) {
+  EMISSION=EMISSION*1.27+pow(clr.rgb,vec3(.89))*.286;
+ }else if(kind==13) {
+  EMISSION*=1.19;
+ }
 #endif
 }

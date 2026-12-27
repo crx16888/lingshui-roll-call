@@ -24,6 +24,10 @@ def helpfile(osname):
 https://crx16888.github.io/lingshui-roll-call/
 https://github.com/crx16888/lingshui-roll-call/releases/tag/v{version}
 
+新功能    海风来信
+标题页按 K 再按 8，可直接看沈弦。空格让她走动或停下，Tab 换人，V 试台词，B 开关景深。此处不改剧情存档。
+按 Q / E 环绕，F 切焦距，Y 变表情，T 换姿势，B 切景深（中、高画质），J 保存，Esc 返回。
+
 01    冬季扩展篇《考完见》
 在标题页按 K，或点击右侧「考完见」。按 1–5 选章，各章进度单独保存。
 第一次玩，建议从「再背一遍」开始。穿过雪地进入一馆，找到 201 门外的公告。

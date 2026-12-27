@@ -72,7 +72,8 @@ func setup(game,chapter=-1):
  g.plaza.visible=false;g.playmode="winter";g.camera.far=343.
  g.camera.add_child(hand);hand.setup(g.models)
  add_child(radio);radio.setup(g)
- if chapter<0:hub()
+ if chapter==7:portrait_studio()
+ elif chapter<0:hub()
  else:begin(12 if chapter==6 else 11 if chapter==5 else clampi(chapter,0,4))
 func read_saves(data):
  var choices=data.get_value("winter","choices",{})
@@ -130,6 +131,7 @@ func fx(name,volume=-8.):
 func toast(s,t=3.):
  tip=s;duration=t
 func cut(pt,focus,fov=50.):
+ if lvl==7:exhibit.focus_distance=pt.distance_to(focus)
  g.camera.position=pt
  g.camera.look_at(focus)
  g.camera.fov=fov
@@ -244,6 +246,14 @@ func hub():
  mount(false)
  cut(Vector3(.2,1.83,26.),Vector3(-7.7,4.88,-3.5),45.)
  panel("hub");intro=.0;fade=.73;duration=.0
+func portrait_studio():
+ # Preview mode has no checkpoint, dialogue or ending writes.
+ slot=12;shorts=true;lvl=7;idx=0;key="preview"
+ title="海风来信";steps=S.SHORT[7]
+ mount(false)
+ intro=.0;fade=.0;flash=.0;duration=.0;count=.0
+ stroll.clear()
+ exhibit.preview(self)
 func begin(id,reset=false):
  slot=id;shorts=id>=5;lvl=id-5 if shorts else id
  steps=S.SHORT[lvl] if shorts else S.LONG[lvl]
@@ -517,7 +527,8 @@ func handle(e):
  var k=(e.physical_keycode if e.physical_keycode!=0 else e.keycode) if pressed else 0
  if pressed and (k==KEY_F11 or (k==KEY_ENTER and e.alt_pressed)):return false
  if pressed and k==KEY_ESCAPE:
-  if ui=="notes":book.action(self,"close")
+  if exhibit.studio:hub()
+  elif ui=="notes":book.action(self,"close")
   elif ui=="hub":g.home()
   elif ui in ["summary","failed"]:hub()
   else:pause()
@@ -565,6 +576,7 @@ func handle(e):
   choose(g.hud.clicked(e.position))
  if pressed:
   if ui=="talk" and k>=KEY_1 and k<=KEY_3:choose("a"+str(k-KEY_1))
+  elif ui=="hub" and k==KEY_8:portrait_studio()
   elif ui=="hub" and k==KEY_7:begin(12)
   elif ui=="hub" and k==KEY_6:begin(11)
   elif ui=="hub" and k>=KEY_1 and k<=KEY_5:choose("slot"+str(k-KEY_1))
@@ -627,8 +639,12 @@ func frame(dt):
    var subtitles=ui=="talk" and id==speaker and dubbed=="" and ui_time*7.36<line.length()
    a.speech=radio.articulation() if voiced else radio.subtitle(line,ui_time) if subtitles else Vector2.ZERO
    a.question=subtitles and "？" in line
-   a.tick(dt,g.camera.position,voiced or subtitles,stroll.speed(k))
-   if a.gait.footfall!=0 and ui=="" and g.camera.position.distance_squared_to(a.position)<72.:
+   if exhibit.studio and exhibit.reading!="":
+    subtitles=exhibit.selected!=0 and exhibit.read_time*5.23<exhibit.reading.length()
+    if subtitles:a.speech=radio.subtitle(exhibit.reading,exhibit.read_time*5.23/7.36)
+    a.question="？" in exhibit.reading
+   a.tick(dt,g.camera.position,voiced or subtitles,exhibit.speed if exhibit.studio else stroll.speed(k))
+   if a.gait.footfall!=0 and (ui=="" or exhibit.studio) and g.camera.position.distance_squared_to(a.position)<72.:
     var clip="step"+str((a.peer+1+a.gait.footfall)%3)
     g.sound.at(clip,a.position,-27.+5.*a.gait.impact,1.03+.026*a.gait.footfall+.014*a.peer)
  weather.tick(b,g.position3,dt)

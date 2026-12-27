@@ -1,10 +1,19 @@
 # 校园与素材清单
 
-《凌水·晚点名》0.9.0 是以既有校园模型为基础的游戏试玩版。以下清单对应可运行工程。上游素材的完整署名见 [制作与来源](licenses/署名与许可.txt)，公开版已对具名校徽、题字等网格做筛选。上游第三方标识不归入模型许可。
+《凌水·晚点名》0.10.0 是以既有校园模型为基础的游戏试玩版。以下清单对应可运行工程。上游素材的完整署名见 [制作与来源](licenses/署名与许可.txt)，公开版已对具名校徽、题字等网格做筛选。上游第三方标识不归入模型许可。
 
 ## 冬季扩展篇
 
-新增素材的用途、场景精度、音频覆盖见 [冬季篇交接](WINTER.md)。七位人物使用八套模型，包含林夏在一馆的坐姿版本。winter_friends.py 调用 features.py、portrait.py、locks.py、winter_clothes.py 和 fashion.py 烘焙。[三位女性角色的独立面部参考](pipeline/faces.md)、[原始面部参考与提示词](pipeline/portrait-prompt.md) 和 [实景取材说明](PLACES.md) 可供核对。held_items.py 生成七种手持道具。hall.lsc 使用上游一馆外观和主楼局部。街道坐标表及许可见 [署名](licenses/署名与许可.txt)。街角橱窗中的三张全景是原作引擎截图，shopfront.webp 由本版白天相馆机位渲染。八个新增场景均为 Godot 实时几何。人物、商铺、题卡、杯套、设备、场景对白和剧情均为本作虚构内容。
+冬季篇为七位虚构角色制作了八套模型，其中林夏在一馆有独立坐姿版本。三位女主均为虚构成年人。下列两份外部素材采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再发行时请保留作者、原作链接、许可和改编说明。
+
+| 原作及作者 | 在游戏中的用途与改编 |
+| --- | --- |
+| [Human face](https://sketchfab.com/3d-models/human-face-40295e89efc84e76aed673bb57bad1e4) · thunk3d.scanner | 经 [Allen AI Objaverse 1.0](https://huggingface.co/datasets/allenai/objaverse) 取得真人面部扫描。配准、截取正脸局部、平滑并重塑后，将深度样本保存在 [surface.npz](pipeline/surface.npz)。[surface.py](pipeline/surface.py) 将样本与三位女主各自的头部网格融合，保留独立的眼睑与口部。颈部另行建模和蒙皮。扫描范围仅限面部 |
+| [The 100STYLE Dataset](https://www.ianxmason.com/100style/) · Ian Mason | 从同一名表演者的自然前行记录 `Neutral_FW.bvh` 选取片段，对齐落脚时刻，混合并重定向至三位角色。运行时从 [walk_samples.gd](game/winter/walk_samples.gd) 读取步态曲线，按实际速度和支撑脚修正。详见[动捕来源和复现方法](pipeline/WALK_SOURCES.md) |
+
+[角色烘焙脚本](pipeline/winter_friends.py)组合头面、发束、衣物与关节。角色肤色与五官细节使用合成美术参考。沈弦的面部参考按新造型重绘，人物改为暖栗色长直发、黑色立领外套、腰带和长靴。身体及服装均在工程中建模。可查阅[面部制作记录](pipeline/faces.md)与[初版人物参考](pipeline/portrait-prompt.md)。
+
+八处冬季场景均由 Godot 实时渲染，《海风来信》自由镜头复用摄影展的海滨栈道。`held_items.py` 生成七种手持道具。`hall.lsc` 使用上游一馆外观和主楼局部。街角橱窗中的三张全景取自原作，`shopfront.webp` 由白天相馆机位渲染。商铺、题卡、设备与剧情均含虚构设计。详见[冬季篇交接](WINTER.md)、[实景取材](PLACES.md)和[街道数据署名](licenses/署名与许可.txt)。
 
 ## 校园的两种呈现
 

@@ -1,18 +1,29 @@
 # 凌水 · 晚点名　开发者入口
 
-这是 0.9.0 公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.9.0)。
+这是 0.10.0《海风来信》公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.10.0)。
 
 - [项目背景、设计决定和续做任务](CONTEXT.md)
 - [地图覆盖与场景来源](ASSETS.md) · [建模与烘焙流程](pipeline/BUILD.md) · [许可清单](licenses/署名与许可.txt)
-- [验证范围和已知问题](TESTING.md) · [0.9 检验记录](verification/release-0.9.json) · [旧版记录](verification/release-0.2.json)
+- [验证范围和已知问题](TESTING.md) · [0.10 检验记录](verification/release-0.10.json) · [旧版记录](verification/release-0.2.json)
 
 ## 冬季篇《考完见》
 
-启动标题页后按 K。按 7 进入《风从海上来》，也可用 <code>-- --winter=7</code>。[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh)。按 6 直达《考完去看海》，也可直接启动 <code>-- --winter=6</code>。[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh) · [实景取材](PLACES.md)。也可以把 `-- --winter=1` 追加到 Godot 启动命令后面。[关卡、脚本和素材交接](WINTER.md) · [冬季回归测试](verification/winter_qa.md)。`-- --winter-checks` 会在隔离的游戏状态下检查五章、日常、四段枪战、失败重试和合照，不改玩家存档。
+标题页按 K，再选数字。也可在启动命令后追加 `-- --winter=8` 等参数。
+
+| 按键 | 网页入口 | 内容 |
+| --- | --- | --- |
+| K → 8 | [海风来信](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh) | 自由镜头从沈弦特写开始，不写任务进度 |
+| K → 7 | [风从海上来](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) | 摄影展任务、选片、邀请和合影 |
+| K → 6 | [考完去看海](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh) | 在星海湾听浪和拍照 |
+| K → 1–5 | [从第一教学馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh) | 五章冬季主线 |
+
+自由镜头中，空格走动或停下，Tab 换人，Q / E 环绕，F 变焦，Y 换表情，V 试台词，B 开关景深，J 保存照片，Esc 回章节。景深需选「均衡」或「精细」画质。摄影展任务中空格用于选片。
+
+[冬季篇交接](WINTER.md)列出输入、任务和脚本入口。[素材清单](ASSETS.md#冬季扩展篇)记录局部面部扫描、步行动捕和改编方式。修改角色后可运行 `python3 pipeline/winter_friends.py` 重新烘焙，需 NumPy 和 SciPy。步态曲线单独生成，见[动捕复现说明](pipeline/WALK_SOURCES.md)。直接运行游戏无需重建这些资源。另见[实景取材](PLACES.md)。
 
 ## 最快启动
 
-使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.9.0/GodotProject-0.9.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
+使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.10.0/GodotProject-0.10.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
 
 从 GitHub 获取源码时，请使用 [完整 main 分支 ZIP](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 或下面的命令。首次打开编辑器前，运行随附脚本，从同一份仓库的 `docs/play/data/` 还原 21 个完整地图文件。该步骤使用 Python 3.9 及以上版本的标准库，仅在本机读取文件。项目与网页版共用同一份大型场景数据。
 
@@ -32,12 +43,13 @@ Windows 上也可以在仓库的 `source` 目录运行 `py -3 prepare_maps.py`�
 ```sh
 godot --headless --path game --import
 python3 pipeline/assetcheck.py
+godot --headless --path game --quit-after 2500 -- --winter-checks
 godot --headless --path game --quit-after 1300 -- --checks
 godot --headless --path game --quit-after 1300 -- --qa --languages
 godot --headless --path game --quit-after 9000 -- --sequence
 ```
 
-日志中应分别出现 `RESULT CHECKS`、`RESULT TUNER`、`RESULT SEQUENCE`。验证脚本使用隔离存档。普通模式下运行 `godot --path game -- --voice=yue` 可直接选择粤语，另有 `zh`、`db`、`sc`。
+日志中应依次出现 `RESULT WINTER`、`RESULT CHECKS`、`RESULT TUNER`、`RESULT SEQUENCE`。冬季自检共 175 项。分支和行走检查另见[冬季回归测试](verification/winter_qa.md)。验证脚本隔离玩家存档。普通模式下运行 `godot --path game -- --voice=yue` 可直接选择粤语，另有 `zh`、`db`、`sc`。
 
 ## 导出
 

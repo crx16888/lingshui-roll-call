@@ -53,3 +53,14 @@ https://github.com/crx16888/lingshui-roll-call/blob/main/source/game/winter/stre
 
 0.9.0 人物篇
 面部网格、眼睑、眼球曲面、口腔、耳廓、发束、衣摆和动作控制均为本作制作。沿用原有虚构角色的合成美术参考和配音。表情、头发与行走由程序驱动。声音分析数据仅用于驱动口型。详见 pipeline/faces.md。
+
+0.10.0 海风来信
+面部曲面原作 Human face © thunk3d.scanner，CC BY 4.0。
+https://sketchfab.com/3d-models/human-face-40295e89efc84e76aed673bb57bad1e4
+经 Allen AI Objaverse 1.0 获取，https://huggingface.co/datasets/allenai/objaverse
+改动包括截取、去噪、配准、按角色重塑、重拓扑、替换肤色和绑定。未使用原始人像照片。眼球、嘴部、颈部、发型和服装另行制作。
+步行动作原作 The 100STYLE Dataset © Ian Mason，CC BY 4.0。
+https://www.ianxmason.com/100style/
+截取 Neutral_FW 向前行走的动作，重采样、闭环、混合、重定向并叠加脚部逆向运动学。
+两项素材许可 https://creativecommons.org/licenses/by/4.0/
+表情、风动与发声由程序驱动。人物与故事虚构，扫描和动作的作者、表演者不代表或代言本作。

@@ -2,6 +2,7 @@ extends RefCounted
 ## Procedural walking for the winter rig. Call after the idle pose and path
 ## transform are updated. All lengths are metres in the unscaled actor frame.
 ## Phase zero is heel strike on leg1. The opposite foot strikes at 0.5.
+const WALK = preload("res://winter/walk_samples.gd")
 const FABRIC = preload("res://winter/outerwear.gdshader")
 const CONTACT = preload("res://art/contact.png")
 const THIGH = .44
@@ -34,6 +35,8 @@ class Foot:
  var planted := false
  var time := 0.0
 
+var _sample := PackedFloat32Array()
+var _track := 0
 var _feet: Array[Foot] = []
 var _skins: Dictionary = {}
 var _rest: Dictionary = {}
@@ -80,6 +83,9 @@ func _contact(actor: Node3D) -> MeshInstance3D:
 func _start(actor, speed:float) -> void:
  _active = true
  _tailored = actor.parts.has("hem")
+ if _tailored:
+  _track = 1 if actor.peer==5 else 2 if actor.peer==6 else 0
+  _sample.resize(32)
  phase = .585 if actor.peer in [0,2,6] else .085
  _last = actor.global_transform
  _pace = speed
@@ -97,7 +103,10 @@ func _start(actor, speed:float) -> void:
   foot.shin = actor.parts["shin"+key]
   foot.shoe = _skin(foot.shin,1)
   foot.shade = _contact(actor)
-  foot.origin = Vector3(j*.074,0.,.0)
+  # Start from the real resting footprint, including the actor's
+  # asymmetrical idle stance. The loaded boot stays where it was.
+  foot.origin = foot.thigh.transform*foot.shin.transform*Vector3.DOWN*CALF
+  foot.origin.y = 0.
   foot.yaw = -j*.081
   foot.time = fposmod(phase+(.5 if j<0 else .0),1.)
   _feet.append(foot)
@@ -163,8 +172,38 @@ func _pose(node:Node3D, basis:Basis, origin:Vector3) -> void:
  else:
   node.transform = idle.interpolate_with(Transform3D(basis,origin),weight)
 
+func _read_capture() -> void:
+ # Cyclic Catmull-Rom interpolation keeps the velocity continuous when the
+ # last measured pose wraps onto the first. No animation files are read at run time.
+ var keys:Array = WALK.TRACKS[_track]
+ var cursor := phase*keys.size()
+ var k := int(cursor)
+ var u := cursor-k
+ var n := keys.size()
+ var a:Array = keys[(k+n-1)%n]
+ var b:Array = keys[k]
+ var c:Array = keys[(k+1)%n]
+ var d:Array = keys[(k+2)%n]
+ var u2 := u*u
+ var u3 := u2*u
+ var wa := -.5*u+u2-.5*u3
+ var wb := 1.-2.5*u2+1.5*u3
+ var wc := .5*u+2.*u2-1.5*u3
+ var wd := -.5*u2+.5*u3
+ for i in 32:
+  _sample[i] = (wa*a[i]+wb*b[i]+wc*c[i]+wd*d[i])*.0001
+
+func _approach_idle(f:Foot, goal:Vector3, speed:float) -> Vector3:
+ # Place a final, decelerating step at the idle mark, retaining its
+ # exact contact once the heel touches down.
+ if not _tailored or speed>=.34 or _travel<.36 or _accel>.04:return goal
+ var rest:Vector3 = _rest[f.thigh.name]*_rest[f.shin.name]*Vector3.DOWN*CALF
+ rest.y = 0.
+ return goal.lerp(rest,1.-smoothstep(.035,.34,speed))
+
 func _advance(f:Foot, delta:Transform3D, speed:float, correction:float) -> void:
  var j := float(f.side)
+ var key := 12 if f.side>0 else 22
  var q := fposmod(phase+(.5 if j<0 else 0.),1.)
  var width := .055 if _tailored else .069
  var toe_out := -j*(.061 if _tailored else .089)
@@ -178,7 +217,7 @@ func _advance(f:Foot, delta:Transform3D, speed:float, correction:float) -> void:
  f.yaw += delta.basis.get_euler().y
  f.yaw = clampf(f.yaw,-.39,.39)
  if q < f.time:
-  f.origin = Vector3(j*width,0.,strike+2.*q*length)
+  f.origin = _approach_idle(f,Vector3(j*width,0.,strike+2.*q*length),speed)
   f.yaw = toe_out
   if weight>.32 and speed>.063:
    footfall = f.side
@@ -197,17 +236,32 @@ func _advance(f:Foot, delta:Transform3D, speed:float, correction:float) -> void:
   var u := (q-STANCE)/(1.-STANCE)
   var arc := sin(PI*u)
   var sweep := smoothstep(.0,1.,u)
+  if _tailored:
+   sweep = clampf(sweep+.67*_sample[key+7],0.,1.)
   var remaining := (1.-q)*2./cadence
   var landing := Vector3(j*width,0.,strike-remaining*speed)
+  landing = _approach_idle(f,landing,speed)
   # Cap only the airborne trailing leg after rapid acceleration. Contact
   # coordinates remain fixed throughout the load-bearing interval.
   f.flat = f.origin.lerp(landing,sweep)
   f.flat.z = lerpf(f.flat.z,minf(.428,f.flat.z),smoothstep(.0,.126,u))
   f.flat.x += j*.017*_drive*arc*arc
   f.lift = _drive*arc*(.046+.017*sin(TAU*u))
+  if _tailored:
+   # Recover the measured foot path in the air. Suppress the ends so
+   # neither ankle can pull a shoe away from its locked contact.
+   var airborne := smoothstep(.0,.12,u)*(1.-smoothstep(.88,1.,u))
+   f.flat.x += j*_drive*airborne*_sample[key+6]*.69
+   f.lift = lerpf(f.lift,_drive*_sample[key+8],airborne*.64)
   yaw = lerpf(f.yaw,toe_out,sweep)-j*.036*arc
   # The heel leads as the knee folds. Dorsiflex before reaching forward.
   f.pitch = lerpf(-push*.976,heel,smoothstep(.15,.87,u))-.11*_drive*sin(PI*clampf(u/.43,0.,1.))
+ if _tailored:
+  # Keep the grounded portion flat for our boot last. Only the heel rocker,
+  # toe-off and free-foot phases follow the recorded foot angle.
+  var rocker := maxf(1.-smoothstep(.025,.105,q),smoothstep(.404,.55,q))
+  f.pitch = lerpf(f.pitch,_drive*_sample[key+5],rocker*.52)
+  f.pitch -= .053*_drive*_sample[key+9]
  f.pitch *= smoothstep(.0,.11,_travel)
  var turn := Basis(Vector3.UP,yaw)
  f.sole = turn*Basis(Vector3.RIGHT,f.pitch)
@@ -263,10 +317,19 @@ func _torso(actor,body:Vector3,drive:float,t:float,turn:float) -> void:
  var roll := -.034*sin(t-.05)*drive
  var twist := -.097*cos(t-.21)*drive
  var pitch := -.041-.045*drive-.013*clampf(_accel,-1.,1.)+.011*sin(t*2.-.48)*drive
+ if _tailored:
+  roll = drive*_sample[8]
+  twist = drive*(.91*_sample[6]-.24*_sample[3])
+  pitch = -.034-.024*drive-.012*clampf(_accel,-1.,1.)+drive*(_sample[7]+.18*_sample[4])
  var torso := Vector3(pitch+.17*old.x,twist+.54*old.y+.026*turn,roll+.12*old.z)
  _pose(coat,Basis.from_euler(torso),body)
  # Counter-rotate the head to keep the gaze stable while the shoulders turn.
  _head = weight*Vector3(.031*drive-.011*sin(2.*t-.82)*drive,-twist*.78+.46*old.y,-roll*.68)
+ if _tailored:
+  # The captured head is absolute. Cancel the shoulder motion under it;
+  # retain the live gaze, lip sync and expression from the character script.
+  var head := Vector3(_sample[10],_sample[9],_sample[11])*drive
+  _head = weight*(head-Vector3(pitch+.026,twist-.46*old.y,roll))
  actor.parts.face.rotation += _head
  _drape(actor)
  for f in _feet:
@@ -282,13 +345,25 @@ func _torso(actor,body:Vector3,drive:float,t:float,turn:float) -> void:
   var upper := Vector3(-.144+swing,-j*.058,side-roll*.76+j*.013*loose)
   var elbow := .342+drive*(.101*beat+.047*j*sin(t-.3))+.02*bias
   var lower := Vector3(elbow,-j*(.171+.049*beat),-j*(.077+.011*bias))
+  if _tailored:
+   var k := 12 if j>0 else 22
+   upper = Vector3(-.112+drive*_sample[k],-.049*j,
+         j*(.184+drive*_sample[k+1])-.47*roll)
+   lower = Vector3(.293+drive*_sample[k+2],-.147*j+drive*_sample[k+4],
+         j*(-.071+drive*_sample[k+3]))
+   # Fit to the coat width in shoulder space. Redirect the elbow only if
+   # the free fingers would sweep through a pocket or the flared skirt.
+   var fingers := hand.position+Basis.from_euler(lower)*Vector3(-.026*j,-.376,.012)
+   var tip := arm.position+Basis.from_euler(upper)*fingers
+   var room := lerpf(.231 if actor.peer==5 else .219,.176,smoothstep(.035,.22,absf(tip.z)))
+   upper.z += j*clampf((room-tip.x*j)/.615,0.,.097)
   _pose(arm,Basis.from_euler(upper),arm.position)
   _pose(hand,Basis.from_euler(lower),hand.position)
  if _tailored:
   var tail:Node3D = actor.parts.hem
   var blow:float = actor.wind*sin(actor.elapsed*1.9)
   var fold := Vector3(-pitch-.019*drive+.017*blow,
-     -.90*torso.y+.052*cos(t-.43)*drive,-.83*torso.z+.023*sin(t-.51)*drive)
+     -.90*torso.y+(.023*cos(t-.43)+.27*_sample[3])*drive,-.83*torso.z+.023*sin(t-.51)*drive)
   _pose(tail,Basis.from_euler(fold),tail.position)
   for piece in [coat,tail]:
    var cloth:ShaderMaterial = piece.material_override
@@ -318,7 +393,7 @@ func apply(actor,dt:float,speed:float) -> void:
   _drape(actor)
   _release()
   return
- _blend = move_toward(_blend,1. if moving else .0,dt/(.19 if moving else .31))
+ _blend = move_toward(_blend,1. if moving else .0,dt/(.246 if moving else .338))
  weight = smoothstep(0.,1.,_blend)
  if _blend<=0.:
   _drape(actor)
@@ -331,6 +406,9 @@ func apply(actor,dt:float,speed:float) -> void:
  # Shorter, quicker first step, followed by the character's natural cadence.
  var first := 1.-smoothstep(.15,.46,_travel)
  var natural := clampf((1.08+.88*_drive)/sqrt(scale),1.09,2.37)
+ if _tailored:
+  # Slightly different stride lengths for the three retargeted performances.
+  natural *= 1.026 if _track==2 else .977 if _track==1 else 1.
  var target := maxf(natural,v/.606)
  _length = clampf(lerpf(_pace,v,.78)/target,.0,.626)
  # Shorten a support interval rather than stretching the stance leg when
@@ -344,6 +422,7 @@ func apply(actor,dt:float,speed:float) -> void:
  cadence = clampf(target+.51*first+_adjust,1.09,3.27)
  phase = fposmod(phase+.5*cadence*dt,1.)
  var t := TAU*phase
+ if _tailored:_read_capture()
  var correction := v*dt if delta.origin.length_squared()<.00000001 else 0.
  var turn := clampf(-delta.basis.get_euler().y/(dt*2.5),-1.,1.)
  var sway := .028*_drive*sin(t-.048)
@@ -351,6 +430,14 @@ func apply(actor,dt:float,speed:float) -> void:
  var center := Vector3(sway,hip_height,0.)
  var yaw := .112*_drive*cos(t-.04)
  var drop := .043*_drive*sin(t-.095)
+ if _tailored:
+  # The route owns gross translation. Use the residual pelvic trajectory
+  # from the capture, leaving the analytical reach limiter in control.
+  center.x = _drive*_sample[0]
+  center.z = _drive*_sample[2]
+  center.y = actor.height-.006+_drive*_drive*(_sample[1]-.019)
+  yaw = _drive*_sample[3]
+  drop = _drive*_sample[5]
  var pelvis := Basis.from_euler(Vector3(0.,yaw,drop))
  # Both legs share one pelvis. Lower the hips only as far as necessary
  # for the longer reach before solving either knee.

@@ -250,6 +250,34 @@ func prepare(game):
  resume_gallery()
  w.hub()
  expect(not w.radio.at_sea and g.camera.far<500.,"return to snow")
+ var keep=w.saved.duplicate(true)
+ var choices=w.flags.duplicate(true)
+ press(KEY_8)
+ expect(w.exhibit.studio and w.ui=="album" and w.lens==2 and w.actors.shen.visible,"direct close portrait")
+ var a=w.actors.shen
+ var at=a.position
+ expect(a.parts.has("neck") and a.parts.neck.material_override==a.physiognomy,"cervical skin")
+ press(KEY_V)
+ var peak=.0
+ for tick in 26:
+  w.frame(1./60.)
+  peak=maxf(peak,a.lips)
+ expect(peak>.34 and w.exhibit.reading!="","studio line drives jaw")
+ press(KEY_V)
+ expect(w.exhibit.reading=="" and w.radio.subtitle("风",.071).y>.35 and w.radio.subtitle("。",.047)==Vector2.ZERO,"pause and rounded lip")
+ press(KEY_E);press(KEY_Y);press(KEY_B);w.frame(.14)
+ expect(not w.exhibit.focus and w.exhibit.expression==1,"rack focus and expression")
+ press(KEY_B);press(KEY_SPACE)
+ var steps_made=0
+ for j in 168:
+  w.frame(1./30.)
+  if a.gait.footfall!=0:steps_made+=1
+ expect(steps_made>=5 and a.position.z>at.z+3.5 and w.exhibit.speed==.0 and a.posing,"walk the pier and settle")
+ press(KEY_V);press(KEY_TAB);press(KEY_F);w.frame(.05)
+ expect(w.exhibit.reading=="","interrupt speech on switching")
+ expect(w.actors.tang.visible and not a.visible and w.lens==1,"switch studio subject")
+ press(KEY_ESCAPE)
+ expect(w.ui=="hub" and not w.exhibit.studio and w.flags==choices and w.saved==keep,"preview leaves save intact")
  g.home()
  print("RESULT WINTER checks=",checks," failed=",failed)
  g.shutdown()

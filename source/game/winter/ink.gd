@@ -69,7 +69,7 @@ func hub(h,w):
   h.word(status,649,y+48,17,c,h.bold,2)
   h.arrow(679,y+41,BRAND if lit else GOLD)
  h.word("日常与番外",1124,198,32,WHITE,h.bold)
- h.word("按 6 听海   /   按 7 去灯塔摄影展",1126,236,17,MUTED)
+ h.word("6 听海    /    7 摄影展    /    8 人物近景",1126,236,17,MUTED)
  for j in 8:
   var y=248+j*56
   var id=str(j+5)

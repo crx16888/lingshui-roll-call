@@ -1,13 +1,17 @@
-# 三位女主角的面部参考
+# 海风来信 · 人物制作
 
-本作三位成年角色的原始美术参考由内置 ImageGen 合成，未使用真人照片或动漫资产。下面保留各自的原始描述。
+## 面部几何与许可
 
-## 0.9 头部与动作
+[Human face](https://sketchfab.com/3d-models/human-face-40295e89efc84e76aed673bb57bad1e4) 由 [thunk3d.scanner](https://sketchfab.com/thunk3d.scanner) 于 2021 年发布。作者注明采用 Thunk3d Fisher S 扫描。原作与本工程的截取曲面按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名。原始网格经 [Allen AI Objaverse 1.0](https://huggingface.co/datasets/allenai/objaverse) 获取。原始 GLB 校验值 SHA-256 为 `afb01dcc312086eb24bbe764e63d9e3844c42af898fc38f1f660981d58eea16e`。
 
-- `features.py` 用横截面和局部曲面塑形。三人分别标记左右眼缘、上下唇缘和唇缝，眼眶与嘴部在头部网格上真实开孔。表皮颜色沿曲面插值，眨眼时眼皮包覆眼球曲面。虹膜、瞳孔和眼白由材质生成，唇缝后方有口腔内壁和牙齿。
-- `locks.py` 使用曲线构成主发束、鬓角、分缝和细发。运行时由头部方向、风力和步态控制。
-- `articulation.py` 依赖 NumPy、SciPy 和 SoundFile，用已有的林夏与赵原冬季录音重建 40 Hz 的开口与圆唇控制数据。无声对白按字长和标点估计。未做音素识别、面部扫描或动作捕捉。
-- 烘焙模型运行 `python pipeline/winter_friends.py`，更新语音曲线运行 `python pipeline/articulation.py`。成品包含烘焙数据，无需联网和额外服务。
+- 在扫描坐标上依次绕固定 X、Y、Z 轴旋转 11°、5°、1.15°，正交投射前表面。剔除头套、背面和扫描边缘。以眼线、鼻尖、鼻底、唇缝与颏点做分段三次插值，降噪、校正不对称、调整鼻宽和下颌曲率。截取结果为 `surface.npz`，X 从 −66 到 66 毫米，Y 从 −101 到 56 毫米，每格 0.25 毫米。数值表示朝前深度，单位 0.01 毫米，0 表示裁边。
+- `surface.py` 用三种不同权重把局部深度投到自制头部网格上。原始扫描闭眼，眼球、眼睑、嘴部、口腔和耳廓由 `features.py` 单独构建。眼眶和唇周的软组织曲面向周围皮肤过渡。肤色和眉眼参考为下列合成图，不含扫描对象的照片。沈弦另做了颏宽、唇形、眉眼和发际线适配。
+- `portrait.gdshader` 在局部坐标驱动眼球、眼轮匝肌区域、眉弓、颊部、嘴唇和下颌。颈部按高度在衣领与颅底间逐步接手旋转。头发按曲线生成，发尾会跟随头部、肩膀、风向和步态。表情没有用真人面捕。
+- 林夏与赵原沿用 15 条对白的声音包络，字幕段落按字数与标点估计口型。步行动捕的原作、改动和复现方法见 [WALK_SOURCES.md](WALK_SOURCES.md)。
+
+## 离线重建
+
+在工程根目录安装 NumPy、SciPy 后运行 `python pipeline/winter_friends.py`。角色烘焙直接使用已配准的截取曲面，无需下载原始扫描。更新口型曲线使用 `python pipeline/articulation.py`，另需 SoundFile。
 
 ## [林夏](../game/winter/lin.png)
 
@@ -15,8 +19,14 @@ Create one square neutral diffuse reference headshot for a very high-fidelity 3D
 
 ## [沈弦](../game/winter/shen.png)
 
-Create one square neutral diffuse reference headshot for a very high-fidelity 3D game character, 1024 x 1024 square crop, live action photography of a completely invented gorgeous Chinese actress in her mid twenties, NOT a specific celebrity or existing fictional character, mature modern genuine beauty. No artificial filters, not illustration. Perfectly straight on face with centered head and eyes exactly level, no turn, no tilt. Face fills the square. Frame exactly from hair crown just above top of frame to the entire chin ending just above the bottom of the frame. Only the very uppermost edge of neck visible. Eyes looking straight at us softly like she is listening to her best friend. A restrained yet warm closed mouth smile, slight asymmetry where one corner of her mouth lifts; vivid detailed gentle irises and natural small catchlights, realistic lashes, subtle under-eye folds, a few stray eyebrow hairs, natural skin pores, fine peach fuzz and a little color in cheeks. No artificial skin smoothing or porcelain skin. An accurate portrait shot on an 85mm full-frame studio camera under very broad soft neutral daylight wraparound lighting, light neutral gray background. Both sides evenly exposed, delicate ambient occlusion under chin and nostrils. Barely perceptible soft nose shadow. Her hairline should have realistic wispy baby hairs and soft variations, visible forehead. Hair must stay off her eyes and most of her cheeks; no jewelry or accessories. Contemporary off-duty actress quality, full color, cinematic. A beautifully striking 25 year old adult Chinese actress with very dark chestnut hair parted on the side swept in high volume arcs to the sides, light warm peach skin, captivating and confident eyes, controlled expressive dark arched brows and elegant defined almond eyes like a playful challenge. A high straight nose with a delicate slightly rounded tip, elegant cheekbones, naturally sculpted soft jaw, a distinctly ROUNDED chin, full muted rose-red lips, a slightly impish smile on one side. Polished contemporary makeup with professionally blended caramel eyeshadow, fine short top lash line, no exaggerated eyeliner. Sophisticated presence in a realistic coming of age movie photographed on the Dalian coastline.
+本次用内置 ImageGen 参照所给造型图重绘面部材质，替换旧版沈弦。下面是本次用于生成合成参考的完整描述。
+
+Game asset, single perfectly square texture. The adult woman in the provided reference is our target. Extract and redraw her FACE with highest possible identity fidelity without any dirt, injury or hair occlusion, aligned into a strictly orthographic front-facing neutral game albedo portrait for UV projection on a 3D mesh. Keep the elegant youthful 25 year old East Asian CGI heroine's exact slender long V-line jaw and narrow softly pointed chin, fine straight slim nose, subtly high cheekbones, calm slightly stern expression, thin dark brown softly arched eyebrows, deep-set expressive narrow long almond dark brown eyes with smoky brown eyeliner tapered up at the outer corners, natural defined lashes. Small soft sculpted rose-peach lips in relaxed closed position, absolutely no smile or dimples. Beautiful, naturalistic skin of fine pore detail, fair ivory peach complexion. Preserve the film character's specific facial proportions and style as much as possible, ultra high-end realistic CGI, subtle pigmentation variation. No cuts, no mud or stains. Absolutely straight-on symmetric pose looking into the lens. Both eyes open, same height. Even shadowless neutral diffuse light, very flat softbox, no cast shadows, no rim lighting. Square ultra close crop from high bare forehead to just below the chin. Full visible chin, both ears visible, head fills frame. Hair pulled completely away from face, tucked behind ears, no bangs. No lettering, no accessories, no scene or clothing visible. Solid neutral peach backdrop.
 
 ## [许棠](../game/winter/tang.png)
 
 Create one square neutral diffuse reference headshot for a very high-fidelity 3D game character, 1024 x 1024 square crop, live action photography of a completely invented gorgeous Chinese actress in her mid twenties, NOT a specific celebrity or existing fictional character, mature modern genuine beauty. No artificial filters, not illustration. Perfectly straight on face with centered head and eyes exactly level, no turn, no tilt. Face fills the square. Frame exactly from hair crown just above top of frame to the entire chin ending just above the bottom of the frame. Only the very uppermost edge of neck visible. Eyes looking straight at us softly like she is listening to her best friend. A restrained yet warm closed mouth smile, slight asymmetry where one corner of her mouth lifts; vivid detailed gentle irises and natural small catchlights, realistic lashes, subtle under-eye folds, a few stray eyebrow hairs, natural skin pores, fine peach fuzz and a little color in cheeks. No artificial skin smoothing or porcelain skin. An accurate portrait shot on an 85mm full-frame studio camera under very broad soft neutral daylight wraparound lighting, light neutral gray background. Both sides evenly exposed, delicate ambient occlusion under chin and nostrils. Barely perceptible soft nose shadow. Her hairline should have realistic wispy baby hairs and soft variations, visible forehead. Hair must stay off her eyes and most of her cheeks; no jewelry or accessories. Contemporary off-duty actress quality, full color, cinematic. A heartwarmingly pretty 24 year old adult Chinese female film actress with a bright, softly rounded face, dimpled cheeks, clear dark brown lively eyes softly curved with a secret mischievous smile, realistic warm skin with a few tiny delicate freckles over her short subtly upturned nose, natural full blushing peach lips, soft cheeks and a ROUNDED chin, light makeup, graceful natural brows. Deep mocha brown short layered hair, side part tucked behind one ear. Small wispy bangs along the side of the forehead with no hair across eyes or brows. She looks like an outgoing funny photographer who is usually on the other side of the camera.
+
+## 其他人物与说话测试
+
+`others.py` 为赵原、小舟、玩家和售卖员保留原图集，分别校准脸型、眼睑、口腔、耳廓、发帽与颈部。这四人没有套用扫描数据。三位女主可在标题页按 K 再按 8，按 V 测试台词。林夏播放现有录音，沈弦与许棠由文本驱动，未新增配音或面捕。

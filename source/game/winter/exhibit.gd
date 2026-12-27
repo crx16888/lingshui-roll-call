@@ -24,11 +24,52 @@ var pending=false
 var orbit=.0
 var target=.0
 var generation=0
+const TAKES=["","你镜头歪了。看桥面，别跟着浪走。","原来镜头里的人，是这么紧张啊。"]
+var reading=""
+var read_time=.0
+func perform(w):
+ w.radio.say("-")
+ if reading=="":
+  if selected==0:w.radio.say("lin10")
+  reading=w.radio.caption if selected==0 else TAKES[selected]
+ else:reading=""
+ read_time=.0
+var studio=false
+var speed=.0
+var travelled=.0
+var step_time=-1.
+var focus_distance=1.
+var focus=true
+var glass:MeshInstance3D
+var captions:Array[Label3D]=[]
+var blurred=false
+func preview(w):
+ studio=true;selected=1;final=false;mode=0;gesture=0;expression=0
+ target=.337;orbit=target
+ w.pair=false;w.solo=true;w.lens=2;w.taken=true
+ w.panel("album")
+ compose(w)
 func leave():
+ reading="";read_time=.0
+ captions.clear();blurred=false
+ studio=false;step_time=-1.;speed=.0;travelled=.0;glass=null
  generation+=1;pending=false
 func mount(w):
  leave()
- if w.idx==0:prints.clear()
+ if w.idx==0 and w.key!="preview":prints.clear()
+ glass=MeshInstance3D.new()
+ glass.mesh=QuadMesh.new()
+ glass.mesh.size=Vector2(2,2)
+ glass.material_override=ShaderMaterial.new()
+ glass.material_override.shader=preload("res://winter/focus.gdshader")
+ glass.material_override.render_priority=-100
+ glass.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ glass.extra_cull_margin=512.
+ glass.visible=false
+ w.b.add_child(glass)
+ # Transparent exhibit labels would otherwise float above the depth pass.
+ for child in w.b.find_children("*","Label3D",true,false):
+  if child.visible:captions.append(child)
  for i in 3:
   var a=w.friend([0,5,6][i],PEOPLE[i])
   a.rotation.y=w.b.angles[PEOPLE[i]]
@@ -107,8 +148,9 @@ func compose(w):
  var name_key=PEOPLE[selected]
  var a=w.actors[name_key]
  var middle=Vector3(-4.57,0.,2.5) if final else w.b.marks[name_key]
+ if studio:middle=Vector3(-5.65,0.,2.52+travelled)
  var eye_delta=Vector3(0,0,1)
- if not final:eye_delta=(w.kit.view(name_key)[0]-middle)*Vector3(1.,0.,1.)
+ if not final and not studio:eye_delta=(w.kit.view(name_key)[0]-middle)*Vector3(1.,0.,1.)
  eye_delta=eye_delta.normalized().rotated(Vector3.UP,orbit)
  var group=mode==2
  var pair=mode==1
@@ -122,6 +164,11 @@ func compose(w):
   distance=([4.47,3.86,3.72] if group else [3.92,2.72,1.98])[w.lens]
   angle=([34.,29.,25.] if group else [32.,30.,25.])[w.lens]
   elevation=[1.2,1.43,1.553][w.lens]
+ if studio:
+  height=[.918,1.358,1.533][w.lens]*h
+  elevation=[1.15,1.565,1.613][w.lens]*h
+  distance=[3.96,2.05,1.231][w.lens]
+  angle=[30.4,25.7,18.98][w.lens]
  var pt=middle+eye_delta*distance+Vector3.UP*elevation
  var right=Vector3.UP.cross(eye_delta).normalized()
  w.cut(pt,middle+Vector3.UP*height,angle)
@@ -141,13 +188,32 @@ func compose(w):
    # The tripod can orbit around a planted subject. No spinning the character with it.
    face-=orbit
    yaw0=[.30,-.24,.36][selected]
+  if studio:
+   face=PI;yaw0=.0;person.posing=step_time<0.
   person.rotation.y=face+yaw0
   person.expression=expression if k==name_key else 1 if pair else 0
   person.gesture=gesture if k==name_key else 0
   person.attention=.35 if gesture==1 else .97
-  person.tick(.24 if w.ui_time<.09 else .0,pt)
+  person.candid=studio
+  if studio:person.attention=.405 if step_time<0. else .06
+  if not studio:person.tick(.24 if w.ui_time<.09 else .0,pt)
 func tick(w,dt):
+ if is_instance_valid(glass):
+  glass.visible=focus and w.ui in ["album","talk"] and w.g.options.quality>0
+  if blurred!=glass.visible:
+   blurred=glass.visible
+   for label in captions:label.visible=not blurred
+  if glass.visible:glass.material_override.set_shader_parameter("plane",focus_distance)
  if w.ui!="album" or pending:return
+ if studio and reading!="":
+  read_time+=dt
+  if read_time>(w.radio.voice.stream.get_length()+.44 if selected==0 else len(reading)/5.23+.38):reading=""
+ if studio and step_time>=.0:
+  step_time+=dt
+  speed=1.153*smoothstep(.0,.49,step_time)*(1.-smoothstep(3.51,4.27,step_time))
+  travelled+=dt*speed
+  if step_time>4.76:step_time=-1.;speed=.0
+  compose(w)
  var held=float(Input.is_key_pressed(KEY_E))-float(Input.is_key_pressed(KEY_Q))
  if not w.g.auto_test:target=clampf(target+held*dt*1.25,-1.19 if final else -3.14,1.19 if final else 3.14)
  if absf(target-orbit)>.0001:
@@ -156,28 +222,38 @@ func tick(w,dt):
 func handle(w,k):
  if k==KEY_Q or k==KEY_E:
   target=clampf(target+(.134 if k==KEY_E else -.134),-1.19 if final else -3.14,1.19 if final else 3.14)
+ elif k==KEY_V and studio:action(w,"perform")
+ elif k==KEY_B:action(w,"focus")
  elif k==KEY_F:action(w,"lens")
  elif k==KEY_Y:action(w,"feeling")
  elif k==KEY_T:action(w,"stance")
  elif k==KEY_J:w.choose("save")
  elif k==KEY_C:action(w,"center")
  elif k==KEY_SPACE:action(w,"print")
- elif k==KEY_TAB and final:action(w,"model")
+ elif k==KEY_TAB and (final or studio):action(w,"model")
  else:return false
  return true
 func action(w,id):
  if pending or w.g.gallery.writing:return
  match id:
+  "perform":perform(w);return
+  "focus":focus=not focus
+  "walk":
+   if step_time<0.:
+    w.lens=0;step_time=.0;travelled=.0
+   elif step_time<3.51:step_time=3.51
   "lens":w.lens=(w.lens+1)%3
   "feeling":expression=(expression+1)%4
   "stance":gesture=(gesture+1)%3
   "center":target=.0;orbit=.0
   "model":
+   if studio and reading!="":perform(w)
    selected=(selected+1)%3;mode=0
-   gesture=int(w.flags.get("take"+str(selected),0))
+   gesture=0 if studio else int(w.flags.get("take"+str(selected),0))
   "type":mode=(mode+1)%3
   "pair":mode=1 if mode!=1 else 2
   "print":
+   if studio:action(w,"walk");return
    if final:w.finish()
    else:develop(w)
    return
@@ -228,15 +304,22 @@ func proof(h,w,u):
  h.word("关闭游戏后只保留选片记录。拍摄时按 J，可以单独保存照片。",87,581,19,u.MUTED)
 func hud(h,w,u):
  u.frame(h,42,40,1516,822,28.)
- h.word(("最后一张" if final else "第 %02d 幅   /   "%(selected+1)+TITLE[selected]),78,88,24,u.WHITE,h.bold,0,4)
- h.word("Q / E  环绕     C  回正     F  焦距     T  姿势     Y  表情     J  存照片",1516,88,18,u.WHITE,h.bold,2,4)
+ h.word(("海风来信    /    人物近景" if studio else "最后一张" if final else "第 %02d 幅   /   "%(selected+1)+TITLE[selected]),78,88,24,u.WHITE,h.bold,0,4)
+ h.word("Q / E  环绕     C  回正     F  焦距     T  姿势     Y  表情     B  景深     J  存照片",1516,88,18,u.WHITE,h.bold,2,4)
  h.word("全员" if mode==2 else NAMES[selected]+"    /    "+ROLE[selected],78,739,20,u.WHITE,h.bold,0,4)
  var opts=[["save","保存 PNG"],["lens","镜头  /  "+["全身","中景","特写"][w.lens]],["stance","姿势  /  "+["自然","抬手","迎风"][gesture]],["center","机位回正"]]
  if final:
   opts[3]=["model","换人  /  "+NAMES[(selected+1)%3]]
   opts.append(["type",["双人照","四人合照","单人照"][mode]])
  opts.insert(3,["feeling","表情  /  "+FACES[expression]])
- opts.append(["print","完成番外" if final else "选入摄影展"])
+ if studio:
+  if reading!="":
+   h.word(reading,800,672,27,u.WHITE,h.bold,1,5)
+  h.word("V  台词      Tab  换人      空格  走动或停下      Esc  回到章节",1516,739,18,u.WHITE,h.bold,2,4)
+  opts[4]=["model","换人  /  "+NAMES[(selected+1)%3]]
+  opts.append(["perform","结束台词" if reading!="" else "台词  /  "+("原声" if selected==0 else "口型")])
+  opts.append(["walk","走一段" if step_time<0. else "停下"])
+ else:opts.append(["print","完成番外" if final else "选入摄影展"])
  var gap=1434./opts.size()
  for i in opts.size():
   u.chip(h,opts[i][0],opts[i][1],83+gap*i,767,gap-13,0,i==opts.size()-1,62)
