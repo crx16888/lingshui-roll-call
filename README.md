@@ -14,7 +14,7 @@
 
 ## 下载 0.2.0 公开体验版
 
-**每个 ZIP 都含四个广播频道、四章剧情及全部模式。只需按电脑系统选一份，完整解压后启动。** 无需账号、联网或安装 Godot。
+**每个桌面版 ZIP 都含四个广播频道、四章剧情及全部模式。只需按电脑系统选一份，完整解压后启动。** 无需账号、联网或安装 Godot。
 
 | 系统 | 直接下载 | 解压后打开 |
 | --- | --- | --- |
@@ -60,5 +60,9 @@
 本仓库用于分发可玩版本、游戏网页和说明。截图由游戏渲染，部分画面为演示布置。若遇到问题，可在 [Issues](https://github.com/crx16888/lingshui-roll-call/issues) 留下系统、显卡、运行版本及复现步骤。请勿附上个人资料。
 
 ## 接手开发
+
+**[下载完整 Godot 工程 · 205 MiB](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/GodotProject-0.2.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
+
+解压后使用 Godot 4.8 导入 `game/project.godot`，等资源导入后按 **F5**。这个独立压缩包包含完整地图。GitHub 自动生成的 Source code 对应发布当时的早期快照，请使用这里的工程包或 main 分支。
 
 [游戏工程](source/) 内有 Godot 脚本、着色器、素材、场景处理工具与 [测试说明](source/TESTING.md)。从 [main 分支](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 克隆或下载后，按 [源码启动指南](source/README.md) 还原与网页共用的地图。需要了解创作目标、取舍、每章机制、配音覆盖与后续开发建议，先读 [项目交接](source/CONTEXT.md)。
