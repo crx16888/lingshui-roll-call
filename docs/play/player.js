@@ -215,7 +215,7 @@ launch.onclick=async()=>{
     $('#info').textContent=winterOn?'WASD 移动，E 互动，X 自动引路。按 Esc 暂停。':'按 K 进入冬季篇，按 L 切换广播，按 Esc 暂停。';
     for(let attempt=0;attempt<4;attempt++){
       try{
-        const res=await fetchBytes('maps.json?v=0390813bd0',request.signal);
+        const res=await fetchBytes('maps.json?v=5c1a26933e',request.signal);
         manifest=JSON.parse(new TextDecoder().decode(res));
         break;
       }catch(e){
