@@ -1,18 +1,18 @@
 # 凌水 · 晚点名　项目交接
 
-[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.7.0/GodotProject-0.7.0.zip)　·　[0.7.0 测试和已知限制](TESTING.md)
+[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.8.0/GodotProject-0.8.0.zip)　·　[0.8.0 测试和已知限制](TESTING.md)
 
 立项稿保留了最初的首关脚本、声音设计、场景标准、原型测试目标和工作量预估。参考图取自上游模型，时间和指标是当时的计划。当前实际功能、覆盖范围和测试结果以本文及版本记录为准。
 
 ## 目前的版本
 
-冬季扩展篇已完成五章、六个日常短篇、海边番外《考完去看海》和十八张随手记。开发细节、地图边界、配音覆盖、选项与兼容性见 [《考完见》开发交接](WINTER.md)。[冬季初版企划](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf) 中的时长和验收样本数是目标。以下保留原作设计与取舍。
+冬季扩展篇已完成五章、六个日常短篇、海边番外《考完去看海》和《风从海上来》，共有二十一张随手记。开发细节、地图边界、配音覆盖、选项与兼容性见 [《考完见》开发交接](WINTER.md)。[冬季初版企划](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf) 中的时长和验收样本数是目标。以下保留原作设计与取舍。
 
 ## 最初的目标
 
 让熟悉大连理工大学凌水校区的人，一进游戏就能认出主楼广场。玩家作为校园中的一名学生，在架空的丧尸入侵事件里寻找失联同伴。希望第一次就能玩到一个有结局的第一人称射击游戏，之后还能把体验版发给朋友。独立虚构作品，与学校、原模型作者没有隶属或背书关系。
 
-第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.7.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
+第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.8.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
 
 ## 一局的节奏
 

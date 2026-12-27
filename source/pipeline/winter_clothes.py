@@ -636,6 +636,9 @@ def shade(g):
 
 
 def clothes(idx):
+    if idx in (0,5,6,7):
+        from fashion import tailored
+        return tailored(idx)
     coat=Shape('coat')
     _body(coat,idx)
     pieces=[coat]

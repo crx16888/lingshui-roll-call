@@ -3,7 +3,7 @@ extends SceneTree
 # The base suite covers alternate routes, pause, keyboard/mouse games and
 # genuine ConfigFile write/read cycles using a new private QA profile.
 func cases():
- return [[0,0],[0,1],[0,2],[1,0],[1,1],[2,0],[2,1],[2,2],[2,3],[4,0],[4,1],[5,0],[5,1],[6,1],[7,2],[8,1],[9,1],[10,1],[11,0],[11,1],[11,2]]
+ return [[0,0],[0,1],[0,2],[1,0],[1,1],[2,0],[2,1],[2,2],[2,3],[4,0],[4,1],[5,0],[5,1],[6,1],[7,2],[8,1],[9,1],[10,1],[11,0],[11,1],[11,2],[12,0],[12,1],[12,2]]
 
 func sandbox_valid():
  var base=OS.get_environment("WINTER_QA_HOME")
@@ -67,7 +67,7 @@ func test():
    seen[t]=seen.get(t,0)+1
    if "--trace" in OS.get_cmdline_user_args():print("QA ",mode," ",t)
    if w.ui=="" and not w.fight:
-    if key in ["bonus","number","screen","cup","draw","invite","quiet","audio","transmit","tripod","portrait","stairs","ask","cards","walkout","reunion","seaframe"] and mode==1 and not track.get("restored_"+key,false):
+    if key in ["bonus","number","screen","cup","draw","invite","quiet","audio","transmit","tripod","portrait","stairs","ask","cards","walkout","reunion","seaframe","sit_shen","proof","lastshot"] and mode==1 and not track.get("restored_"+key,false):
      track["restored_"+key]=true
      await check_reload()
     if not travel():
@@ -100,6 +100,17 @@ func test():
     if not report(w.ui!="puzzle",t+" completion"):break
    elif w.ui=="album":
     report(w.taken,"photo")
+    if w.lvl==7:
+     hit(KEY_F);advance(.127);hit(KEY_T);hit(KEY_Q);advance(.44)
+     report(w.exhibit.target<.12 and w.lens==((mode if w.idx<3 else 1)+1)%3,"gallery portrait tools")
+     hit(KEY_C)
+     if w.idx==4:
+      report(w.flags.partner==mode,"partner")
+      for j in 3:w.choose("type")
+      report(w.pair and w.actors.self.visible,"pair reprise")
+      hit(KEY_TAB);report(w.solo and w.exhibit.selected!=mode,"switch")
+     hit(KEY_SPACE)
+     continue
     if w.actors.has("lin") and w.actors.has("self"):
      var was_pair=w.pair
      w.choose("pair");report(w.pair!=was_pair and w.actors.self.visible and w.actors.lin.visible,"pair")
@@ -174,7 +185,7 @@ func answer():
  var k=w.branch
  match k:
   "wavepick","seaquiet":return mode%2
-  "ocean":return mode
+  "ocean","pose","date":return mode
   "study":return mode
   "cards":return mode
   "reply","chalk","charge","invite","quiet":return posmod(mode,3)

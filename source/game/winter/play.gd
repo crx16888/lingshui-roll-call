@@ -2,7 +2,8 @@ extends Node3D
 const S=preload("res://winter/story.gd")
 const STORY=preload("res://winter/director.gd")
 const SAVE="user://winter_06.cfg"
-const SCENES=["hall","dining","cafe","street","studio","autumn","sea"]
+const SCENES=["hall","dining","cafe","street","studio","autumn","sea","gallery"]
+var exhibit=preload("res://winter/exhibit.gd").new()
 var painter=preload("res://winter/ink.gd").new()
 var radio=preload("res://winter/radio.gd").new()
 var nav=preload("res://winter/navigation.gd").new()
@@ -70,7 +71,7 @@ func setup(game,chapter=-1):
  g.camera.add_child(hand);hand.setup(g.models)
  add_child(radio);radio.setup(g)
  if chapter<0:hub()
- else:begin(11 if chapter==5 else clampi(chapter,0,4))
+ else:begin(12 if chapter==6 else 11 if chapter==5 else clampi(chapter,0,4))
 func read_saves(data):
  var choices=data.get_value("winter","choices",{})
  var entries=data.get_value("winter","steps",{})
@@ -78,7 +79,7 @@ func read_saves(data):
  var ask=data.get_value("winter","peace",false)
  quiet=ask is bool and ask
  if choices is Dictionary:
-  for id in ["study","invite","message","mistake","reply","channel","note","drink","side","paper","inscription","walk","tide","ocean"]:
+  for id in ["study","invite","message","mistake","reply","channel","note","drink","side","paper","inscription","walk","tide","ocean","take0","take1","take2","partner"]:
    var item=choices.get(id)
    if item is int and item>=0 and item<=(3 if id=="drink" else 2):flags[id]=item
   for id in ["dry","egg","fresh"]:
@@ -90,7 +91,7 @@ func read_saves(data):
    flags.pages=[]
    for val in choices.pages:
     if val is int and val>=0 and val<book.NOTES.size() and val not in flags.pages:flags.pages.append(val)
- for i in 12:
+ for i in 13:
   var id=str(i)
   var cap=S.LONG[i].size() if i<5 else S.SHORT[i-5].size()
   if entries is Dictionary and entries.get(id) is int and entries[id]>=0 and entries[id]<cap:saved[id]=entries[id]
@@ -147,6 +148,7 @@ func clear_fight():
  g.health=100.;g.pending_sounds.clear()
  fight=false;armed=false
 func mount(n):
+ exhibit.leave()
  if b:
   b.visible=false;b.queue_free()
  actors.clear();clear_fight();radio.say("-")
@@ -163,8 +165,8 @@ func mount(n):
  g.world=b;g.reset_combat()
  g.gun.visible=false;g.apply_options();g.camera.far=343.
  g.elapsed=.0;g.hint="";g.bound_flash=.0;g.initial_tips=0.
- if lvl==6:kit.sunset(weather,g.camera)
- radio.coast(lvl==6)
+ if lvl>=6:kit.sunset(weather,g.camera)
+ radio.coast(lvl>=6)
  if lvl==5:
   weather.env.fog_light_color=Color("ffe4bc")
   weather.sun.light_color=Color("ffcd83")
@@ -180,11 +182,18 @@ func friend(id,mark,name_key="",sit=false):
  var a=preload("res://winter/friend.gd").new()
  b.add_child(a)
  a.position=b.marks[mark];a.rotation.y=b.angles[mark];a.setup(g.models,id,sit)
- if lvl==6:a.wind=1.
- a.physiognomy.set_shader_parameter("shade",.73 if night and lvl!=4 else .94 if lvl==6 else 1.)
+ if lvl>=6:a.wind=1.
+ var shade=.73 if night and lvl!=4 else .94 if lvl>=6 else 1.
+ # WebGL delivers a darker diffuse response than the native mobile renderer.
+ if OS.has_feature("web"):
+  shade*=1.47 if lvl>=6 else 1.21
+  a.hair.set_shader_parameter("web_fill",1.)
+ a.physiognomy.set_shader_parameter("shade",shade)
  actors[mark if name_key=="" else name_key]=a
  return a
 func actors_for_scene():
+ if lvl==7:
+  exhibit.mount(self);return
  if lvl==0 and not night:friend(0,"lin","lin",true)
  if lvl in [1,2] and not night:
   friend(4,"vendor")
@@ -244,7 +253,7 @@ func load_point():
  if lvl==4 and idx in [3,4,5] and not shorts:pose_people(false)
  intro=4.35;fade=.84
  task()
- if idx>0 and not (idx==[8,7,7,12,0,0,0][lvl] or (lvl==0 and idx==7)):
+ if idx>0 and not (idx==[8,7,7,12,0,0,0,0][lvl] or (lvl==0 and idx==7)):
   var old=steps[idx-1][1]
   if lvl==3 and not night:
    var previous=kit.path().get(old,[b.xz(b.marks[old])])
@@ -286,6 +295,7 @@ func task():
  if key=="fruit":
   actors.date.wave=false
   actors.date.rotation.y=.44
+ if lvl==7:exhibit.prepare(self)
  if lvl==6:
   var ready=key in ["shutter","seaframe"]
   for who in ["zhao","zhou"]:actors[who].visible=ready and int(flags.get("ocean",1))!=0
@@ -329,7 +339,8 @@ func interact():
   else:toast("靠近标记再互动　 ·　 "+guide_label()+" 自动走过去",1.9)
   return
  nav.follow=false;g.velocity3=Vector3.ZERO;g.clear_buttons()
- STORY.start(self,key)
+ if lvl==7:exhibit.start(self)
+ else:STORY.start(self,key)
 func use_hand():
  if hand.using or hand.item=="":return
  hand.use()
@@ -445,10 +456,11 @@ func choose(id):
  if id=="opt":g.execute("settings");return
  if id=="open":g.gallery.show(g);return
  if id=="next":
-  begin((slot+1)%12);return
+  begin((slot+1)%13);return
  if id=="save":
-  if g.gallery.writing:return
+  if g.gallery.writing or exhibit.pending:return
   g.gallery.capture(g);image_saved=true;return
+ if lvl==7 and ui=="album":exhibit.action(self,id);return
  if id=="group":portrait(false);return
  if id=="solo":portrait(false,true);return
  if id=="lens":
@@ -468,7 +480,8 @@ func choose(id):
   var i=int(id.substr(1))
   if i<0 or i>=prompt.size():return
   fx("clack",-20.)
-  STORY.answer(self,branch,i)
+  if lvl==7:exhibit.answer(self,branch,i)
+  else:STORY.answer(self,branch,i)
 func shoot_photo():
  if aim.length()>15.:
   toast("两条檐线还没重合，按空格自动校正",2.6);return
@@ -482,6 +495,7 @@ func guide_key():
 func guide_label():
  return OS.get_keycode_string(guide_key())
 func handle(e):
+ if exhibit.pending:return true
  if g.state in ["settings","keys","tuner","credits"]:return false
  var play=ui==""
  var pressed=e is InputEventKey and e.pressed and not e.echo
@@ -517,6 +531,7 @@ func handle(e):
   if a==KEY_G and not fight:g.quick_turn();return true
   if a==KEY_F and not fight:use_hand();return true
   return not armed
+ if ui=="album" and lvl==7 and pressed and exhibit.handle(self,k):return true
  if ui=="album" and lvl==6:
   if k==KEY_Q or k==KEY_E:
    pan=clampf(pan+(.082 if k==KEY_E else -.082),-.41,.41)
@@ -535,6 +550,7 @@ func handle(e):
   choose(g.hud.clicked(e.position))
  if pressed:
   if ui=="talk" and k>=KEY_1 and k<=KEY_3:choose("a"+str(k-KEY_1))
+  elif ui=="hub" and k==KEY_7:begin(12)
   elif ui=="hub" and k==KEY_6:begin(11)
   elif ui=="hub" and k>=KEY_1 and k<=KEY_5:choose("slot"+str(k-KEY_1))
   elif k in [KEY_LEFT,KEY_UP,KEY_W]:g.hud.move_select(-1)
@@ -582,16 +598,18 @@ func frame(dt):
  if key=="frost" and ui=="talk":
   var frost=b.get_node_or_null("HallFrost")
   if frost:frost.material_override.set_shader_parameter("trace",lerpf(.3,1.,smoothstep(1.6,3.27,ui_time)))
+ if lvl==7:exhibit.tick(self,dt)
  book.tick(self)
  hand.dialogue=ui=="talk"
  hand.tick(dt,g.player_speed if ui=="" else .0)
  for k in actors:
   var a=actors[k]
   if a.visible:
-   var talking=(k==radio.who and radio.voice.playing) or (ui=="talk" and ui_time<minf(4.5,line.length()*.125) and by in ["林夏","小舟","赵原"] and k=={"林夏":"lin","小舟":"zhou","赵原":"zhao"}.get(by))
+   var talking=(k==radio.who and radio.voice.playing) or (ui=="talk" and ui_time<minf(4.5,line.length()*.125) and by in ["林夏","小舟","赵原","沈弦","许棠"] and k=={"林夏":"lin","小舟":"zhou","赵原":"zhao","沈弦":"shen","许棠":"tang"}.get(by))
    a.tick(dt,g.camera.position,talking)
  weather.tick(b,g.position3,dt)
  var values={"pain":g.ouch,"critical":1. if g.health<31. else .0,"healing":g.heal_fx,"storm":.12 if night and not weather.indoor else 0.,"menu":0.,"veil":.0,"fl":0.}
  for k in values:g.screen_shader.set_shader_parameter(k,values[k])
 func draw(h):
+ if exhibit.pending:return
  painter.draw(h,self)
