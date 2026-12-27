@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#081015">
+<meta name="description" content="今晚，主楼广场的广播还在点名。大连理工大学凌水校区背景的独立单人生存 FPS，四套中文广播。在线玩、听方言、逛校园，或免费下载 Windows、macOS 和 Linux 版。">
+<meta property="og:title" content="凌水 · 晚点名 | 点到名字的同学，请回答。">
+<meta property="og:description" content="凌水校园生存 FPS。主楼广场、彩虹桥、银杏路、中心体育场。普通话、东北话、四川话和粤语，任选一个频道。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crx16888.github.io/lingshui-roll-call/">
+<meta property="og:image" content="https://crx16888.github.io/lingshui-roll-call/media/cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://crx16888.github.io/lingshui-roll-call/">
+<link rel="icon" href="media/icon.png" type="image/png">
+<link rel="apple-touch-icon" href="media/icon.png">
+<link rel="preload" href="media/rain.webp" as="image" fetchpriority="high">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="site.css">
+<title>凌水 · 晚点名　｜　校园生存 FPS</title>
+<script defer src="samples.js"></script>
+<script defer src="site.js"></script>
+<script defer src="tour.js"></script>
+</head>
+<body>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0"><defs>
+<symbol id="tower" viewBox="0 0 32 32"><circle cx="16" cy="12" r="2.25" fill="currentColor"/><path d="m10 29 6-14 6 14m-10-5h8M9 5a10 10 0 0 0 0 14M23 5a10 10 0 0 1 0 14M6 2a14.4 14.4 0 0 0 0 20M26 2a14.4 14.4 0 0 1 0 20"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="share" viewBox="0 0 24 24"><circle cx="5" cy="12" r="3"/><circle cx="18" cy="5" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8 10 7-4m-7 8 7 4"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5v17L21 12z"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path stroke-width="5" d="M8 4v16m8-16v16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+<symbol id="contract" viewBox="0 0 24 24"><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></symbol>
+<symbol id="listen" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12m4-15v18m4-14v10m4-12v14m4-9v4"/></symbol>
+<symbol id="turn" viewBox="0 0 24 24"><path d="M9 5C-1 6 0 16 12 16s13-10 3-11M8 12l4 4-4 4"/></symbol>
+<symbol id="restart" viewBox="0 0 24 24"><path d="M5 8a8.5 8.5 0 1 1 0 8M4 3v6h6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="1.5"/><path d="M5 16H3V3h12v2"/></symbol>
+</defs></svg>
+<a class="skip" href="#download">跳到下载区</a>
+<main>
+<section class="hero ts-terrain" aria-labelledby="gametitle" id="top">
+ <img class="backdrop" src="media/rain.webp" alt="" width="2400" height="1350" fetchpriority="high">
+ <canvas id="drizzle" aria-hidden="true"></canvas>
+ <nav class="topbar bound" aria-label="游戏导航">
+  <a class="brand" href="./" rel="home"><svg><use href="#tower"/></svg><span>凌水广播站</span></a>
+  <div class="links"><a href="#radio">方言试听</a><a href="#story">剧情章节</a><a href="#campus">全景漫游</a><a href="#download">下载游戏</a></div>
+  <button class="send" data-share="home"><svg><use href="#share"/></svg>分享<span>给朋友</span></button>
+ </nav>
+ <div class="hero-body bound">
+  <div class="eyebrow"><i class="live"></i> 凌水校区 <span>/</span> 18:47 <span>/</span> 主楼广场</div>
+  <h1 class="title" id="gametitle"><img src="media/title.png" width="1200" height="240" alt="凌水·晚点名"></h1>
+  <p class="subtitle">LINGSHUI &nbsp; / &nbsp; ROLL CALL</p>
+  <p class="lede">“点到名字的同学，请回答。”</p>
+  <p class="blurb">暴雨封住了校园，广播里还有三个名字没人答到。<br>在丧尸围上来之前，找到他们。</p>
+  <div class="action"><a class="ts-button playlink" href="play/"><svg><use href="#play"/></svg>在线游玩</a><a class="alternate" href="#download"><svg><use href="#down"/></svg>下载桌面版</a></div>
+  <div class="hero-note">中文单人 FPS <b>·</b> 免费体验 <b>·</b> <span>建议电脑键鼠</span></div>
+ </div>
+ <div class="hero-tail bound">
+  <a class="to-tuner" href="#radio"><svg><use href="#listen"/></svg><span id="tease">普通话　东北话　四川话　粤语</span><svg class="arr"><use href="#arrow"/></svg></a>
+  <button class="clip" data-film><span class="thumb"><img src="media/rainbow.webp" alt="" width="1280" height="720"><svg><use href="#play"/></svg></span><span>实机演示<small>00:45</small></span></button>
+ </div>
+</section>
+<section class="section radio" id="radio" aria-labelledby="tuning">
+ <div class="bound">
+  <div class="kicker"><svg><use href="#tower"/></svg> 校园电台 <i></i> <span>ON AIR</span></div>
+  <div class="section-head"><h2 id="tuning">今晚，听哪种话？</h2><p>选个频道，听听广播站、赵原和林夏的声音。<br>游戏里按 <kbd>L</kbd> 随时换台，也能单独选择字幕。</p></div>
+  <div class="tuner">
+   <div id="channels" role="group" aria-label="选择广播口音">
+    <button data-locale="zh" aria-pressed="true"><small>01</small>普通话<svg><use href="#listen"/></svg></button>
+    <button data-locale="db" aria-pressed="false"><small>02</small>东北话<svg><use href="#listen"/></svg></button>
+    <button data-locale="sc" aria-pressed="false"><small>03</small>四川话<svg><use href="#listen"/></svg></button>
+    <button data-locale="yue" aria-pressed="false"><small>04</small>粤语<svg><use href="#listen"/></svg></button>
+   </div>
+   <div class="console">
+    <div class="characters" role="group" aria-label="试听角色"><button aria-pressed="true">广播站</button><button aria-pressed="false">赵原</button><button aria-pressed="false">林夏</button></div>
+    <p id="dialogue" aria-live="polite">这里是凌水广播站。末班车还停在体育场，司机说，他再等一会儿。</p>
+    <div class="deck">
+     <button id="sound" aria-label="播放试听"><svg><use href="#play"/></svg></button>
+     <div id="track"><svg id="wave" viewBox="0 0 492 72" preserveAspectRatio="none" aria-hidden="true"></svg><input type="range" value="0" max="1000" step="1" id="scrub" aria-label="试听进度"></div>
+     <time id="duration">0:00 / 0:06</time>
+     <audio preload="none" id="sample"></audio>
+    </div>
+    <div class="air-note"><span id="coverage">普通话原声 · 70 / 70 句</span><span>合成配音，口音有差异</span></div>
+   </div>
+  </div>
+  <div class="radio-actions"><a class="ts-button playlink" href="play/?voice=zh"><span id="enter-name">用普通话开局</span><svg><use href="#arrow"/></svg></a><button data-share="voice" class="textlink"><svg><use href="#share"/></svg><span>分享这个频道</span></button></div>
+  <noscript>请使用支持 JavaScript 的浏览器试听，或直接下载桌面版。</noscript>
+ </div>
+</section>
+<section class="story" id="story" aria-labelledby="storyh">
+ <div class="story-bg"><img id="chapter-img" src="media/first.webp" alt="游戏中雨夜的主楼广场" loading="lazy" width="1440" height="810"></div>
+ <div class="story-inner bound">
+  <div class="kicker">四章剧情 <i></i> <span id="counter">01 / 04</span></div>
+  <div class="chapter-copy" aria-live="polite"><p id="place-time">第一章　·　主楼广场</p><h2 id="storyh">再喊一遍</h2>
+  <p id="mission">主楼台阶上还有一块备用电芯。取回来，守住电台，等第一声回应。</p></div>
+  <div class="chapter-list" role="group" aria-label="选择章节介绍">
+   <button aria-pressed="true"><span>01</span> 主楼广场</button>
+   <button aria-pressed="false"><span>02</span> 彩虹桥</button>
+   <button aria-pressed="false"><span>03</span> 银杏路</button>
+   <button aria-pressed="false"><span>04</span> 中心体育场</button>
+  </div>
+ </div>
+</section>
+<section class="section campus" id="campus" aria-labelledby="campush">
+ <div class="bound">
+  <div class="kicker">凌水校区 <i></i> <span>360°</span></div>
+  <div class="section-head"><h2 id="campush">沿着末班车，逛一圈校园。</h2><p>游戏场景实机环视。拖动画面转身，点击站名换地点。<br>六站任务全程约 2.04 公里，距离按游戏模型计算。</p></div>
+  <div id="route" role="group" aria-label="末班车起点及六站"></div>
+  <div id="stage">
+   <canvas id="window" aria-label="校园全景，方向键转向，加减号缩放，空格复位" tabindex="0"></canvas>
+   <div class="scene-name"><small id="number">01</small><div id="place"></div></div>
+   <div id="compass"><svg id="needle" viewBox="0 0 24 24"><path d="M12 2 19 21 12 17 5 21z"/></svg><span id="angle">000°</span></div>
+   <span id="wait" role="status">正在加载环视画面</span>
+   <span id="gesture" hidden><svg><use href="#turn"/></svg>拖动环视</span>
+   <div class="tourbuttons">
+    <button id="prev" aria-label="上一处"><svg class="flip"><use href="#arrow"/></svg></button>
+    <button id="next" aria-label="下一处"><svg><use href="#arrow"/></svg></button>
+    <button id="less" aria-label="缩小">−</button>
+    <button id="more" aria-label="放大">+</button>
+    <button id="reset" aria-label="复位视角"><svg><use href="#restart"/></svg></button>
+    <button id="fullscreen" aria-label="全屏环视"><svg><use id="expandIcon" href="#expand"/></svg></button>
+   </div>
+  </div>
+  <p id="panonote" aria-live="polite"></p>
+  <div class="extras"><span>更多视角</span><div id="stops" role="group" aria-label="更多校园视角"></div></div>
+ </div>
+</section>
+<section class="section modes" id="modes" aria-labelledby="modes-title">
+ <div class="bound switch">
+  <div class="mode-copy"><div class="kicker">其他玩法 <i></i> <span>EXTRA</span></div><h2 id="modes-title">广播结束以后</h2>
+   <div class="mode-list">
+    <button aria-pressed="true"><strong>最后一圈</strong><span>冲过十个计时门，击碎五个干扰核心。</span></button>
+    <button aria-pressed="false"><strong>无尽守台</strong><span>守住一个地标，或从全校九个落点中任选一处迎战。</span></button>
+    <button aria-pressed="false"><strong>校园漫游</strong><span>自由飞行或落地步行。按 T 换时段，左键留影。</span></button>
+   </div>
+  </div>
+  <figure><img id="mode-img" src="media/stadium.webp" loading="lazy" width="1440" height="810" alt="中心体育场夜场"><figcaption id="mode-caption">中心体育场　/　夜间</figcaption></figure>
+ </div>
+</section>
+<section class="section briefing" id="keys" aria-labelledby="keyh">
+ <div class="bound split">
+  <button class="film" data-film><img src="media/burst.webp" alt="第一章实机射击画面" loading="lazy" width="1280" height="720"><span><svg><use href="#play"/></svg>播放实机演示 <em>00:45</em></span></button>
+  <div class="key-copy">
+   <div class="kicker">键鼠操作 <i></i> <span>CONTROLS</span></div>
+   <h2 id="keyh">第一局，先找电芯。</h2><p>沿橙色菱形走到主楼台阶，靠近电芯按住 <kbd>E</kbd>。把录音信标扔到远处引开感染体，回到电台，再按住 <kbd>E</kbd>。</p>
+   <dl><div><dt>移动 / 奔跑</dt><dd>W A S D　 /　 Shift</dd></div><div><dt>射击 / 瞄准</dt><dd>左键　 /　 右键</dd></div><div><dt>装填 / 信标</dt><dd>R　 /　 Q</dd></div><div><dt>地图 / 暂停</dt><dd>M　 /　 Esc</dd></div></dl>
+  </div>
+ </div>
+</section>
+<section class="section download" id="download" aria-labelledby="downloadh">
+ <div class="bound">
+  <div class="kicker">公开体验版 <i></i> <span>v0.2.0</span></div>
+  <div class="section-head"><h2 id="downloadh">把凌水带回去。</h2><p>一个压缩包包含四个广播频道和全部地图。<br>完整解压后即可离线游玩，存档保存在本机。</p></div>
+  <div class="packages">
+   <a data-os="Windows" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/Lingshui-0.2.0-Windows-x64.zip"><strong>Windows</strong><span>Windows 10 / 11 · x64</span><span>打开 Lingshui.exe</span><em>223 MiB</em><svg><use href="#down"/></svg></a>
+   <a data-os="macOS" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/Lingshui-0.2.0-macOS-Universal.zip"><strong>macOS</strong><span>13 及以上 · Apple 芯片和 Intel</span><span>打开 凌水·晚点名.app</span><em>242 MiB</em><svg><use href="#down"/></svg></a>
+   <a data-os="Linux" href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/Lingshui-0.2.0-Linux-x64.zip"><strong>Linux</strong><span>x86_64 图形桌面</span><span>运行 Lingshui.x86_64</span><em>216 MiB</em><svg><use href="#down"/></svg></a>
+  </div>
+  <div class="sub-links"><a href="https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.2.0">GitHub 下载页 ↗</a><a href="https://github.com/crx16888/lingshui-roll-call/releases/download/v0.2.0/SHA256SUMS.txt">SHA-256 校验文件 ↓</a></div>
+  <p class="caution">Mac 应用已做本地临时签名，未通过 Apple 公证。Windows 程序未用商业证书签名。系统若提示无法确认发布者，也可选择 <a href="play/" class="playlink">在线游玩</a>。</p>
+ </div>
+</section>
+<section class="section faq" id="help" aria-labelledby="questions">
+ <div class="bound faq-inner">
+  <h2 id="questions">开局前</h2>
+  <div class="questions">
+   <details><summary>网页版和下载版有什么区别？</summary><p>网页需要支持 WebGL 2 的现代浏览器，开局约 65 MB，其他地图按需加载。大地图还需约 124 MB，首次进入请稍候。两版的剧情和模式相同，显示效果随设备而异。桌面版可离线玩，网页进度只保存在当前浏览器。两边存档互相独立。</p></details>
+   <details><summary>怎么单独换语音和字幕？</summary><p>标题页按 L，或点右上角「广播语言」。数字 1 到 4 切换频道，左右键选角色，空格试听，Tab 改字幕，回车保存。游戏中按 Esc 在「设置」里也可以调整。</p><p>四个频道均有 70 句字幕。普通话和四川话各有 70 句语音。东北话开场 5 句、粤语彩虹桥后 4 句与银杏路 7 句保留普通话。合成声音的口音、声线与部分读音可能有差异。</p></details>
+   <details><summary>能和朋友联机吗？</summary><p>目前是单人游戏。可以分享同一个方言频道，或在「最后一圈」选择相同难度，分别挑战自己的最快时间。</p></details>
+   <details><summary>解压后打不开，或进游戏画面卡顿？</summary><p>请完整解压，Windows 和 Linux 上需将可执行文件与 Lingshui.pck 放在同一目录。遇到启动限制时可用电脑浏览器试玩。画面卡顿可在「设置」降低画质，另可减弱闪电、枪口强光和镜头晃动。</p><p>已在 Apple M4 上运行。Intel 架构经 Rosetta 测试，Windows 经 Wine 兼容环境测试，Linux 经无窗口虚拟机测试。其他硬件表现可能不同。</p></details>
+   <details><summary>校园是实景吗？</summary><p>场景改编自大连理工大学凌水校区的公开三维模型，针对游戏重做了材质、天气、碰撞和部分植被。主要可玩区域为室外及伯川图书馆入口层和中庭。有些路段、建筑与尺度经过简化，不能作为实地导航依据。</p></details>
+  </div>
+ </div>
+</section>
+</main>
+<footer><div class="bound">
+ <div class="bottom"><a class="brand" href="#top"><svg><use href="#tower"/></svg>凌水 · 晚点名</a><a href="https://github.com/crx16888/lingshui-roll-call">GitHub 仓库 ↗</a><a href="https://github.com/crx16888/lingshui-roll-call/issues">反馈问题 ↗</a><a href="https://github.com/crx16888/lingshui-roll-call/tree/main/credits">完整署名 ↗</a></div>
+ <p>独立虚构作品，非校方项目，未获学校或原模型作者背书。含感染体、射击与光闪。实机演示中部分场景为拍摄布置。</p>
+ <p>校园场景改编自 <a href="https://github.com/ruihong1109-ctrl/DUT-Modeling">DUT-Modeling</a> © 2026 DUT-Modeling contributors，相关模型按 <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> 授权。地图数据 © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>，地形采用 <a href="https://registry.opendata.aws/terrain-tiles/">Mapzen Terrain Tiles</a>。</p>
+</div></footer>
+<dialog id="watch" aria-label="实机演示"><button data-close aria-label="关闭影片"><svg><use href="#close"/></svg></button><video id="movie" preload="none" poster="media/burst.webp" controls playsinline><source src="media/campus.mp4" type="video/mp4"><track src="captions.vtt" kind="captions" label="简体中文" srclang="zh-CN"></video></dialog>
+<dialog id="sharebox" aria-labelledby="sharetitle"><button data-close aria-label="关闭分享"><svg><use href="#close"/></svg></button><h2 id="sharetitle">分享给朋友</h2><img id="code" alt="手机扫码打开游戏分享页" width="200" height="200"><p id="shareinfo">手机可以看演示、听广播、逛校园。建议用电脑游玩。</p><input id="shareurl" readonly aria-label="分享链接"><button id="copyurl" class="ts-button"><svg><use href="#copy"/></svg>复制链接</button><span role="status" id="copied"></span></dialog>
+</body>
+</html>

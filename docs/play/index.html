@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#061016">
+<title>凌水 · 晚点名  |  在线游玩</title>
+<meta name="description" content="雨夜，校园广播最后一次点名。中文单人生存 FPS，主楼广场、彩虹桥、银杏路与中心体育场。">
+<meta property="og:title" content="凌水 · 晚点名   /   在线游玩">
+<meta property="og:image" content="https://crx16888.github.io/lingshui-roll-call/media/cover.jpg">
+<link rel="icon" href="../media/icon.png">
+<link rel="stylesheet" href="player.css?v=eae016fad0">
+<script defer src="Lingshui.js?v=eae016fad0"></script>
+<script defer src="player.js?v=eae016fad0"></script>
+</head>
+<body>
+<canvas id="canvas" tabindex="0" aria-label="凌水晚点名游戏窗口">浏览器需要支持 WebGL 2 才能游玩。</canvas>
+<main id="front">
+<header><a href="../" id="back"><span aria-hidden="true">←</span> 返回游戏主页</a><a class="version" href="../#download">下载桌面版 <span aria-hidden="true">↗</span></a></header>
+<div class="box">
+<div class="signal"><i></i> 凌水校区 <b>/</b> 18:47</div>
+<h1><img src="../media/title.png" alt="凌水·晚点名" width="1200" height="240"></h1>
+<p id="desc">带上耳机。听到自己的名字，记得答到。</p>
+<div class="buttons">
+<button id="launch" type="button" autofocus><span>进入凌水</span><svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+<label id="station"><span>广播</span><select id="lang" aria-label="广播语言"><option value="">沿用设置</option><option value="zh">普通话</option><option value="db">东北话</option><option value="sc">四川话</option><option value="yue">粤语</option></select></label>
+</div>
+<div class="loader" hidden><div><span id="status" aria-live="polite">连接电台</span><output id="percent">0%</output></div><progress max="100" value="0"></progress></div>
+<p id="info">首次加载约 65 MB，其他地图按需加载。<br>建议电脑键鼠游玩，进度保存在当前浏览器。</p>
+<noscript>请允许页面运行 JavaScript，或返回主页下载离线版。</noscript>
+</div>
+<footer><div><kbd>WASD</kbd> 移动　 <kbd>E</kbd> 互动　 <kbd>Esc</kbd> 暂停</div><a href="https://github.com/crx16888/lingshui-roll-call/tree/main/credits" target="_blank" rel="noopener">独立虚构游戏　 /　 素材署名</a></footer>
+</main>
+<div id="turn" hidden>请横过屏幕游玩<br><small>建议使用电脑和键鼠</small><a href="../">返回主页</a></div>
+<div id="lock" hidden><button type="button" id="resume">点击画面继续</button><button type="button" id="pause">暂停</button></div>
+</body></html>
