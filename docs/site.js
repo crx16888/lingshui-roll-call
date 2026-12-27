@@ -72,16 +72,43 @@ scrub.addEventListener('input',()=>{
  else{listen.currentTime=next;progress()}
 });
 tuning();
-for(const b of many('[data-film]'))b.onclick=async()=>{
- const winter=b.dataset.film==='winter';
- const src=winter?'media/winter.mp4':'media/campus.mp4';
+const release='?v=0.10.0';
+const castCaptions=`WEBVTT
+
+00:00:00.000 --> 00:00:04.000
+【音乐】沈弦望向镜头，微微一笑
+
+00:00:04.000 --> 00:00:07.500
+林夏沿海边栈道走来
+
+00:00:07.500 --> 00:00:12.300
+林夏　还剩一张。就咱们俩，拍吗？
+
+00:00:12.300 --> 00:00:15.300
+沈弦穿着金扣黑风衣和亮皮长靴走来
+
+00:00:15.300 --> 00:00:19.600
+许棠笑了起来
+
+00:00:19.600 --> 00:00:24.000
+【快门声】沈弦、林夏和许棠的合影
+`;
+const films={
+ campus:['原作实机演示','media/campus.mp4','media/burst.webp','captions.vtt'],
+ winter:['冬季篇与海边番外实机演示','media/winter.mp4'+release,'media/winter-7.webp'+release,'winter.vtt'+release],
+ cast:['海风来信 · 人物实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
+};
+for(const b of many('[data-film]'))b.onclick=async event=>{
+ if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ const [title,src,poster,captions]=films[b.dataset.film||'campus'];
  const source=movie.querySelector('source');
  listen.pause();
  if(source.getAttribute('src')!==src){
-  watch.setAttribute('aria-label',winter?'冬季篇与海边番外实机演示':'原作实机演示');
-  movie.poster=winter?'media/winter-7.webp':'media/burst.webp';
+  watch.setAttribute('aria-label',title);
+  movie.poster=poster;
   source.src=src;
-  movie.querySelector('track').src=winter?'winter.vtt':'captions.vtt';
+  movie.querySelector('track').src=captions;
   movie.load();
  }
  watch.showModal();try{await movie.play()}catch{}
@@ -123,7 +150,7 @@ function slide(node,file,label){
   setTimeout(()=>{if(node.dataset.file===ticket){node.src=frame.src;node.alt=label;node.style.opacity=1}},125);
  };
  frame.onerror=()=>{if(node.dataset.file===ticket)node.style.opacity=1};
- frame.src='media/'+file+'.webp';
+ frame.src='media/'+file+'.webp'+(file.startsWith('winter-')?release:'');
 }
 const chaptersUI=many('.chapter-list button');
 chaptersUI.forEach((b,i)=>b.onclick=()=>{
@@ -145,7 +172,7 @@ if(!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.maxTouchPoin
 const partnerTabs=many('#partner-tabs [role=tab]');
 const lightbox=$('#lightbox');
 const photoCount=partnerTabs.length;
-let selectedPhoto=0;
+let selectedPhoto=partnerTabs.findIndex(tab=>tab.getAttribute('aria-selected')==='true');
 function showPrint(){
  const portrait=$('.print img:not([aria-hidden=true])');
  const large=$('#large-photo');
@@ -201,7 +228,7 @@ const winterChapters=[
  ['凌水路 / 栾金东街','西门见','出西门取那张没拍清的合照，捎两个橘子。等雪落下来，试着从同一个角度再看一次橱窗。'],
  ['凌水广播站','十秒以后','接通广播，守住设备。相机已经架好了，这一次，别忘了把自己也拍进去。'],
  ['星海广场 · 星海湾','考完去看海','等跨海大桥的灯亮起来，和林夏一起走进镜头。只拍一张双人照，还是把大家都叫来？','去星海湾'],
- ['星海湾 · 灯塔','风从海上来','在栈道上等林夏走来。按 F 切近景，Y 换表情，Q 和 E 环绕拍摄。再去咖啡平台找沈弦和许棠。','去办摄影展']
+ ['星海湾 · 灯塔','风从海上来','在栈道等林夏走来，去桥边找沈弦，再给许棠拍张照。按空格选片。最后一张合影，你想站在谁身边？','去办摄影展']
 ];
 const frames=many('.reel button');
 function showFrame(index){

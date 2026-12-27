@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>海风来信 · 同机位对照 | 凌水 · 晚点名</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141719;color:#f6f1e7;font:15px/1.55 -apple-system,"PingFang SC",sans-serif}
+main{margin:0 auto;max-width:1160px;padding:24px clamp(16px,3vw,48px)}
+header,nav,footer,.tray{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
+header{color:#dbb591;font-size:13px;letter-spacing:.16em;border-bottom:1px solid #444342;padding:0 0 17px}
+a{color:inherit;text-decoration:none;letter-spacing:0}a:hover{text-decoration:underline;text-underline-offset:4px}
+.links{display:flex;gap:22px;color:#ded9cf}
+h1{font:500 clamp(24px,3.2vw,41px)/1.18 "Songti SC","STSong",serif;margin:0;letter-spacing:.06em}
+nav{margin:23px 0 18px}button{border:0;color:#b9b9bb;background:transparent;padding:8px 15px;cursor:pointer;font:inherit;border-radius:5px}
+button:hover{background:#323537;color:white}button[aria-pressed=true]{background:#e7c29d;color:#181b1f;font-weight:600}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:7px;position:relative;isolation:isolate}
+figure{position:relative;margin:0;overflow:hidden;border-radius:7px;background:#23272b;min-height:0}
+img{display:block;width:100%;height:clamp(320px,60vh,710px);object-fit:cover;object-position:var(--pos,50%) center;user-select:none;-webkit-user-drag:none}
+figcaption{position:absolute;bottom:0;left:0;right:0;padding:42px 20px 15px;background:linear-gradient(transparent,#101416c9);font-variant-numeric:tabular-nums;letter-spacing:.09em;font-size:14px}
+b{font-weight:500;color:#f7cc9e;margin-left:10px}.tray{margin:15px 0 20px}#angles button{font-size:14px;padding:7px 13px}
+#angles button[aria-pressed=true]{background:#333a3d;color:#fff0d6}
+#angles,#people{display:flex;gap:3px;flex-wrap:wrap}
+#view{border:1px solid #666;color:#f1ddc5;font-size:14px}
+.single .stage{display:block}.single figure:first-child{position:absolute;inset:0;z-index:1;visibility:hidden}.single .old figure:first-child{visibility:visible}.single .stage{cursor:ew-resize;touch-action:none}
+.single img{object-fit:contain}.single .stage:focus-visible{outline:2px solid #ffd594}
+footer{border-top:1px solid #444342;padding-top:14px;font-size:13px;color:#bbb8b3}
+#hint{color:#dcb591;font-size:13px;margin:0}
+@media(max-width:745px){main{padding:16px 12px}.stage{gap:4px}img{height:62vw;max-height:504px}figcaption{padding:35px 9px 9px;font-size:11px}header,.links{font-size:12px;gap:12px}nav{margin:15px 0}#angles{gap:0}#angles button{font-size:13px;padding:8px}button{padding:6px 11px}.tray{gap:10px}.single img{height:58vw}footer{gap:7px}}
+</style>
+<main>
+<header><span>凌水 · 晚点名　/　海风来信</span><div class="links"><a href="../media/cast.mp4?v=0.10.0">看 24 秒实机片段 ↗</a><a href="https://crx16888.github.io/lingshui-roll-call/play/?winter=8&amp;voice=zh">进入游戏 ↗</a></div></header>
+<nav><h1>人物近景对照</h1><div id="people" role="group" aria-label="切换角色"></div></nav>
+<div class="stage" id="stage" aria-live="polite">
+<figure><img id="past" alt=""><figcaption>0.9.0<b>人物篇</b></figcaption></figure>
+<figure><img id="current" alt=""><figcaption>0.10.0<b>海风来信</b></figcaption></figure>
+</div>
+<div class="tray"><div id="angles" role="group" aria-label="镜头或动作"></div><button id="view">看单张原画幅</button></div>
+<footer><span>同一机位与焦距，取自两版游戏。人物会随呼吸、视线和姿势轻微移动。</span><p id="hint">← → 切换镜头　↑ ↓ 切换角色</p></footer>
+</main>
+<script>
+const gallery={"shen0": ["09-shen0.webp", "10-shen0.webp"], "shen45": ["09-shen45.webp", "10-shen45.webp"], "shenrev": ["09-shenrev.webp", "10-shenrev.webp"], "shenlid": ["09-shenlid.webp", "10-shenlid.webp"], "shenjaw": ["09-shenjaw.webp", "10-shenjaw.webp"], "shenhalf": ["09-shenhalf.webp", "10-shenhalf.webp"], "lin0": ["09-lin0.webp", "10-lin0.webp"], "lin45": ["09-lin45.webp", "10-lin45.webp"], "linrev": ["09-linrev.webp", "10-linrev.webp"], "linlid": ["09-linlid.webp", "10-linlid.webp"], "linjaw": ["09-linjaw.webp", "10-linjaw.webp"], "linhalf": ["09-linhalf.webp", "10-linhalf.webp"], "tang0": ["09-tang0.webp", "10-tang0.webp"], "tang45": ["09-tang45.webp", "10-tang45.webp"], "tangrev": ["09-tangrev.webp", "10-tangrev.webp"], "tanglid": ["09-tanglid.webp", "10-tanglid.webp"], "tangjaw": ["09-tangjaw.webp", "10-tangjaw.webp"], "tanghalf": ["09-tanghalf.webp", "10-tanghalf.webp"]};
+const cast=[["shen","沈弦"],["lin","林夏"],["tang","许棠"]], poses=[["0","正面",50],["rev","回眸",61],["45","斜侧",34],["lid","闭眼",50],["jaw","开口",44],["half","半身",50]];
+let role=0,pose=0,full=false,serial=0
+const el=s=>document.getElementById(s),stage=el("stage");
+function populate(id,items,choose){
+ for(let i=0;i<items.length;i++){let b=document.createElement('button');b.textContent=items[i][1];b.onclick=()=>{choose(i);display()};el(id).append(b)}
+}
+populate("people",cast,i=>role=i);populate("angles",poses,i=>pose=i);
+function address(i){return gallery[cast[role][0]+poses[pose][0]][i]}
+async function display(){
+ const token=++serial;
+ for(const [id,i] of [["people",role],["angles",pose]])Array.from(el(id).children).forEach((b,k)=>b.setAttribute("aria-pressed",String(k===i)))
+ const pair=[new Image(),new Image()];pair.forEach((im,i)=>im.src=address(i))
+ await Promise.all(pair.map(im=>im.decode()))
+ if(token!==serial)return
+ stage.style.setProperty("--pos",poses[pose][2]+"%")
+ ;["past","current"].forEach((s,i)=>{el(s).src=pair[i].src;el(s).alt=cast[role][1]+" · "+poses[pose][1]+(i?" · 新版":" · 旧版")})
+}
+el("view").onclick=()=>{
+ full=!full;document.body.classList.toggle("single",full);stage.classList.remove("old")
+ stage.tabIndex=full?0:-1;el("view").textContent=full?"返回并排对照":"看单张原画幅"
+ el("hint").textContent=full?"按住画面或空格键看旧版，松开回到新版":"← → 切换镜头　↑ ↓ 切换角色"
+ if(full)stage.focus({preventScroll:true})
+}
+stage.onpointerdown=e=>{if(full){stage.setPointerCapture(e.pointerId);stage.classList.add("old")}}
+stage.onpointerup=stage.onlostpointercapture=stage.onpointercancel=window.onblur=()=>stage.classList.remove("old")
+window.onkeydown=e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return
+ if(e.key===" "&&full&&e.target.tagName!=="BUTTON"){e.preventDefault();stage.classList.add("old");return}
+ if(!["ArrowRight","ArrowLeft","ArrowUp","ArrowDown"].includes(e.key))return
+ e.preventDefault()
+ if(e.key==="ArrowRight"||e.key==="ArrowLeft")pose=(pose+(e.key==="ArrowRight"?1:-1)+poses.length)%poses.length
+ else role=(role+(e.key==="ArrowDown"?1:-1)+cast.length)%cast.length
+ display()
+}
+window.onkeyup=()=>stage.classList.remove("old")
+display()
+</script>
+</html>
