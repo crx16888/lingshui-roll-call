@@ -73,7 +73,18 @@ scrub.addEventListener('input',()=>{
 });
 tuning();
 for(const b of many('[data-film]'))b.onclick=async()=>{
- listen.pause();watch.showModal();try{await movie.play()}catch{}
+ const winter=b.dataset.film==='winter';
+ const src=winter?'media/winter.mp4':'media/campus.mp4';
+ const source=movie.querySelector('source');
+ listen.pause();
+ if(source.getAttribute('src')!==src){
+  watch.setAttribute('aria-label',winter?'冬季篇实机演示':'原作实机演示');
+  movie.poster=winter?'media/winter-2.webp':'media/burst.webp';
+  source.src=src;
+  movie.querySelector('track').src=winter?'winter.vtt':'captions.vtt';
+  movie.load();
+ }
+ watch.showModal();try{await movie.play()}catch{}
 };
 watch.addEventListener('close',()=>{movie.pause()});
 function openShare(withVoice){
@@ -130,31 +141,62 @@ if(!/Android|iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.maxTouchPoin
  const label=$('a[data-os="'+os+'"] strong');
  if(label){const hint=document.createElement('small');hint.textContent='当前系统';label.append(hint)}
 }
-const rain=$('#drizzle'),bounds=$('.hero'),context=rain.getContext('2d',{alpha:true});
+const winterChapters=[
+ ['第一教学馆 201','再背一遍','林夏卡在了最后一句。给她一点提示，还是再等五秒？记住她的停顿，雪夜里你会用得上。'],
+ ['中心食堂一楼','趁热吃','赵原要的煎饼，别放葱，也别放香菜。一年后食堂停了电，取餐屏上只剩一个号码。'],
+ ['伯川图书馆 101','靠窗的座位','点杯咖啡，坐到林夏身边。考完最后一科，想不想一起去西门走走？'],
+ ['西门 · 凌水路','西门见','出西门取那张没拍清的合照，捎两个橘子。等雪落下来，试着从同一个角度再看一次橱窗。'],
+ ['广播制作间','十秒以后','接通广播，守住设备。相机已经架好了，这一次，别忘了把自己也拍进去。']
+];
+const frames=many('.reel button');
+function showFrame(index){
+ select(frames,index);
+ const [place,title,task]=winterChapters[index];
+ $('#frame-title').textContent=title;
+ $('#frame-task').textContent=task;
+ $('#frame-label').textContent='0'+(index+1)+'　/　'+place;
+ $('#winter-play span').textContent='进入第'+'一二三四五'[index]+'章';
+ $('#winter-play').setAttribute('href','play/?winter='+(index+1)+'&voice=zh');
+ slide($('#winter-img'),'winter-'+(index+1),place+'游戏画面');
+}
+frames.forEach((button,i)=>{
+ button.onclick=()=>showFrame(i);
+ button.addEventListener('keydown',e=>{
+  const n=frames.length;
+  const key={ArrowLeft:(i+n-1)%n,ArrowRight:(i+1)%n,Home:0,End:n-1}[e.key];
+  if(!Number.isInteger(key))return;
+  e.preventDefault();frames[key].focus();showFrame(key);
+ });
+});
+const snow=$('#flurry'),bounds=$('.hero'),context=snow.getContext('2d',{alpha:true});
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-let wet=false,timer=0,last=0,streaks=[];
-function layoutRain(){
- rain.width=bounds.clientWidth;rain.height=bounds.clientHeight;
- streaks=Array.from({length:Math.round(rain.width*rain.height/6700)},()=>[Math.random()*(rain.width+80),Math.random()*(rain.height+60),.32+.84*Math.random()]);
+let visible=false,timer=0,last=0,flakes=[];
+function layoutSnow(){
+ const w=snow.width=bounds.clientWidth,h=snow.height=bounds.clientHeight;
+ flakes=Array.from({length:Math.min(320,Math.ceil(w*h/8200))},()=>[Math.random()*w,Math.random()*h,.55+Math.random()**3*1.75,Math.random()*6.28]);
 }
-function drizzle(t){
+function drift(time){
  timer=0;
- if(!wet||reduced.matches||document.hidden||!context)return;
- const dt=Math.min(64,t-last);
+ if(!visible||reduced.matches||document.hidden||!context)return;
+ const dt=Math.min(70,time-last);
  if(dt>30){
-  last=t;context.clearRect(0,0,rain.width,rain.height);
-  context.strokeStyle='rgba(208,231,243,.27)';context.lineWidth=.81;context.beginPath();
-  for(const a of streaks){
-   const speed=a[2]*dt*.68;
-   a[0]-=speed*.125;a[1]+=speed;
-   if(a[1]>rain.height+30||a[0]<0){a[1]=-40*Math.random();a[0]=Math.random()*(rain.width+85)}
-   context.moveTo(a[0],a[1]);context.lineTo(a[0]-a[2]*2.6,a[1]+a[2]*21);
-  }context.stroke();
+  last=time;
+  context.clearRect(0,0,snow.width,snow.height);
+  context.fillStyle='rgba(230,245,255,.75)';context.beginPath();
+  for(const p of flakes){
+   const r=p[2],speed=(r+1)*dt*.017;
+   p[0]+=speed*(Math.sin(time*.0011+p[3])*.53-.25);
+   p[1]+=speed;
+   if(p[1]>snow.height+3){p[1]=-3;p[0]=Math.random()*snow.width}
+   if(p[0]<-3)p[0]+=snow.width+6;
+   context.moveTo(p[0]+r,p[1]);context.arc(p[0],p[1],r,0,Math.PI*2);
+  }
+  context.fill();
  }
- timer=requestAnimationFrame(drizzle);
+ timer=requestAnimationFrame(drift);
 }
-function resumeRain(){if(!timer&&wet)timer=requestAnimationFrame(drizzle)}
-new ResizeObserver(layoutRain).observe(bounds);
-new IntersectionObserver(([entry])=>{wet=entry.isIntersecting;resumeRain()}).observe(bounds);
-reduced.addEventListener('change',resumeRain);document.addEventListener('visibilitychange',resumeRain);
+function resumeSnow(){if(!timer&&visible)timer=requestAnimationFrame(drift)}
+new ResizeObserver(layoutSnow).observe(bounds);
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;resumeSnow()}).observe(bounds);
+reduced.addEventListener('change',resumeSnow);document.addEventListener('visibilitychange',resumeSnow);
 window.addEventListener('pagehide',()=>{movie.pause();listen.pause()});

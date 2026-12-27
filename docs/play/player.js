@@ -4,9 +4,20 @@ const $ = selector => document.querySelector(selector);
 const canvas = $('#canvas'), gate = $('#front'), lang = $('#lang'), launch = $('#launch');
 const delay = ms => new Promise(resolve => setTimeout(resolve,ms));
 const locales = {zh:'普通话',db:'东北话',sc:'四川话',yue:'粤语'};
+const winter = new URL(location.href).searchParams.get('winter');
+const winterOn = /^[1-5]$/.test(winter || '');
 const voice = new URL(location.href).searchParams.get('voice');
 if(Object.hasOwn(locales, voice)) lang.value=voice;
 function voiceTitle(){
+  if(winterOn){
+    document.documentElement.classList.add('snow');
+    $('#station').hidden=true;
+    $('.signal').innerHTML='<i></i> 第一教学馆 <b>/</b> 考完见';
+    $('#launch span').textContent='进入冬季篇';
+    document.title='凌水 · 晚点名 | 考完见';
+    $('#desc').textContent='考完见  /  '+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后'][Number(winter)-1]+'　·　冬季篇普通话，原作可切换频道';
+    return;
+  }
   document.title = '凌水 · 晚点名  |  '+(locales[lang.value] || '在线游玩');
   $('#desc').textContent=lang.value ? locales[lang.value]+'频道。点到名字的同学，请回答。':'带上耳机。听到自己的名字，记得答到。';
 }
@@ -121,7 +132,7 @@ window.LingshuiMaps={
   },
   started(selected){
     this.channel=selected;sessionStarted=true;
-    document.title='凌水 · 晚点名  |  '+locales[selected];
+    document.title='凌水 · 晚点名  |  '+(winterOn?'考完见':locales[selected]);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{gate.hidden=true;canvas.focus();refreshControls()}));
   },
   setState(state,playmode){
@@ -136,7 +147,7 @@ function refreshControls(){
   if(!active||document.pointerLockElement)$('#lock').hidden=true;
   if(active&&!document.pointerLockElement&&!matchMedia('(pointer:coarse)').matches){
     lockTimer=setTimeout(()=>{
-      if(game==='play'&&!document.pointerLockElement&&!gate.hidden)$('#lock').hidden=false;
+      if(game==='play'&&!document.pointerLockElement&&gate.hidden)$('#lock').hidden=false;
     },370);
   }
   $('#turn').hidden=!(sessionStarted&&matchMedia('(pointer:coarse) and (orientation: portrait)').matches);
@@ -181,11 +192,13 @@ launch.onclick=async()=>{
       message('当前浏览器无法运行游戏。','请换用开启硬件加速的现代浏览器，或返回主页下载桌面版。','重新检测');return;
     }
     $('.buttons').hidden=true;$('.loader').hidden=false;
-    $('#info').textContent='第一章载入后即可游玩。按 L 切换广播，按 Esc 暂停。';
-    const res=await fetchBytes('maps.json?v=eae016fad0',request.signal);
+    $('#info').textContent=winterOn?'WASD 移动，E 互动，X 自动引路。按 Esc 暂停。':'按 K 进入冬季篇，按 L 切换广播，按 Esc 暂停。';
+    const res=await fetchBytes('maps.json?v=5e9adae44a',request.signal);
     manifest=JSON.parse(new TextDecoder().decode(res));
     const args=['--main-pack','Lingshui.pck'];
-    if(Object.hasOwn(locales,lang.value))args.push('--','--voice='+lang.value);
+    if(winterOn||Object.hasOwn(locales,lang.value))args.push('--');
+    if(Object.hasOwn(locales,lang.value))args.push('--voice='+lang.value);
+    if(winterOn)args.push('--winter='+winter);
     engine=new Engine({canvas,executable:'Lingshui',args,canvasResizePolicy:2,focusCanvas:true,unloadAfterInit:true,
       onExit:code=>message(code?'游戏已中断':'收到，晚安。',code?'请检查图形加速或下载桌面版。':'下次使用同一浏览器，可从存档点继续。','再玩一次'),
       onPrintError:line=>console.error(line)
