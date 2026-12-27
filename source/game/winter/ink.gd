@@ -68,15 +68,16 @@ func hub(h,w):
   var status="继续   %02d"%(w.saved[str(i)]+1) if w.saved.has(str(i)) else "已完成" if w.done.has(str(i)) else "开始"
   h.word(status,649,y+48,17,c,h.bold,2)
   h.arrow(679,y+41,BRAND if lit else GOLD)
- h.word("旧冬日常",1124,198,32,WHITE,h.bold)
- h.word("独立短篇     /     无战斗",1126,236,17,MUTED)
- for j in 6:
-  var y=268+j*66
+ h.word("日常与番外",1124,198,32,WHITE,h.bold)
+ h.word("无战斗  /  按 6 直达星海湾",1126,236,17,MUTED)
+ for j in 7:
+  var y=255+j*62
   var id=str(j+5)
   var hot=h.hot("slot"+id,Rect2(1119,y,390,61))
+  if j==6 and not hot:h.box(1119,y,390,61,Color("873c24dd"))
   if hot:h.box(1119,y,390,61,Color("214553ec"))
   h.stroke(1127,y,1508,y,EDGE)
-  h.word("%02d"%(j+1),1130,y+39,17,GOLD,h.mono)
+  h.word("番外" if j==6 else "%02d"%(j+1),1129,y+39,16,GOLD,h.bold if j==6 else h.mono)
   h.word(S.SHORTS[j],1180,y+40,21,GOLD if hot else WHITE,h.bold)
   if w.done.has(id):h.word("留念",1493,y+39,16,ICE,h.bold,2)
   elif w.saved.has(id):h.word("继续",1493,y+39,16,GOLD,h.bold,2)
@@ -116,7 +117,7 @@ func talk(h,w):
    h.word("闭区间连续，开区间可导",x+25,y+94,23,INK,h.bold)
    h.word("存在一点，导数为零" if w.special=="answer" else "两端的函数值 …………",x+25,y+138,21,INK)
   else:
-   var txt={"ticket":["西山    /    早点铺","取餐号     0 2 7","请保存好您的小票"],"notice":["第一教学馆     /     201","有声自习室","离开时请带好随身物品"],"menu":["早点铺   /   热食","杂粮煎饼       6 元","可另外加蛋、加薄脆"] if w.lvl==1 else ["伯川    /    咖啡角","今日暖饮","燕麦拿铁   ·   美式   ·   柚子茶"]}[w.special]
+   var txt={"ticket":["西山    /    中心食堂","取餐号     0 2 7","请保存好您的小票"],"notice":["第一教学馆     /     201","有声自习室","离开时请带好随身物品"],"menu":["中心食堂   /   热食","杂粮煎饼       6 元","可另外加蛋、加薄脆"] if w.lvl==1 else ["伯川 101   /   咖吧","今日暖饮","燕麦拿铁   ·   美式   ·   柚子茶"]}[w.special]
    for j in 3:h.word(txt[j],x+25,y+42+49*j,28 if j==1 else 18,BRAND if j==0 else INK,h.bold)
  if w.wait>0.:
   h.box(92,818,380,4,EDGE);h.box(92,818,380*(1.-w.wait/5.),4,GOLD)
@@ -147,7 +148,7 @@ func play(h,w):
   h.word(g.bindings.dynamic("左键  射击     右键  瞄准     R  换弹     Q  信标     V  推击") if w.armed else "正在安静收听",800,853,18,WHITE,h.bold,1,4)
  else:
   h.word(S.PLACES[w.lvl],1541,73,22,WHITE,h.bold,2,4)
-  h.word(("明年秋天" if w.lvl==5 else "今冬" if w.night or w.lvl==4 else "去年冬天")+"   /   "+S.HOURS[w.lvl][int(w.night)],1541,105,17,WHITE,h.bold,2,4)
+  h.word(("交卷以后" if w.lvl==6 else "明年秋天" if w.lvl==5 else "今冬" if w.night or w.lvl==4 else "去年冬天")+"   /   "+S.HOURS[w.lvl][int(w.night)],1541,105,17,WHITE,h.bold,2,4)
   if close:
    var key=g.bindings.token("E")
    var t=w.steps[w.idx][3]
@@ -208,7 +209,7 @@ func pause(h,w):
  h.word("章节进度已记在这台设备上。",112,423,20,MUTED)
  var lit=h.hot("notes",Rect2(111,461,412,68))
  h.box(111,461,412,68,GOLD if lit else Color("25424d"))
- h.word("翻开凌水随手记     ·     %02d / 15"%w.book.pages(w).size(),143,504,22,INK if lit else WHITE,h.bold)
+ h.word("翻开凌水随手记     ·     %02d / 18"%w.book.pages(w).size(),143,504,22,INK if lit else WHITE,h.bold)
  h.arrow(489,496,INK if lit else GOLD)
  h.word(h.g.bindings.dynamic("E  互动      F  使用手中的物品      J  保存游戏画面"),111,605,19,WHITE)
  h.word(w.guide_label()+h.g.bindings.dynamic("  自动走向任务点      H  隐藏界面      R  阅读附近字条"),111,651,19,WHITE)
@@ -232,19 +233,26 @@ func summary(h,w):
  ["杯套上，悄悄写下了一次约会。","杯套上画着四个人，一人一瓣橘子。","杯套上写着，睡醒再出发。"][int(d.get("invite",1))],
  "相片背签    /    "+["四个人，一个都别少。","下一张，换我按快门。","明年，还是这里。"][int(d.get("inscription",0))],
  "照片清楚了。你也在里面。"]
- h.word("旧冬日常   /   留念" if w.shorts else "考完见   /   第 %02d 章完成"%(w.lvl+1),141,169,22,GOLD,h.bold)
+ h.word("日常与番外   /   留念" if w.shorts else "考完见   /   第 %02d 章完成"%(w.lvl+1),141,169,22,GOLD,h.bold)
  h.word(w.title,135,290,82,WHITE,h.bold)
- h.word("收进抽屉  ·  "+S.ITEMS[w.lvl] if w.shorts else story[w.lvl],143,381,30,WHITE,h.bold)
- h.word("已完成   %02d   /   11      ·      进度自动保存在本机"%w.done.size(),142,461,19,MUTED)
+ h.word("没按下录音键的那个下午，反而记得最清楚。" if w.lvl==6 and d.get("tide",0)==1 else "收进抽屉  ·  "+S.ITEMS[w.lvl] if w.shorts else story[w.lvl],143,381,30,WHITE,h.bold)
+ h.word("已完成   %02d   /   12      ·      进度自动保存在本机"%w.done.size(),142,461,19,MUTED)
  h.stroke(143,529,1450,529,EDGE)
- chip(h,"next",("继续    /    "+(S.TITLES[w.slot+1] if w.slot<4 else S.SHORTS[w.slot-4] if w.slot<10 else S.TITLES[0])),142,641,390,0,true,66)
+ chip(h,"next",("继续    /    "+(S.TITLES[w.slot+1] if w.slot<4 else S.SHORTS[w.slot-4] if w.slot<11 else S.TITLES[0])),142,641,390,0,true,66)
  chip(h,"hub","冬季章节",553,641,246,0,false,66)
  chip(h,"home","返回主菜单",821,641,246,0,false,66)
 func album(h,w):
  frame(h,37,37,1526,826,36.)
- h.word("凌水   /   "+("明年秋天" if w.lvl==5 else "冬季特别节目")+"    ·    "+("两个人" if w.pair else "全员到齐"),76,85,22,WHITE,h.bold,0,5)
- var date=w.flags.get("invite",1)==0
+ h.word(("星海湾   /   " if w.lvl==6 else "凌水   /   ")+("考完去看海" if w.lvl==6 else "明年秋天" if w.lvl==5 else "冬季特别节目")+"    ·    "+("林夏" if w.lvl==6 and w.solo else "两个人" if w.pair else "全员到齐"),76,85,22,WHITE,h.bold,0,5)
+ var date=w.lvl==6 or w.flags.get("invite",1)==0
  var choices=[["save","保存  PNG"],["retake","再拍一张"],["finish","完成本章"]]
+ if w.lvl==6:
+  h.word("Q / E  转动机位      F  切镜头      J  保存",1515,85,18,WHITE,h.bold,2,4)
+  var lens_name=["标准","中景","特写"][w.lens]
+  choices=[["save","保存 PNG"],["pair","四人合照" if w.pair else "两人合照"],["pair" if w.solo else "solo","四人合照" if w.solo else "给林夏拍"],["lens","镜头  /  "+lens_name],["retake","重新摆机位"],["finish","完成番外"]]
+  if w.solo:choices[2][0]="group"
+  for j in choices.size():chip(h,choices[j][0],choices[j][1],87+j*239,769,228,0,j==0,59)
+  return
  if date:choices.insert(1,["pair","四人合照" if w.pair else "和林夏单独拍"])
  var x=800-140*choices.size()
  for i in choices.size():chip(h,choices[i][0],choices[i][1],x+280*i,769,260,0,i==0,59)

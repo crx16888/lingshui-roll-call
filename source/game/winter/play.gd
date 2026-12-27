@@ -2,7 +2,7 @@ extends Node3D
 const S=preload("res://winter/story.gd")
 const STORY=preload("res://winter/director.gd")
 const SAVE="user://winter_06.cfg"
-const SCENES=["hall","dining","cafe","street","studio","autumn"]
+const SCENES=["hall","dining","cafe","street","studio","autumn","sea"]
 var painter=preload("res://winter/ink.gd").new()
 var radio=preload("res://winter/radio.gd").new()
 var nav=preload("res://winter/navigation.gd").new()
@@ -70,7 +70,7 @@ func setup(game,chapter=-1):
  g.camera.add_child(hand);hand.setup(g.models)
  add_child(radio);radio.setup(g)
  if chapter<0:hub()
- else:begin(clampi(chapter,0,4))
+ else:begin(11 if chapter==5 else clampi(chapter,0,4))
 func read_saves(data):
  var choices=data.get_value("winter","choices",{})
  var entries=data.get_value("winter","steps",{})
@@ -78,7 +78,7 @@ func read_saves(data):
  var ask=data.get_value("winter","peace",false)
  quiet=ask is bool and ask
  if choices is Dictionary:
-  for id in ["study","invite","message","mistake","reply","channel","note","drink","side","paper","inscription","walk"]:
+  for id in ["study","invite","message","mistake","reply","channel","note","drink","side","paper","inscription","walk","tide","ocean"]:
    var item=choices.get(id)
    if item is int and item>=0 and item<=(3 if id=="drink" else 2):flags[id]=item
   for id in ["dry","egg","fresh"]:
@@ -90,7 +90,7 @@ func read_saves(data):
    flags.pages=[]
    for val in choices.pages:
     if val is int and val>=0 and val<book.NOTES.size() and val not in flags.pages:flags.pages.append(val)
- for i in 11:
+ for i in 12:
   var id=str(i)
   var cap=S.LONG[i].size() if i<5 else S.SHORT[i-5].size()
   if entries is Dictionary and entries.get(id) is int and entries[id]>=0 and entries[id]<cap:saved[id]=entries[id]
@@ -163,6 +163,8 @@ func mount(n):
  g.world=b;g.reset_combat()
  g.gun.visible=false;g.apply_options();g.camera.far=343.
  g.elapsed=.0;g.hint="";g.bound_flash=.0;g.initial_tips=0.
+ if lvl==6:kit.sunset(weather,g.camera)
+ radio.coast(lvl==6)
  if lvl==5:
   weather.env.fog_light_color=Color("ffe4bc")
   weather.sun.light_color=Color("ffcd83")
@@ -178,6 +180,8 @@ func friend(id,mark,name_key="",sit=false):
  var a=preload("res://winter/friend.gd").new()
  b.add_child(a)
  a.position=b.marks[mark];a.rotation.y=b.angles[mark];a.setup(g.models,id,sit)
+ if lvl==6:a.wind=1.
+ a.physiognomy.set_shader_parameter("shade",.73 if night and lvl!=4 else .94 if lvl==6 else 1.)
  actors[mark if name_key=="" else name_key]=a
  return a
 func actors_for_scene():
@@ -203,6 +207,9 @@ func actors_for_scene():
    friend(0,"walklin","date").wave=true
  if lvl>=4:
   friend(0,"lin");friend(1,"zhao");friend(2,"zhou");friend(3,"self").visible=false
+  if lvl==6:
+   actors.zhao.visible=false;actors.zhou.visible=false
+   actors.lin.rotation.y=1.79
 func pose_people(show_all):
  for k in actors:
   actors[k].visible=show_all and k!="self"
@@ -237,7 +244,7 @@ func load_point():
  if lvl==4 and idx in [3,4,5] and not shorts:pose_people(false)
  intro=4.35;fade=.84
  task()
- if idx>0 and not (idx==[8,7,7,12,0,0][lvl] or (lvl==0 and idx==7)):
+ if idx>0 and not (idx==[8,7,7,12,0,0,0][lvl] or (lvl==0 and idx==7)):
   var old=steps[idx-1][1]
   if lvl==3 and not night:
    var previous=kit.path().get(old,[b.xz(b.marks[old])])
@@ -260,7 +267,7 @@ func task():
  g.camera.position=g.position3+Vector3.UP*1.64
  g.camera.rotation=Vector3(g.pitch,g.yaw,0.)
  nav.set_goal(self)
- var obj={"pay":"ticket","pickup":"ticket","bonus":"pancake","deliver":"pancake","seat":"coffee","chess":"coffee","ask":"recorder","stairs":"recorder","charge":"recorder","write":"print","detour":"print","fruit":"print","align":"print","tape":"recorder","listen":"recorder","reply":"card"}.get(key,"")
+ var obj={"pay":"ticket","pickup":"ticket","bonus":"pancake","deliver":"pancake","seat":"coffee","chess":"coffee","ask":"recorder","stairs":"recorder","charge":"recorder","write":"print","detour":"print","fruit":"print","align":"print","tape":"recorder","listen":"recorder","reply":"card","waves":"recorder","span":"recorder"}.get(key,"")
  if lvl==2 and flags.get("drink",0)==3:obj=""
  hand.show_item(obj)
  if obj=="coffee":hand.set_drink(int(flags.get("drink",0)))
@@ -279,6 +286,12 @@ func task():
  if key=="fruit":
   actors.date.wave=false
   actors.date.rotation.y=.44
+ if lvl==6:
+  var ready=key in ["shutter","seaframe"]
+  for who in ["zhao","zhou"]:actors[who].visible=ready and int(flags.get("ocean",1))!=0
+  actors.lin.wave=key=="reunion"
+  actors.lin.rotation.y=b.angles.lin if ready else 1.70
+  if key=="seaframe":look(b.marks.self+Vector3.UP*1.32)
  if key=="portrait":
   pose_people(true)
   count=10.;radio.say("zhao5");look(b.marks.self+Vector3.UP*1.34)
@@ -355,17 +368,46 @@ func defend(dt):
   if lvl==1:radio.say("studio3")
   if lvl==4 and key=="transmit":radio.say("studio5")
   next()
-func portrait(two=false):
+var solo=false
+var lens=0
+var pan=.0
+func sea_camera():
+ var fovs=[[45.,38.,34.],[43.,32.,23.],[36.,26.,19.]]
+ var focus=actors.lin.position if solo else (actors.lin.position+actors.self.position)*.5
+ var tight=lens*.5
+ var dist=1.37 if solo else 2.51 if pair else 4.95
+ var height=lerpf(1.44,1.516,tight) if solo else lerpf(1.28,1.454,tight) if pair else lerpf(1.02,1.238,tight)
+ var eye=focus+Vector3(-.21 if solo else -.29 if pair else -.66,1.527 if solo else 1.48 if pair else 1.3,dist).rotated(Vector3.UP,pan)
+ var focus_point=focus+Vector3(.068 if solo else .0,height,.0)
+ cut(eye,focus_point,fovs[2 if solo else 1 if pair else 0][lens])
+ for k in actors:
+  var a=actors[k]
+  a.frozen=false
+  if not a.visible:continue
+  a.relaxed=solo or pair
+  var towards=a.position-eye
+  a.rotation.y=atan2(towards.x,towards.z)+(0.14 if k=="lin" else -.06)
+  a.tick(.67,eye);a.frozen=true
+func portrait(two=false,one=false):
+ solo=one
+ lens=0;pan=.0
  count=.0;pair=two;taken=true;image_saved=false
  hand.show_item("")
  for k in actors:
   var a=actors[k]
-  a.visible=not two or k in ["lin","self"]
+  a.visible=(k=="lin") if solo else (not two or k in ["lin","self"])
   a.frozen=false;a.posing=true
+  if lvl==6:
+   a.rotation.y=b.angles[k]
+   a.position=b.marks[k]
+   if two and k in ["lin","self"]:a.position.x+=.116 if k=="lin" else -.116
  var focus=Vector3.ZERO
  for k in ["lin","self"]:focus+=actors[k].position*.5
  var eye=b.marks.photo
  if two:eye=eye.lerp(Vector3(focus.x,eye.y,focus.z),.377)
+ if lvl==6:
+  sea_camera()
+  flash=.25;fx("snap",-5.);panel("album");return
  cut(eye,focus+Vector3.UP*(1.28 if lvl==5 else 1.49 if two else 1.432),35. if two else 30.5)
  for a in actors.values():
   a.tick(.57,eye);a.frozen=true
@@ -403,15 +445,21 @@ func choose(id):
  if id=="opt":g.execute("settings");return
  if id=="open":g.gallery.show(g);return
  if id=="next":
-  begin((slot+1)%11);return
+  begin((slot+1)%12);return
  if id=="save":
   if g.gallery.writing:return
   g.gallery.capture(g);image_saved=true;return
+ if id=="group":portrait(false);return
+ if id=="solo":portrait(false,true);return
+ if id=="lens":
+  lens=(lens+1)%3;sea_camera();fx("clack",-18.);return
  if id=="pair":portrait(not pair);return
  if id=="retake":
-  for a in actors.values():a.frozen=false;a.posing=false
+  for a in actors.values():a.frozen=false;a.posing=false;a.relaxed=false;a.wave=false
   actors.self.visible=false;pose_people(true)
-  idx=6 if lvl==4 else 2
+  idx=6 if lvl==4 else 3 if lvl==6 else 2
+  if lvl==6:
+   for who in actors:actors[who].position=b.marks[who]
   task();return
  if id=="finish":finish();return
  if id=="aim":aim=Vector2.ZERO;aligned=true;return
@@ -469,6 +517,12 @@ func handle(e):
   if a==KEY_G and not fight:g.quick_turn();return true
   if a==KEY_F and not fight:use_hand();return true
   return not armed
+ if ui=="album" and lvl==6:
+  if k==KEY_Q or k==KEY_E:
+   pan=clampf(pan+(.082 if k==KEY_E else -.082),-.41,.41)
+   sea_camera();return true
+  if k==KEY_F:choose("lens");return true
+  if k==KEY_J:choose("save");return true
  if ui=="notes" and k in [KEY_LEFT,KEY_RIGHT,KEY_R,KEY_ESCAPE,KEY_ENTER]:
   book.action(self,"left" if k==KEY_LEFT else "right" if k==KEY_RIGHT else "close");return true
  if ui=="align":
@@ -481,6 +535,7 @@ func handle(e):
   choose(g.hud.clicked(e.position))
  if pressed:
   if ui=="talk" and k>=KEY_1 and k<=KEY_3:choose("a"+str(k-KEY_1))
+  elif ui=="hub" and k==KEY_6:begin(11)
   elif ui=="hub" and k>=KEY_1 and k<=KEY_5:choose("slot"+str(k-KEY_1))
   elif k in [KEY_LEFT,KEY_UP,KEY_W]:g.hud.move_select(-1)
   elif k in [KEY_RIGHT,KEY_DOWN,KEY_S,KEY_TAB]:g.hud.move_select(1)
@@ -513,7 +568,7 @@ func frame(dt):
     else:dialogue("again","小舟","只拍到一只袖子！这回站我旁边。",["帮我入镜","再跑一次"])
  elif ui=="hub":
   g.camera.position.x=sin(ui_time*.19)*1.44
- elif ui=="talk" and branch=="waiting" and wait<=0.:
+ elif ui=="talk" and branch in ["waiting","seawait"] and wait<=0.:
   STORY.answer(self,branch,0)
  elif ui=="puzzle":
   puzzle.frame(g,dt)
@@ -532,7 +587,9 @@ func frame(dt):
  hand.tick(dt,g.player_speed if ui=="" else .0)
  for k in actors:
   var a=actors[k]
-  if a.visible:a.tick(dt,g.camera.position,k==radio.who and radio.voice.playing)
+  if a.visible:
+   var talking=(k==radio.who and radio.voice.playing) or (ui=="talk" and ui_time<minf(4.5,line.length()*.125) and by in ["林夏","小舟","赵原"] and k=={"林夏":"lin","小舟":"zhou","赵原":"zhao"}.get(by))
+   a.tick(dt,g.camera.position,talking)
  weather.tick(b,g.position3,dt)
  var values={"pain":g.ouch,"critical":1. if g.health<31. else .0,"healing":g.heal_fx,"storm":.12 if night and not weather.indoor else 0.,"menu":0.,"veil":.0,"fl":0.}
  for k in values:g.screen_shader.set_shader_parameter(k,values[k])

@@ -3,8 +3,8 @@ extends "res://winter/venue_kit.gd"
 # dining hall. Menu/terminal artwork, queue, locker layout and prices are fictional.
 const W=12.5
 const TOP=4.72
-const NAMES=["瓦罐汤","早点铺","杂粮煎饼","土豆粉","考研加油站","热豆浆"]
-const MENUS=["排骨  8    菌菇  6","生煎  5    花卷  1","招牌  6    加蛋  1","番茄  9    酸辣  9","限时早餐     凭券","原味  2    黑豆  3"]
+const NAMES=["江西瓦罐","早点铺","杂粮煎饼","土豆粉","考研专属窗口","热豆浆"]
+const MENUS=["排骨  8    菌菇  6","生煎  5    花卷  1","招牌  6    加蛋  1","番茄  9    酸辣  9","说出你的愿望","原味  2    黑豆  3"]
 const IVORY="ebdfc5"
 const INK="213439"
 const TEAL="2a6360"
@@ -18,6 +18,7 @@ func build(b,night:bool):
   _stall(-10.+4*i,i)
  _furniture()
  _collection()
+ _dining_details()
  _spots()
  end_geometry()
 
@@ -105,7 +106,8 @@ func _hall():
   bx(x,1.96,10.84,4.71,1.66,.07,TEAL,"matte")
   for j in range(11):
    bx(x-2.15+.427*j,rnd(1.5,2.6),10.78,.35,.412,.014,pick([IVORY,"d5bb83","f9dca7","a2c2cd"]),"paper")
-  txt(x,2.,10.76,"备考加油   ·   好好吃饭",.235,"fbf3d6",PI)
+  bx(x,1.949,10.719,3.815,.546,.047,"862f22")
+  txt(x,1.952,10.686,"备考加油   ·   好好吃饭" if side>0. else "深夜自习室   ·   记得带走书本",.194,"fbf3d6",PI)
   greenery(side*2.83,0,10.39,1.8)
   w.block(side*2.83,10.39,.58,.6)
  for x in [-8.,0.,8.]:
@@ -142,7 +144,7 @@ func _stall(x,i):
  bx(x,1.576,-8.4,2.89,.036,.027,"72878c","metal")
  txt(x-1.426,2.846,-7.997,"0"+str(i+1),.302,"ffe7ae")
  bx(x-1.,2.788,-7.996,.019,.61,.018,"f1d6a0","metal")
- txt(x+.28,2.858,-7.992,NAMES[i],.331)
+ txt(x+.28,2.858,-7.992,NAMES[i],.299 if i==4 else .331)
  txt(x+.28,2.493,-7.987,MENUS[i],.129,"ffde94")
  if i%2==0 or not dark:
   lit(x,2.05,-8.08,"ffba72" if not dark else "ee8d50",1.4 if not dark else .665,4.)
@@ -163,10 +165,10 @@ func _stall(x,i):
   txt(x+1.226,.558,-7.94,"取餐",.147,"f5e9c9")
  elif i==4:
   _egg_tray(x,1.056,-8.382)
-  _payment(x+1.09,-8.23)
-  for j in 4:cy(x-1.11,1.115+j*.089,-8.45,.348,.096,"c08945","wood",20)
-  txt(x,.616,-7.94,"我要成功上岸",.218,"ffe5ae")
-  txt(x,.357,-7.94,"说出口   ·   送煎蛋",.112)
+  _payment(x+1.09,-8.23,"0.985")
+  _steamer(x-1.11,1.058,-8.45)
+  txt(x,.616,-7.94,"阿姨，我要成功上岸！",.197,"ffe5ae")
+  txt(x,.357,-7.94,"说出口   ·   送一枚煎蛋",.112)
  else:
   _payment(x+1.31,-8.31)
   for j in 4:
@@ -196,11 +198,11 @@ func _stall(x,i):
 
 func _payment(x,z,amount="7.00"):
  bx(x,1.08,z,.28,.054,.192,INK,"metal")
- bx(x,1.153,z,.066,.15,.084,"96a39c","metal")
+ bx(x,1.153,z-.045,.066,.15,.064,"96a39c","metal")
  bx(x,1.258,z,.248,.17,.076,INK,"matte")
  bx(x,1.266,z+.043,.224,.132,.016,"07534d","glow")
- txt(x,1.283,z+.065,"￥ "+amount,.046,"e0fff3")
- txt(x,1.216,z+.065,"请刷卡",.023,"a1f9e3")
+ txt(x,1.283,z+.065,"￥ "+amount,.043,"e0fff3")
+ txt(x,1.216,z+.065,"玉兰卡   /   请刷卡",.022,"acf5de")
  cy(x,1.112,z+.123,.067,.012,TEAL,"gloss")
 
 func _paper_bag(x,y,z):
@@ -220,9 +222,13 @@ func _egg_tray(x,y,z):
  for i in range(10):
   var a=x-.515+(i%5)*.255
   var c=z-.12+floori(i/5.)*.24
-  ell(a,y+.087,c,.225,.033,.22,"e6b26b")
-  ell(a,y+.094,c,.21,.041,.205,"f8ecd2")
-  ell(a-.017,y+.118,c,.092,.057,.093,"f6a017","gloss")
+  var u=sin(float(i)*2.674)
+  var v=cos(float(i)*3.09)
+  ell(a,y+.087,c,.187+.02*u,.029,.179+.018*v,"df983b")
+  ell(a,y+.094,c,.179+.02*u,.033,.170+.018*v,"f6e5bf")
+  ell(a+.043*u,y+.097,c+.04*v,.137,.031,.142,"fff3d5")
+  ell(a-.017*u,y+.114,c+.012*v,.074,.044,.079,"dd7707","gloss")
+  ell(a-.017*u-.014,y+.131,c+.012*v-.012,.016,.008,.019,"fff0b1","gloss")
  mist(x,y+.14,z,.71,.47)
 
 func _jianbing(x,y,z):
@@ -267,7 +273,7 @@ func _furniture():
  for x in [-1.477,1.477]:cy(x,3.712,6.,.012,1.475,INK,"metal",6)
  bx(0,2.802,6.,3.391,.572,.101,TEAL,"matte")
  bx(0,2.535,6.065,3.364,.046,.034,"d9b777","matte")
- txt(0,2.83,6.06,"中心食堂   ·   一楼",.246,"ffe7b6")
+ txt(0,2.83,6.06,"西山生活区   /   中心食堂   1F",.189,"ffe7b6")
  txt(0,2.82,5.93,"回收餐具    /    出口",.193,"ffe7b6",PI)
 
 func _table(x,z,hero):
@@ -330,7 +336,20 @@ func _collection():
  for i in 3:
   var z=.26+i*.969
   for k in 7:bx(-11.762,.986+k*.034,z,.519,.028,.67,TEAL,"gloss")
-  for k in 5:cy(-11.751,1.223+k*.05,z,.17,.066,IVORY,"gloss")
+  if i==0:
+   for k in 6:bx(-11.745,1.211+k*.019,z,.45,.029,.559,"a8b3aa","metal")
+  elif i==1:
+   for k in 4:
+    var y=1.212+k*.045
+    frustum(-11.751,y,z,.109,.155,.098,"d8e3dc",18)
+    cy(-11.751,y+.096,z,.157,.012,"ede7c7","gloss")
+    cy(-11.751,y+.098,z,.145,.012,"b7c3bd","gloss")
+  else:
+   for k in range(6):
+    var a=-11.859+floori(k/3.)*.2;var u=z-.171+.161*(k%3)
+    cy(a,1.292,u,.071,.156,"c7b588","gloss")
+    cy(a,1.368,u,.071,.014,"f8ecda","gloss")
+    cy(a,1.373,u,.061,.009,"745340","gloss")
   txt(-11.394,.61,z,["餐盘","碗碟","杯子"][i],.154,"f3e5ce",PI*.5)
  lit(-10.9,2.94,1.29,"ede4be",.873 if not dark else .47,3.89)
  bx(12.032,1.235,3.444,.784,2.47,6.48,INK,"metal",true)
@@ -353,3 +372,109 @@ func _collection():
    bx(11.529,y+.139,pos-.125,.022,.017,.04,"f9a349" if hot else "6eb9b1","glow")
    if j==2 or (i==4 and j==1):txt(11.511,y+.041,pos,str(number),.13,"fff0bc" if hot else "233f43",-PI*.5)
  lit(10.36,2.66,3.702,"ffc97b" if not dark else "ff995a",1.224,5.12)
+
+# The extra egg, stamped buns and 0.985-yuan promotion are separate details.
+# The two jianbing on the player's receipt still cost 12 game yuan in total.
+func _steamer(x,y,z):
+ for i in 3:
+  var h=y+.044+.09*i
+  cy(x,h,z,.319,.089,"996127","wood",28)
+  cy(x,h+.037,z,.325,.016,"deab62","wood",28)
+  cy(x,h-.03,z,.325,.009,"c99352","wood",28)
+  for j in 4:
+   var a=j*PI*.5+i*.4
+   bx(x+.312*sin(a),h,z+.312*cos(a),.061,.058,.028,"b17431","wood",false,a)
+   for k in [-1.,1.]:
+    ell(x+.327*sin(a)+.016*k*cos(a),h,z+.327*cos(a)-.016*k*sin(a),.011,.011,.011,"492b17","metal")
+ cy(x,y+.27,z,.293,.004,"67432a","wood",28)
+ for i in range(7):
+  var u=x+(0. if i==6 else .182*cos(i*PI/3.))
+  var v=z+(0. if i==6 else .182*sin(i*PI/3.))
+  var top=y+.319+(.022 if i==6 else 0.)
+  ell(u,top,v,.165,.137,.16,"f1d9af")
+  ell(u,top+.019,v,.157,.121,.153,"fbe8c7")
+  # A red stamp over the front of each bread roll.
+  var stamp=w.text(Vector3(u,top+.043,v+.076),"满分" if i%2==0 else "上岸",.035,"b5331c")
+  stamp.rotation.x=-.387
+  stamp.visibility_range_end=4.
+ mist(x,y+.40,z,.48,.38)
+
+func _meal_card(x,y,z,nameplate,small,tone):
+ bx(x,y+.014,z,.438,.028,.149,"734831","wood")
+ bx(x,y+.146,z,.412,.258,.042,"b1693d","wood")
+ bx(x,y+.147,z+.028,.386,.232,.018,tone)
+ bx(x,y+.141,z+.042,.337,.006,.003,"eec890","metal")
+ txt(x,y+.204,z+.045,nameplate,.057,"fff3de")
+ txt(x,y+.087,z+.046,small,.036,"ffe0a0")
+
+func _dining_details():
+ # The canteen backboard is intentionally legible from the seat across the aisle.
+ for x in [-10.,-6.,-2.,2.,6.,10.]:
+  for y in [3.235,2.376]:
+   bx(x,y,-8.007,3.904,.012,.013,"f1d08d","metal")
+  for s in [-1.,1.]:
+   for y in [2.434,3.164]:
+    ell(x+s*1.853,y,-8.004,.034,.034,.041,"edbb64","metal")
+  # Colored lids, stainless utensil rail and individually hung ladles.
+  bx(x,1.971,-11.608,3.851,.062,.066,"526867","metal")
+  for j in 7:
+   var xx=x-1.505+j*.506
+   var h=1.547+.112*cos(j*7.35)
+   ln(Vector3(xx,1.982,-11.582),Vector3(xx,h,-11.472),.012,"405651","metal")
+   ln(Vector3(xx,1.972,-11.581),Vector3(xx,1.822,-11.532),.022,"863b28" if (j%3)==0 else "243f3c","cloth")
+   if j%2:
+    ell(xx,h-.036,-11.467,.152,.146,.067,"65726d","metal")
+    ell(xx,h-.036,-11.435,.118,.102,.016,"a4b3af","metal")
+   else:
+    bx(xx,h-.071,-11.451,.125,.142,.03,"889895","metal")
+    for k in 3:bx(xx-.033+k*.033,h-.071,-11.432,.011,.083,.01,"364545","metal")
+  for j in 8:
+   var xx=x-1.422+j*.4
+   cy(xx,1.097,-10.998,.13,.154,"c9bb88" if j%2==0 else "668479","gloss")
+   cy(xx,1.175,-10.998,.14,.028,"563629","wood")
+   ell(xx,1.201,-10.998,.071,.056,.067,"4b342a","wood")
+ # Separate ticket stand and ginger drink station beside the sunlit egg tray.
+ _meal_card(4.861,1.056,-8.113,"985 早餐","0.985 元","9d3320")
+ _meal_card(7.588,1.056,-8.129,"热姜汤","凭准考证领取","244e49")
+ var x=7.392;var z=-8.699
+ cy(x,1.288,z,.163,.466,"647771","metal",24)
+ cy(x,1.521,z,.173,.047,"244443","gloss",24)
+ cy(x,1.547,z,.052,.052,INK,"gloss")
+ for y in [1.126,1.449]:
+  cy(x,y,z,.17,.018,"cd9d52","metal",24)
+ ln(Vector3(x,1.234,z+.127),Vector3(x,1.234,z+.251),.021,INK,"metal")
+ cy(x,1.213,z+.243,.024,.084,RED,"gloss")
+ for i in 4:
+  cy(x-.317,1.113+.019*i,z,.053,.114,IVORY,"paper")
+  cy(x-.317,1.17+.019*i,z,.057,.009,"9e4027","paper")
+ # Little receipt, roll, rubber feet and contactless target in the pay close-up.
+ x=-1.64;z=-8.202
+ shade(x,1.058,z,.395,.31)
+ bx(x+.31,1.122,z-.153,.214,.144,.226,"304749","metal")
+ bx(x+.31,1.199,z-.153,.202,.013,.207,"28373b","gloss")
+ bx(x+.31,1.207,z-.113,.132,.011,.042,"080c0c")
+ bx(x+.31,1.283,z-.113,.119,.152,.004,"f4e7c9","paper")
+ txt(x+.31,1.321,z-.108,"中心食堂",.021,"293e41")
+ txt(x+.31,1.255,z-.108,"27",.049,"963820")
+ for j in 3:
+  var a=Vector3(x-.041+j*.01,1.123,z+.123)
+  for i in range(6):
+   var b=-.63+1.26*i/6.;var c=b+.21
+   var d=.043+.007*j
+   ln(a+Vector3(cos(b)*d,.0,sin(b)*d),a+Vector3(cos(c)*d,.0,sin(c)*d),.0021,"f7ce7f")
+ # The soup-counter tally, blue straw and lost spoon match the journal clues.
+ _meal_card(-9.56,1.058,-8.126,"瓦罐汤","正  正  正  一","254e47")
+ _paper_bag(10.079,1.058,-8.136)
+ for k in [-1.,1.]:
+  ln(Vector3(10.079+.08*k,1.359,-8.146),Vector3(10.097+.113*k,1.609,-8.147),.009,"436d9b" if k==1 else "b73427","gloss")
+ bx(-11.363,.941,.795,.176,.023,.192,"405951","metal")
+ ln(Vector3(-11.358,.969,.688),Vector3(-11.358,.969,.862),.011,"c5cecc","metal")
+ ell(-11.358,.965,.884,.068,.023,.098,"dae1dd","metal")
+ var etch=w.text(Vector3(-11.358,.981,.729),"舟",.016,"4c5050")
+ etch.basis=Basis(Vector3.UP,PI*.5)*Basis(Vector3.RIGHT,-PI*.5)
+ # One embroidered magnolia-coloured card sleeve and a folded bus ticket.
+ var u=4.013;var v=3.282
+ bx(u,.799,v,.101,.009,.066,"1e5174","gloss")
+ bx(u,.805,v,.096,.006,.057,"669caa","gloss")
+ var nameplate=w.text(Vector3(u,.811,v),"玉兰卡",.015,"fff5c2")
+ nameplate.rotation.x=-PI*.5

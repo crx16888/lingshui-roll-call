@@ -40,3 +40,9 @@ https://www.openstreetmap.org/way/33126271
 本作使用的街道坐标表位于公开工程的 game/winter/street.gd（ROAD），该表按 ODbL 1.0 提供。
 https://github.com/crx16888/lingshui-roll-call/blob/main/source/game/winter/street.gd
 冬季篇三位配音角色使用虚构合成声音。普通话片段、钢琴配乐、风声、翻纸、刷卡、快门、纸袋与咬脆声使用 Sound 生成并剪辑，另有仅用字幕的对白。
+
+0.7.0 海边番外《考完去看海》
+星海湾跨海大桥、海面与星海广场的环境为本作原创三维重建，步道与机位有艺术化调整。
+大桥设计信息及主跨尺寸参考大连理工大学土木工程系公开报道 https://civil.dlut.edu.cn/info/1002/1366.htm
+大连理工大学的教学馆、中心食堂、伯川图书馆取材来源见项目 PLACES.md。未收录学校新闻原图。
+原创虚构成年角色的面部纹理由内置 ImageGen 生成，脸部曲面、头发、衣物和动作由游戏工程实现。非真人扫描。海浪环境录音由 Sound 合成并编成环形声场。

@@ -3,7 +3,7 @@ extends SceneTree
 # The base suite covers alternate routes, pause, keyboard/mouse games and
 # genuine ConfigFile write/read cycles using a new private QA profile.
 func cases():
- return [[0,0],[0,1],[0,2],[1,0],[1,1],[2,0],[2,1],[2,2],[2,3],[4,0],[4,1],[5,0],[5,1],[6,1],[7,2],[8,1],[9,1],[10,1]]
+ return [[0,0],[0,1],[0,2],[1,0],[1,1],[2,0],[2,1],[2,2],[2,3],[4,0],[4,1],[5,0],[5,1],[6,1],[7,2],[8,1],[9,1],[10,1],[11,0],[11,1],[11,2]]
 
 func sandbox_valid():
  var base=OS.get_environment("WINTER_QA_HOME")
@@ -67,7 +67,7 @@ func test():
    seen[t]=seen.get(t,0)+1
    if "--trace" in OS.get_cmdline_user_args():print("QA ",mode," ",t)
    if w.ui=="" and not w.fight:
-    if key in ["bonus","number","screen","cup","draw","invite","quiet","audio","transmit","tripod","portrait","stairs","ask","cards","walkout"] and mode==1 and not track.get("restored_"+key,false):
+    if key in ["bonus","number","screen","cup","draw","invite","quiet","audio","transmit","tripod","portrait","stairs","ask","cards","walkout","reunion","seaframe"] and mode==1 and not track.get("restored_"+key,false):
      track["restored_"+key]=true
      await check_reload()
     if not travel():
@@ -81,9 +81,9 @@ func test():
     if not report(not w.armed,t+" quiet"):break
     advance(4.17)
    elif w.ui=="talk":
-    if w.branch=="waiting":
+    if w.branch in ["waiting","seawait"]:
      var before=w.wait;advance(1.3)
-     report(w.branch=="waiting" and w.wait<before,"waiting early")
+     report(w.branch in ["waiting","seawait"] and w.wait<before,"waiting early")
      advance(4.1)
     else:
      var a=answer()
@@ -101,8 +101,9 @@ func test():
    elif w.ui=="album":
     report(w.taken,"photo")
     if w.actors.has("lin") and w.actors.has("self"):
-     w.choose("pair");report(w.pair and w.actors.self.visible and w.actors.lin.visible,"pair")
-     w.choose("pair");report(not w.pair,"group")
+     var was_pair=w.pair
+     w.choose("pair");report(w.pair!=was_pair and w.actors.self.visible and w.actors.lin.visible,"pair")
+     w.choose("pair");report(w.pair==was_pair,"group")
     if track.get("retake",0)==0 and id==4:
      track.retake=1;w.choose("retake")
     else:w.choose("finish")
@@ -172,6 +173,8 @@ func travel():
 func answer():
  var k=w.branch
  match k:
+  "wavepick","seaquiet":return mode%2
+  "ocean":return mode
   "study":return mode
   "cards":return mode
   "reply","chalk","charge","invite","quiet":return posmod(mode,3)

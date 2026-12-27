@@ -22,6 +22,8 @@ func build(b,night:bool):
  _honeycomb()
  _studio()
  _tables()
+ _gallery()
+ _reading_details()
  _spots()
  end_geometry()
 
@@ -110,9 +112,9 @@ func _atrium():
   for k in range(22):
    bx(x-4.011+.382*k,1.78,4.79,.16,3.400,.12,"b89770","wood")
   bx(s*4.007,1.914,4.991,2.433,1.48,.26,BLUE,"matte")
-  txt(s*4.02,2.249,5.156,"伯川图书馆" if s<0. else "艺文空间",.232)
+  txt(s*4.02,2.249,5.156,"伯川图书馆" if s<0. else "视听阅览室",.232)
   txt(s*4.02,1.909,5.153,"BOCHUAN" if s<0. else "J6    J7    J8    J9",.121,"edc887")
-  txt(s*4.02,1.561,5.153,"一楼南厅" if s<0. else "音乐    舞蹈    戏曲    影视",.122)
+  txt(s*4.02,1.561,5.153,"一楼南门 · 视听阅览室" if s<0. else "音乐    舞蹈    戏曲    影视",.122)
   bx(s*1.89,1.784,4.501,.171,3.61,.616,WALNUT,"wood",true)
   bx(s*1.787,1.606,4.744,.031,3.231,.049,BRASS,"metal")
   greenery(s*2.413,0,5.143,1.70)
@@ -130,7 +132,7 @@ func _atrium():
 func _room():
  w.indoor(0,-2.91,23.2,15.03)
  bx(0,-.144,-2.92,23.29,.288,14.991,"c4b096","tile")
- bx(0,H+.252,-2.92,23.451,.494,14.99,"57585a","metal")
+ bx(0,H+.252,-2.92,23.451,.494,14.99,"a5a2a0","wall")
  bx(0,2.27,-10.25,23.43,4.6,.24,"cfb491","wood",true)
  for s in [-1.,1.]:
   window_wall(s,s*W,-10.23,4.483,H,.66,"dadad0")
@@ -159,7 +161,7 @@ func _ribs():
    var y=4.014+.223*sin(z*.618+x*.284)+.115*cos(x*.622-z*.123)
    var p=Vector3(x,y,z)
    if j!=0:
-    beam(prev,p,Vector3.UP*.288,Vector3.RIGHT*.131,"dedac8",PALE)
+    beam(prev,p,Vector3.UP*.38,Vector3.RIGHT*.168,"eeede6","f1e8d6")
    prev=p
 
 func _ring(x,z,y,r):
@@ -207,12 +209,8 @@ func _coffee():
   var y=2.34-i*.304
   txt(-7.42,y,-9.745,["燕麦拿铁    OAT  LATTE","美式咖啡    AMERICANO","热柚子茶    YUZU  TEA"][i],.137,"f6e9d2")
   txt(-5.794,y,-9.748,["16","13","12"][i],.138,"fce1a4")
- # Suspended enamel sign and small ceramic pendants.
- for x in [-8.831,-5.274]:
-  cy(x,3.74,-7.435,.012,1.293,DARK,"metal",6)
- bx(-7.058,3.05,-7.43,4.021,.632,.102,TEAL,"matte")
- bx(-7.055,2.747,-7.358,4.02,.033,.064,"ffc17c","glow")
- txt(-7.05,3.086,-7.366,"伯 川   ·   咖 吧",.273,"f4d6a5")
+ # A deep teal arch over the coffee bar, with warm ceramic pendants.
+ _coffee_arch()
  for x in [-10.521,-8.897,-5.454,-3.844]:
   cy(x,3.271,-6.698,.01,2.048,DARK,"metal",8)
   frustum(x,2.238,-6.698,.214,.054,.248,"a86b3d",18)
@@ -242,12 +240,27 @@ func _coffee():
   for i in range(4):
    cy(x,1.818+i*.018,-7.061,.057,.096,PALE,"matte")
   ell(x,1.641,-6.739,.072,.073,.061,DARK,"metal")
+ shade(-5.464,1.092,-6.612,.762,.512)
  bx(-5.464,1.12,-6.612,.267,.066,.254,BLUE,"metal")
  bx(-5.466,1.197,-6.613,.084,.201,.097,"644d34","metal")
  bx(-5.469,1.326,-6.579,.399,.25,.056,DARK,"metal")
  bx(-5.468,1.326,-6.542,.36,.211,.024,TEAL,"glow")
- txt(-5.465,1.344,-6.513,"你好",.064)
- txt(-5.46,1.263,-6.509,"请点单",.035,"ffd180")
+ txt(-5.465,1.357,-6.513,"伯川  101",.049)
+ txt(-5.46,1.277,-6.509,"请点单",.035,"ffd180")
+ for i in range(2):
+  var px=-5.981-.136*i
+  shade(px,1.094,-6.696,.274,.26)
+  frustum(px,1.092,-6.696,.046,.064,.119,"ad7a48",20)
+  cy(px,1.205,-6.696,.064,.016,"9b6937","wood",20)
+  cy(px,1.213,-6.696,.055,.008,"452e1a","wood",20)
+  for j in 7:
+   var a=TAU*j/7.
+   ln(Vector3(px+.025*sin(a),1.186,-6.696+.027*cos(a)),Vector3(px+.05*sin(a),1.341-.009*j,-6.696+.052*cos(a)),.007,"d5bd8c" if i==0 else "51351e","wood")
+ bx(-4.970,1.138,-6.656,.213,.103,.142,"2c4c4f","matte")
+ for j in range(5):
+  var u=-5.033+.025*j
+  bx(u,1.209,-6.639,.04,.107,.045,"eee1be" if j%2 else "9f6533","paper",false,-.28+j*.141)
+ txt(-4.971,1.148,-6.579,"黄糖   白糖",.027,"e6d6b3")
  for x in [-6.861,-6.741,-6.62]:
   cy(x,1.25,-6.99,.043,.29,"e2d2b5","paper")
   cy(x,1.404,-6.99,.047,.022,TEAL,"gloss")
@@ -264,15 +277,15 @@ func _coffee():
 
 func _honeycomb():
  # Large hexagons are study bays; smaller interstitial cells are bookcases.
- bx(4.313,.189,-9.329,12.976,.378,1.622,WOOD,"wood",true)
+ bx(4.313,.189,-9.329,12.976,.378,1.622,"9f693d","wood",true)
  bx(4.313,.082,-8.514,12.954,.086,.023,"ffd496","glow")
  bx(-1.813,2.04,-9.362,.841,4.08,1.695,PLASTER,"wall",true)
  for x in [-1.,1.825,4.65,7.475,10.30]:
   _hex(x,1.259,-9.35,.94167,1.72,true)
   _hex(x,2.89,-9.406,.94167,1.618,false)
   for a in [-1.,1.]:
-   bx(x+.531*a,.593,-9.317,.25,.339,.537,"c58129","cloth",false,.09*a)
-   bx(x+.457*a,.731,-9.529,.299,.322,.165,"f2c250" if a<0 else "d99637","cloth",false,.073*a)
+   bx(x+.44*a,.675,-9.165,.284,.311,.314,"c73821" if a<0. else "bc7b21","cloth",false,.09*a)
+   bx(x+.316*a,.701,-9.505,.365,.39,.19,"ffb21e" if a<0 else "d99637","cloth",false,.073*a)
  for x in [.4125,3.2375,6.0625,8.8875]:
   _hex(x,2.0745,-9.31,.94167,1.68,false)
   # Low cubbies with a row of books in the gap between two seating niches.
@@ -307,8 +320,8 @@ func _honeycomb():
 
 func _hex(x,y,z,r,depth,seat):
  var origin=Vector3(x,y,z)
- var tint="ac6c37" if seat else "ded0b3"
- var inner="dfb485" if seat else "b77f48"
+ var tint="795331" if seat else "cba368"
+ var inner="b17a3a" if seat else "915d30"
  for i in range(6):
   var a=i*TAU/6
   var p=origin+Vector3(cos(a),sin(a),0)*r
@@ -318,16 +331,22 @@ func _hex(x,y,z,r,depth,seat):
   beam(p-overlap,q+overlap,cross_edge*.118,Vector3.BACK*depth,PLASTER if i%3 else tint,inner)
   beam(p-overlap+Vector3.BACK*(depth*.5+.019),q+overlap+Vector3.BACK*(depth*.5+.019),cross_edge*.129,Vector3.BACK*.046,PALE,PLASTER)
  if seat:
-  bx(x,.477,z+.224,1.091,.103,1.202,GOLD,"cloth")
+  bx(x,.477,z+.224,1.091,.103,1.202,"df7805","cloth")
   bx(x,.729,z-.384,1.104,.51,.127,"df9e39","cloth")
   bx(x,1.999,z+.176,.396,.049,.221,"ffe6a5","glow")
  else:
   if r>.45:
    bx(x,y-.129,z+.193,r*1.52,.041,.821,WOOD,"wood")
    book_run(x-r*.65,y-.104,z+.418,ceili(18.*r),.303 if r>.78 else .249)
-   if x>3. and x<6. and y>3.:
-    bx(x+.474,y+.031,z+.418,.21,.27,.23,TEAL,"paper")
-    txt(x+.474,y+.041,z+.541,"J7",.081,"def4d9")
+   var last=x+.507
+   var hue="b24520" if x<2 else ("1d5961" if x<6 else "744637")
+   bx(last,y+.078,z+.473,.239,.358,.066,hue,"cloth")
+   bx(last,y+.22,z+.509,.141,.015,.009,"f1d6a0","paper")
+   for k in 7:
+    var u=last-.087+.029*k
+    var ht=.024+.123*absf(sin(k*2.159))
+    bx(u,y+.002+ht*.5,z+.509,.015,ht,.009,"e6c184","paper")
+
 
 func _studio():
  # The analog shape of the listening capsules surrounds the electronic display.
@@ -345,7 +364,7 @@ func _studio():
    beam(p,q,across*.127,Vector3.RIGHT*1.986,"decdbc","e0d9cc")
    ln(p+Vector3.RIGHT*.996,q+Vector3.RIGHT*.996,.058,"2c4059","gloss")
    ln(p+Vector3.RIGHT*1.053,q+Vector3.RIGHT*1.053,.018,"70d8d0" if i==0 else "feaf64","glow")
-  ell(x-.972,1.222,z,.106,2.095,1.833,BLUE)
+  ell(x-.972,1.222,z,.106,2.095,1.833,"19304a")
   bx(x-.338,.362,z,1.359,.336,1.286,DARK,"cloth")
   bx(x-.338,.577,z,1.332,.154,1.28,"364b68","cloth")
   bx(x-.797,1.083,z,.229,.926,1.346,"38536d","cloth")
@@ -355,10 +374,16 @@ func _studio():
   bx(x+.504,.886,z-.495,.466,.053,.378,"684b37","wood")
   bx(x+.505,.932,z-.501,.226,.036,.169,TEAL,"glow")
   for k in [-1.,1.]:
-   ln(Vector3(x+.51,1.055,z-.42+k*.053),Vector3(x+.51,1.185,z-.42+k*.055),.012,DARK,"metal")
-   ell(x+.51,1.032,z-.42+k*.042,.103,.135,.031,DARK,"gloss")
-  ln(Vector3(x+.51,1.185,z-.476),Vector3(x+.51,1.185,z-.366),.012,DARK,"metal")
-  txt(x+1.065,2.314,z,"影音   0"+str(i+1),.138,"fff3d6",PI*.5)
+   ell(x+.51,1.019,z-.449+k*.092,.109,.142,.056,"212125","gloss")
+   ell(x+.51,1.019,z-.449+k*.065,.115,.143,.026,"212a34","cloth")
+  for j in 12:
+   var a=PI*j/12.
+   var c=PI*(j+1)/12.
+   ln(Vector3(x+.51,1.051+.128*sin(a),z-.449+.116*cos(a)),Vector3(x+.51,1.051+.128*sin(c),z-.449+.116*cos(c)),.014,"313b45","gloss")
+  bx(x+1.058,2.295,z,.087,.239,1.041,"183949","gloss")
+  bx(x+1.098,2.221,z,.014,.013,.985,"caa45f","metal")
+  txt(x+1.127,2.32,z,"太空舱   /   0"+str(i+1),.108,"fff2cc",PI*.5)
+  _headrest(x,z,i)
   shade(x,0,z,2.735,2.548)
  lit(-8.33,2.422,.984,"a7e8df",1.471 if dark else .918,4.533)
  # Upright album covers with art deco stripes near the 101 door.
@@ -375,7 +400,7 @@ func _studio():
     bx(px,y+.494,3.947,.372,.039,.014,PALE,"paper")
     bx(px+.082,y+.238,3.946,.223,.276,.015,"e5ae57" if i%2 else "355f67","paper")
     bx(px-.128,y+.238,3.938,.097,.208,.015,PLASTER,"paper")
-  txt(x,3.065,3.981,"音乐   /   舞蹈" if s<0 else "戏曲   /   电影",.226,"fff1cc",PI)
+  txt(x,3.065,3.981,"J6  音乐     /     J7  舞蹈" if s<0 else "J8  戏曲     /     J9  影视",.21,"fff1cc",PI)
   greenery(x+s*4.665,0,3.476,1.489)
 
 func _tables():
@@ -437,3 +462,156 @@ func _tables():
  w.block(-2.957,-6.441,.588,.578)
  greenery(10.397,0,-7.735,1.63)
  w.block(10.397,-7.735,.583,.582)
+
+func _coffee_arch():
+ # Sculpted doorway in deep blue-green, with a thin illuminated curb.
+ var x=-7.18
+ var z=-7.262
+ var base=2.2
+ var span=3.919
+ for side in [-1.,1.]:
+  var u=x+side*span
+  bx(u,1.109,z,.225,2.218,.459,"16464a","matte")
+  bx(u,1.078,z+.241,.184,2.154,.048,"2b6361","metal")
+  bx(u-.076*side,1.643,z+.273,.025,1.114,.032,"ffc069","glow")
+  bx(u,1.182,z+.026,.274,.097,.52,BRASS,"metal")
+  bx(u,2.13,z,.275,.128,.51,"996c35","metal")
+ for i in 42:
+  var a=PI*i/42.
+  var d=PI*(i+1)/42.
+  var p=Vector3(x+span*cos(a),base+1.297*sin(a),z)
+  var q=Vector3(x+span*cos(d),base+1.297*sin(d),z)
+  var normal=(q-p).normalized().cross(Vector3.BACK)
+  var offset=(q-p).normalized()*.012
+  beam(p-offset,q+offset,normal*.244,Vector3.BACK*.467,"184847","134040")
+  ln(p+Vector3.BACK*.249-normal*.094,q+Vector3.BACK*.249-normal*.094,.017,"ffbd6e","glow")
+  ln(p+Vector3.BACK*.243+normal*.082,q+Vector3.BACK*.243+normal*.082,.019,BRASS,"metal")
+  var xx1=Vector3(p.x,4.197,z-.215)
+  var xx2=Vector3(q.x,4.197,z-.215)
+  quad(p-Vector3.BACK*.215,q-Vector3.BACK*.215,xx2,xx1,"184141")
+  var t=lerp(p,q,.5)
+  var h=4.14-t.y
+  bx(t.x,t.y+.5*h,z-.197,.033,h,.039,"2f6361","wood")
+ bx(x,3.38,z+.247,2.652,.521,.117,"173f44","matte")
+ for y in [3.144,3.61]:
+  bx(x,y,z+.313,2.604,.019,.019,BRASS,"metal")
+ txt(x,3.433,z+.319,"伯 川   ·   咖 吧",.212,"ffdeb0")
+ txt(x,3.235,z+.319,"COFFEE     /     101",.083,"e5bd75")
+ # Lacquered red stools with splayed ash legs along the counter frontage.
+ for dx in [-2.241,-1.489,.874]:
+  var px=x+dx
+  var pz=-5.985
+  for k in 4:
+   var a=TAU*(k+.5)/4.
+   ln(Vector3(px+.215*cos(a),.027,pz+.215*sin(a)),Vector3(px+.141*cos(a),.723,pz+.141*sin(a)),.024,"5d4029","wood")
+   var v=a+PI*.5
+   ln(Vector3(px+.19*cos(a),.271,pz+.19*sin(a)),Vector3(px+.19*cos(v),.271,pz+.19*sin(v)),.018,BRASS,"metal")
+  cy(px,.729,pz,.221,.077,"a3291d","cloth",24)
+  cy(px,.765,pz,.219,.008,"ce6244","cloth",24)
+  cy(px,.691,pz,.217,.021,DARK,"metal",24)
+  w._register(px,pz,.38,.38,0.,0.,.78)
+  shade(px,0,pz,.85,.85)
+
+func _headrest(x,z,id):
+ # A padded insert, a head cushion with piping and a matching reading light.
+ ell(x-.766,1.283,z,.388,1.683,1.601,"162336","cloth")
+ for j in 6:
+  var u=z-.489+.196*j
+  bx(x-.554,1.126,u,.174,.844,.186,"24384c","cloth")
+  ell(x-.491,1.423,u,.114,.228,.18,"28374d","cloth")
+ ell(x-.433,1.489,z,.197,.273,.674,"b8682b","cloth")
+ for s in [-1.,1.]:
+  ell(x-.381,1.48,z+.207*s,.074,.044,.044,"6b3a1d","cloth")
+  bx(x+.024,.889,z+.609*s,.672,.097,.147,"1b2636","cloth")
+  ln(Vector3(x-.469,1.551,z+.556*s),Vector3(x-.164,1.699,z+.591*s),.021,"404342","metal")
+  ln(Vector3(x-.164,1.699,z+.591*s),Vector3(x+.015,1.63,z+.473*s),.044,"36485a","metal")
+  ell(x+.016,1.627,z+.466*s,.077,.063,.081,"ffd48a","glow")
+ for j in 9:
+  var t=j*.018
+  var y=2.211-.001*absf(j-4)
+  bx(x+.189,y,z+t-.074,.283,.016,.008,BLUE,"matte")
+ # Dark backlit tablet on the opposite arm, with a playing position bar.
+ bx(x+.33,1.124,z+.475,.044,.36,.474,"1b2735","gloss")
+ bx(x+.357,1.132,z+.475,.017,.309,.429,"203b4f","glow")
+ for j in 18:
+  var u=z+.635-j*.019
+  var h=.098*absf(sin(j*4.44)*cos(j*.126))+.021
+  bx(x+.369,1.157,u,.014,h,.009,"fbc47a" if j<9 else "578c8c","glow")
+ bx(x+.372,1.077,z+.472,.014,.007,.345,"d5e9db","glow")
+ txt(x+.384,1.026,z+.472,["01    /    00:05","02    /    01:39","03    /    03:12"][id],.034,"ffe6b0",PI*.5)
+
+func _gallery():
+ # Thin wood display cases frame freehand representations of the old books.
+ # Both frames sit against the wall; the new work never narrows the doorway.
+ for s in [-1.,1.]:
+  var x=s*7.646
+  bx(x,1.973,4.887,3.852,2.844,.176,"66432f","wood")
+  bx(x,1.951,4.99,3.671,2.628,.061,"dccfa9","paper")
+  for k in [-1.,1.]:
+   bx(x+k*1.783,1.951,5.036,.043,2.563,.057,"bc8641","metal")
+   bx(x,1.951+k*1.243,5.036,3.549,.044,.052,"bc8641","metal")
+  if s<0.:
+   txt(x,2.836,5.057,"伯 川 图 书 馆",.245,"3c3733")
+   txt(x,2.412,5.059,"馆舍    /    阅览与馆藏",.134,"94542d")
+   for i in 3:
+    var y=1.941-.354*i
+    txt(x-.984,y,5.054,["101","405","406"][i],.183,"1d514b")
+    txt(x+.317,y,5.054,["视听阅览室","凌水书屋","百川文库"][i],.166,"36342d")
+  else:
+   txt(x,2.786,5.056,"音乐     舞蹈     戏曲     影视",.172,"3f362e")
+   txt(x,1.06,5.056,"J6    /    J7    /    J8    /    J9",.127,"864638")
+   var pen=Vector3(x-1.488,1.501,5.053)
+   for j in 45:
+    var u=float(j+1)/45.
+    var wave=sin(u*TAU*2.8)*.118+cos(u*TAU*5.1)*.042
+    var tip=Vector3(x-1.488+u*2.976,1.501+.655*sin(PI*u)+wave,5.054)
+    ln(pen,tip,.014+.04*pow(absf(sin(u*PI*3.)),2.),"32444b")
+    pen=tip
+   ell(x-.487,2.267,5.048,.241,.241,.028,"bf4a35","paper")
+  bx(x,3.786,4.918,3.014,.357,.227,"724932","wood")
+  txt(x,3.787,5.053,"BOCHUAN    LIBRARY",.143,"f4e5be")
+ # Old cinema stub, deliberately tucked under the lower right corner.
+ bx(4.899,1.29,5.153,.342,.165,.01,"f1d391","paper")
+ txt(4.899,1.304,5.174,"末排   07   08",.035,"733d29")
+ for j in 6:bx(4.783,1.228+j*.021,5.167,.004,.009,.002,"4b4844","paper")
+
+func _reading_details():
+ # Fill the empty wrapping shelves with art books and brass stack labels.
+ for i in 5:
+  var x=-1.+2.825*i
+  bx(x,2.229,-9.235,1.067,.045,1.369,"815337","wood")
+  bx(x,3.102,-9.235,1.539,.049,1.37,"af8058","wood")
+  bx(x,3.103,-8.541,1.522,.017,.017,"ddb685","metal")
+  bx(x,3.727,-9.179,.517,.027,.209,"ffeece","glow")
+  book_run(x-.469,2.252,-8.872,20,.457)
+  book_run(x-.433,3.127,-8.943,18,.416)
+  bx(x,2.206,-8.496,.68,.144,.046,"80481d","wood")
+  txt(x,2.209,-8.464,["J6   音乐","J7   舞蹈","J8   戏曲","J9   影视","艺术期刊"][i],.073,"fff3ce")
+  bx(x,.277,-8.49,1.158,.126,.03,"9c632c","wood")
+  txt(x,.284,-8.456,"101   /   0"+str(1+i),.062,"fada96")
+  for k in 4:
+   var a=x-.267+.176*k
+   ell(a,.754,-9.291,.038,.047,.036,"ac551d","cloth")
+ # The detachable sleeve beside the pickup tray has an unfinished derivation.
+ var x=-4.304;var y=1.093;var z=-6.596
+ frustum(x,y,z,.084,.097,.133,"b98851",24)
+ cy(x,y+.127,z,.097,.016,"67462b","paper")
+ cy(x,y+.137,z,.089,.006,"3b2918","paper")
+ bx(x,y+.067,z+.089,.155,.092,.018,"ecd09d","paper")
+ txt(x,y+.074,z+.103,"f (a) = f (b)",.022,"513d37")
+ shade(x,y,z,.241,.222)
+ bx(-4.035,1.211,-6.473,.184,.137,.022,"16504d","wood")
+ bx(-4.035,1.125,-6.487,.206,.061,.089,"674929","wood")
+ txt(-4.035,1.205,-6.455,"B 07",.048,"f2d097")
+ # The names from the library catalogue are printed on the actual equipment.
+ bx(1.31,.917,-2.549,.946,.108,.031,"274448","metal")
+ txt(1.31,.916,-2.526,"电子书画台   /   101",.062,"e6bd7e")
+ bx(4.97,.798,.164,.971,.141,.031,"274448","metal")
+ txt(4.97,.798,.186,"电子棋桌   /   101",.068,"e6bd7e")
+ # Close seat still life. Tiny leaves and strips rather than a floating icon.
+ var seat=4.65
+ var clip=w.text(Vector3(seat-.152,.748,-7.977),"考完见",.039,"823e2c")
+ clip.rotation=Vector3(-PI*.5,.21,0.)
+ bx(seat+.316,.743,-7.942,.023,.017,.11,"404043","metal",false,.21)
+ for i in range(5):
+  bx(seat-.257+.011*i,.734,-7.542,.018,.003,.041,"e0b855","paper",false,.143*i)

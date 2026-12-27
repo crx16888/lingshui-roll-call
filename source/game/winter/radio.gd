@@ -23,6 +23,15 @@ func setup(g):
  voice=make()
  wind=make("hush")
  music=make("blue")
+var at_sea=false
+func coast(value):
+ if at_sea==value:return
+ at_sea=value
+ wind.stop()
+ wind.stream=load("res://winter/mix/"+("seawash" if value else "hush")+".ogg")
+ wind.stream.loop=true
+ wind.volume_db=-41.
+ wind.play()
 func say(k):
  if k=="":return
  if k=="-":
@@ -47,6 +56,6 @@ func tick(w,dt):
  if stop:return
  remain=maxf(0.,remain-dt)
  vol=move_toward(vol,1. if voice.playing else .0,dt*3.)
- wind.volume_db=move_toward(wind.volume_db,(-39. if w.weather.indoor or w.lvl==5 else -21.)-vol*6.,dt*23.)
- var gain=-72. if w.fight or w.ui=="puzzle" else (-14. if w.ui in ["summary","hub","album"] else -19. if w.night else -17.)-vol*9.
+ wind.volume_db=move_toward(wind.volume_db,((-5. if w.key=="waves" else -10.) if at_sea else -39. if w.weather.indoor or w.lvl==5 else -21.)-vol*6.,dt*23.)
+ var gain=-72. if (at_sea and w.key=="waves") or w.fight or w.ui=="puzzle" else (-14. if w.ui in ["summary","hub","album"] else -19. if w.night else -17.)-vol*9.
  music.volume_db=move_toward(music.volume_db,gain+linear_to_db(maxf(.0001,g.options.music)),dt*36.)

@@ -10,11 +10,11 @@ static func start(w,k):
    w.fx("clack");w.next();w.toast("雪融在鞋底。走廊尽头，有人在一遍遍背同一句。",4.)
   "notice":
    w.cut(Vector3(11.6,1.46,-12.61),m.notice,52.)
-   w.dialogue("go","一馆  /  有声自习","201 可以出声背诵。四楼中厅有充电座。\n门口的便签上画着一只缺角的橘子。",["去找林夏"],"","notice")
+   w.dialogue("go","一馆  /  有声自习","201 无课时可以出声背诵。四楼共享自习空间按月预约。\n门口的便签上画着一只缺角的橘子。",["去找林夏"],"","notice")
   "door":
    w.fx("clack");w.teleport("room");w.fade=.63;w.next()
   "study","cards":
-   w.cut(Vector3(16.8,1.29,-4.54),Vector3(15.87,1.124,-2.66),46.)
+   w.cut(Vector3(16.42,1.27,-4.13),Vector3(15.87,1.124,-2.66),39.)
    w.hand.show_item("card");w.fx("paper")
    if k=="study":
     var card=w.b.get_node_or_null("HallCard")
@@ -53,13 +53,13 @@ static func start(w,k):
    w.dialogue("order","早点铺  /  两份杂粮煎饼","师傅把摊子一转。你的已经摊上了，另一份呢？",["不放葱和香菜","加辣，什么都放","再听一遍留言"],"","menu")
   "pay":
    w.cut(Vector3(-1.68,1.47,-6.85),m.pay,49.)
-   w.use_hand();w.dialogue("go","校园卡  /  消费成功","两份杂粮煎饼　　12.00 元\n小票右下角印着一个熟悉的取餐号。",["收好 27 号小票"],"","ticket")
+   w.use_hand();w.dialogue("go","玉兰卡  /  消费成功","两份杂粮煎饼　　12.00 元\n小票右下角印着一个熟悉的取餐号。",["收好 27 号小票"],"","ticket")
   "pickup":
    w.hand.show_item("pancake");w.fx("bag");w.record_time=w.clock
    w.dialogue("pack","师傅","你同学还有多久到？路上容易捂软。",["薄脆单独装","卷进去，趁热吃"])
   "bonus":
    w.cut(Vector3(6.51,1.42,-5.15),Vector3(6.07,1.44,-8.01),61.)
-   w.dialogue("egg","考研加油站","牌子上写着「说出你的愿望」。旁边的同学捧着一颗煎蛋走了。",["阿姨，我要成功上岸！","给我来点好运气","笑着挥挥手"])
+   w.dialogue("egg","考研专属窗口","牌子上写着「说出你的愿望」。旁边的同学捧着一颗煎蛋走了。",["阿姨，我要成功上岸！","给我来点好运气","笑着挥挥手"])
   "deliver":
    w.cut(m.sit,Vector3(4.03,1.06,2.73),49.)
    w.use_hand();w.dialogue("go","赵原","" if d.get("dry",true) else ("有点凉了。分着吃吧，你拿厚的那头。" if w.clock-w.record_time>75. else "烫！先咬个角，散散热。"),["坐着把早饭吃完"],"zhao1" if d.get("dry",true) else "")
@@ -77,7 +77,7 @@ static func start(w,k):
   "library":w.fx("clack");w.next();w.toast("伯川 101　 ·　 把声音放轻一点。")
   "coffee":
    w.cut(Vector3(-5.4,1.51,-5.22),Vector3(-5.16,1.44,-7.66),53.)
-   w.dialogue("coffee","咖啡角  /  今日供应","热饮一会儿就好。林夏说她那杯自己来。",["燕麦拿铁","热美式","热柚子茶或不点"],"","menu")
+   w.dialogue("coffee","伯川咖吧  /  今日供应","热饮一会儿就好。林夏说她那杯自己来。",["燕麦拿铁","热美式","热柚子茶或不点"],"","menu")
   "cup":
    if d.get("drink")==3:w.next();return
    w.hand.show_item("coffee");w.hand.set_drink(int(d.get("drink",0)));w.fx("bag")
@@ -134,11 +134,42 @@ static func start(w,k):
    w.dialogue("tripod","小舟","十秒够了。灯一闪，往大家中间跑。\n想省事也可以直接站进画面。",["十秒自拍","直接入镜"])
   "portrait","autopic":w.portrait()
   "send":w.dialogue("go","送播室","声音明信片已经录好了。\n收件人：明年，坐在同一个位置的你。",["寄出去"],"studio5")
+  "waves":
+   w.cut(Vector3(-11.5,1.58,1.1),Vector3(-16.,.1,-12.),57.)
+   w.dialogue("wavepick","录音笔  /  12.22","「考完就去看海。」\n一馆那次录到这里就停了。这次，换海来接后半句。",["留五秒给海浪","先不按录音，听一会儿"])
+  "span":
+   w.cut(Vector3(0.,1.62,.87),Vector3(0.,2.,-100.),48.)
+   w.dialogue("go","星海湾跨海大桥  /  主跨 460 米","林夏把手机递过来。「你看，设计这座桥的团队，\n就是咱们大工的张哲老师带的。」",["沿着海边去找她"])
+  "reunion":
+   a.lin.wave=false;a.lin.rotation.y=3.04
+   w.cut(Vector3(14.26,1.56,2.98),Vector3(14.75,1.468,1.62),36.)
+   var old=d.get("message",0)==1
+   w.dialogue("ocean","林夏","你在四楼录那句话的时候，我就在门外。\n今天你算是说到做到了。" if old else "你背罗尔定理的时候老把两端的值写反。\n可我说想看海，一次你就记住了。",["一起拍一张吧","把大家都叫过来","陪我再看一会儿"])
+  "shutter":
+   w.cut(Vector3(14.78,1.5,6.29),Vector3(15.35,1.38,1.62),42.)
+   w.dialogue("go","相机  /  延时快门","把天际线放在上面三分之一。\n这次不倒数，你站好再按。",["走到她身边"])
+  "seaframe":w.portrait(d.get("ocean",1)==0)
   "leaf":w.dialogue("go","银杏路","一片银杏落在书脊上。背面写着「还欠一张清楚的」。",["夹进那页旧题卡"])
   "autumn":w.dialogue("go","赵原","你看，这次谁都没迟到。",["走进画面"])
 static func answer(w,k,i):
  var d=w.flags
  match k:
+  "wavepick":
+   d.tide=i
+   if i==0:
+    w.fx("clack");w.dialogue("seawait","星海湾  /  正在录音","",[])
+    w.wait=5.
+   else:w.dialogue("go","星海湾  /  潮声","海鸥落到栏杆上。放下录音笔，你们都没说话。",["等下一阵浪过来再走"])
+  "seawait":
+   w.fx("clack");w.dialogue("go","已存入录音笔  /  00:05","上次等了五秒，是为了记住一道题。\n这一次，什么都不用背。",["去看大桥"])
+  "ocean":
+   d.ocean=i
+   if i==0:w.dialogue("go","林夏","",["嗯，就我们两个"],"lin10")
+   elif i==1:w.dialogue("go","林夏","那把相机往后挪一点，给他们留两个位置。",["我来摆相机"])
+   else:
+    w.cut(Vector3(14.87,1.55,2.92),Vector3(6.8,1.12,-24.),54.)
+    w.dialogue("seaquiet","林夏","还好这次没约在图书馆。\n海边说话，说错了就等一阵浪再说一遍。",["我们拍一张","再招呼他们两个"])
+  "seaquiet":d.ocean=i;w.next()
   "study":
    d.study=i
    if i==0:

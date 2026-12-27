@@ -33,6 +33,8 @@ func build(site,night:bool):
  _classroom()
  _upstairs()
  _lamps()
+ _period_detail()
+ _study_detail()
  b=null
 func _marks():
  b.mark("start",Vector3(0,0,21))
@@ -166,7 +168,11 @@ func _garden():
  q(0,4.674,.752,6.02,.063,.224,SNOW,"snow")
  type(0,4.263,.866,"第   一   教   学   馆",.45,"ffda9a")
  q(-1.701,2.456,.791,.758,.498,.061,"bba372","metal")
- type(-1.701,2.482,.833,"一  馆",.159,"24332b")
+ q(-1.701,2.456,.827,.717,.456,.029,"243f44")
+ type(-1.701,2.549,.85,"第一教学馆",.091,"f6d394")
+ type(-1.701,2.36,.85,"A1 区 08",.096,"f9ecd0")
+ for i in [-1.,1.]:
+  for j in [-1.,1.]:o(-1.701+i*.317,2.456+j*.185,.85,.021,.021,.014,"d2b572","metal")
  q(0,.014,2.08,3.25,.028,3.92,"46362e","cloth")
  for j in range(9): q(0,.032,.42+j*.4,2.96,.01,.013,"997456")
 func _pole(x,z):
@@ -415,9 +421,13 @@ func _passage():
  # Academic poster, curled lower corner, dated amber stamp and pushpins.
  q(11.621,1.56,-11.154,.826,1.173,.051,"654b33","wood")
  q(11.621,1.56,-11.19,.745,1.091,.02,PAPER,"paper")
- type(11.627,1.954,-11.208,"有声自习室",.109,INK,PI)
- type(11.628,1.772,-11.207,"201   ·   无课时开放",.053,"9b3f2b",PI)
- type(11.628,1.501,-11.207,"背诵　·　朗读\n小组讨论请放低音量\n离开时带走物品",.046,"273c3e",PI)
+ q(11.621,1.975,-11.201,.743,.235,.006,"13514f")
+ type(11.627,1.966,-11.216,"有声自习室",.101,"fff2d1",PI)
+ q(11.621,1.84,-11.204,.743,.014,.006,"bc742d")
+ q(11.621,1.624,-11.206,.60,.005,.005,"af9781")
+ type(11.628,1.754,-11.214,"第一教学馆  ·  201",.057,"833424",PI)
+ type(11.628,1.116,-11.214,"教学运行保障中心     2025.12",.033,"634837",PI)
+ type(11.628,1.465,-11.217,"无课时开放，无需预约\n朗读、背诵、小组讨论\n请优先留给有声自习的同学",.044,"273c3e",PI)
  q(11.619,1.233,-11.212,.623,.088,.008,"9e4931")
  type(11.619,1.237,-11.223,"轻声开门",.051,"f1dfbc",PI)
  for t in [-.311,.311]: o(11.62+t,2.055,-11.211,.025,.025,.02,"be5f35")
@@ -590,8 +600,14 @@ func _clock(pos):
  for j in 12:
   var a=j*TAU/12.
   pole(pos.x-.111,pos.y+.216*cos(a),pos.z+.216*sin(a),pos.x-.111,pos.y+.255*cos(a),pos.z+.255*sin(a),.01,"535550")
- for a in [3.91 if dark else 2.439,4.92 if dark else 4.188]:
-  pole(pos.x-.119,pos.y,pos.z,pos.x-.122,pos.y+.184*cos(a),pos.z+.184*sin(a),.012,INK)
+ # The wall clock keeps the chapter time, including the fractional hour.
+ var minute=16. if dark else 47.
+ var hour=9. if dark else 4.
+ var a1=TAU*(hour+minute/60.)/12.
+ var a2=TAU*minute/60.
+ for a in [a1,a2]:
+  var span=.201 if a==a2 else .143
+  pole(pos.x-.119,pos.y,pos.z,pos.x-.122,pos.y+span*cos(a),pos.z+span*sin(a),.008 if a==a2 else .013,INK)
  o(pos.x-.124,pos.y,pos.z,.042,.049,.049,"aa432a")
 func _pair(x,z,hero):
  var c="986039" if hero else ["805134","935d38","8b5735"][rng.randi_range(0,2)]
@@ -754,7 +770,8 @@ func _upstairs():
  type(-13.,3.029,-10.69,"下 楼    /    201",.151,"f6deaa")
  q(-18.526,2.063,-10.824,6.217,1.945,.091,"6f4839","wood")
  q(-18.526,2.063,-10.754,6.066,1.832,.063,"254545")
- type(-18.6,2.629,-10.698,"一馆   /   四楼中厅    ·    共享自习空间",.197,"ecd9a5")
+ type(-18.6,2.651,-10.698,"第一教学馆   /   四楼中厅   ·   共享自习空间",.191,"ecd9a5")
+ type(-18.6,2.354,-10.695,"按月预约       按号入座       请携带本人玉兰卡",.087,"b1d5cc")
  for j in range(12):
   var u=-21.041+j*.464
   var c=["d9bd77","b4bca4","d9baa1","a3a991"][j%4]
@@ -765,7 +782,7 @@ func _upstairs():
   var x=-14.612-j*3.783
   for u in [-1.,1.]:
    _study(x,-5.868+u*2.068,j==1 and u==1.)
- for x in [-24.629,-20.5,-16.799]:
+ for x in [-24.48,-22.49]:
   _shelf(x)
  # Study station under green lamp and red recording beacon.
  q(-18.2,.792,-4.879,.46,.096,.244,"3c4643","metal")
@@ -833,3 +850,149 @@ func _lamps():
  b.light(Vector3(-15.336,3.12,-8.04),"ffbd75",2.82,8.2)
  b.light(Vector3(-21.41,3.117,-4.869),"ffd49d",2.441,7.13)
  b.light(Vector3(-23.31,2.837,-9.188),"b2d6fa",1.41,7.12)
+
+# The published building record dates the original three-storey hall to 1952,
+# with a fourth storey added in 1984. The gallery here is an original exhibit.
+func _period_detail():
+ for k in [-1.,1.]:
+  for z in [-2.77,-8.41,-13.61]:
+   var x=3.36*k
+   for i in [-1.,1.]:
+    for j in [-1.,1.]:
+     r(x+i*.239,2.651,z+j*.232,.046,2.37,"d1c7ad","wall")
+     r(x+i*.239,3.812,z+j*.232,.073,.064,"ad946e","wall")
+     o(x+i*.239,3.887,z+j*.232,.144,.112,.144,"bbab92","wall")
+   q(x,1.498,z,.566,.047,.556,"bab39f","wall")
+   _shadow(b,x,.01,z,1.14,1.1)
+  # Turned wood spindles, bulbous lower collars and a double stringer.
+  for i in 12:
+   var z=-16.-.306*i
+   var y=.09+.166*i
+   r(2.*k,y+.21,z,.078,.08,"503227","wood")
+   o(2.*k,y+.33,z,.157,.221,.157,"815032","wood")
+   r(2.*k,y+.47,z,.074,.049,"533526","wood")
+   r(2.*k,y+.681,z,.069,.058,"b18455","wood")
+   if i%2==1:
+    var a=Vector3(2.*k,y+.488,z+.153)
+    for j in 12:
+     var u=TAU*j/12.
+     var v=TAU*(j+1)/12.
+     b.rod(a+Vector3(0,.13*cos(u)-.045*sin(u),.10*sin(u)),a+Vector3(0,.13*cos(v)-.045*sin(v),.10*sin(v)),.014,"8b6545","metal")
+  pole(2.*k,.261,-15.74,2.*k,2.282,-19.46,.061,"553321","wood")
+  pole(2.*k,.847,-15.74,2.*k,2.868,-19.46,.039,"a97544","wood")
+  for v in [[.116,.176,.152],[.282,.137,.056],[.865,.126,.082],[1.046,.131,.082]]:
+   r(2.*k,v[0],-15.734,v[1],v[2],"543521","wood")
+  # Recessed wooden plaques beside the stair, inset in brass.
+  var x=k*3.753
+  q(x,2.05,-15.806,2.209,1.349,.093,"6b4735","wood")
+  q(x,2.05,-15.748,2.12,1.263,.043,"bf904b","metal")
+  q(x,2.05,-15.719,2.078,1.22,.028,INK)
+  for j in [-1.,1.]:
+   for h in [-1.,1.]:o(x+j*.985,2.05+h*.563,-15.695,.031,.031,.018,"dec188","metal")
+ # A shallow relief of the original facade. Three storeys in the drawing.
+ var xx=-3.753
+ type(xx,2.503,-15.681,"第一教学馆    /    1952",.131,"ffe4a4")
+ for i in range(-7,8):
+  var x=xx+i*.115
+  var rise=.045 if absi(i)<2 else 0.
+  q(x,2.049,-15.691,.115,.437+rise*2.,.017,"c0985e","metal")
+  q(x,2.278+rise,-15.676,.116,.026,.019,"ffda98","metal")
+  for j in 3:
+   q(x,1.92+j*.132,-15.669,.065,.091,.014,"294344")
+ q(xx,1.817,-15.663,1.87,.026,.025,"dfbd82","metal")
+ q(xx,1.92,-15.646,.186,.19,.015,"214447")
+ for side in [-1.,1.]:q(xx+.121*side,1.927,-15.631,.021,.207,.013,"f0c688")
+ for j in 10:
+  q(xx,2.31+.01*j,-15.638,.41-.04*j,.011,.016,"d7b273","metal")
+ type(xx,1.637,-15.678,"1984  增建一层       2017  翻修后开放",.077,"ebddc1")
+ type(3.755,2.445,-15.681,"自习空间   /   A1 区 08",.123,"ffd69a")
+ for j in 3:
+  var y=2.154-j*.251
+  q(3.753,y+.124,-15.685,1.794,.009,.006,"b7976b")
+  type(3.122,y,-15.674,str(4-j)+"F",.122,"ffcb75")
+  type(3.987,y,-15.674,["中厅    共享自习空间","301    302    有声自习","201    202    有声自习"][j],.099,"f2e3cc")
+ # Strapped umbrellas tucked into the return bin, one handle marked in tape.
+ var cx=3.674
+ r(cx,.269,-5.159,.248,.539,"243d40","metal")
+ r(cx,.528,-5.159,.259,.036,"a9875c","metal")
+ r(cx,.549,-5.159,.226,.008,"152326")
+ for i in 3:
+  var x=cx+(i-1)*.117
+  var z=-5.154-.095*(i%2)
+  r(x,.694,z,.053,.365,["385458","842929","38475c"][i],"cloth")
+  r(x,.762,z,.055,.037,"313a3f","cloth")
+  r(x,.955,z,.014,.225,"331f19","wood")
+  for j in 10:
+   var a=PI*j*.1
+   var v=a+PI*.1
+   pole(x+.051*(1.-cos(a)),1.061+.056*sin(a),z,x+.051*(1.-cos(v)),1.061+.056*sin(v),z,.015,"f7ede3" if i==1 and j<4 else "68432d","wood")
+ # Coffer beadwork inside the two principal ceiling bays.
+ for z in [-6.05,-11.]:
+  r(0,4.289,z,.619,.076,"b3a482","wall")
+  r(0,4.236,z,.544,.046,"d0cab4","wall")
+  r(0,4.19,z,.255,.082,"aa956d","wall")
+  for j in range(12):
+   var a=j*TAU/12.
+   o(.395*cos(a),4.211,z+.395*sin(a),.126,.041,.126,"aa956d","wall")
+
+func _study_detail():
+ # Seven chalk suns echo the note on the teacher's desk.
+ for i in 7:
+  var z=-4.48+i*.176
+  var y=1.30+.019*sin(i*2.5)
+  for j in 12:
+   var a=j*TAU/12.
+   var v=a+TAU/12.
+   pole(25.542,y+.039*cos(a),z+.039*sin(a),25.542,y+.04*cos(v),z+.038*sin(v),.004,"efc786","paper")
+   if j%2==0:pole(25.541,y+.055*cos(a),z+.055*sin(a),25.541,y+.076*cos(a),z+.076*sin(a),.004,"e1b273","paper")
+ # Dust left by a felt eraser is local to 201; never tint the entire scene.
+ var chalk=MeshInstance3D.new()
+ var card=QuadMesh.new()
+ card.size=Vector2(6.184,1.756)
+ chalk.mesh=card;chalk.name="201Slate";chalk.position=Vector3(25.562,1.873,-6.053)
+ chalk.rotation.y=-HALF
+ var mat=ShaderMaterial.new()
+ mat.shader=preload("res://winter/place_inlay.gdshader")
+ mat.set_shader_parameter("pat",b.NOISE)
+ chalk.material_override=mat
+ chalk.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+ b.add_child(chalk)
+ # A four-seat booking station. The seat numbers are fictional.
+ for i in 6:
+  var x=-14.612-floori(i/2.)*3.783
+  var z=-5.868+(-2.068 if i%2==0 else 2.068)
+  for u in [-1.,1.]:
+   q(x+u*.022,.984,z-.299,.006,.118,.314,"24494f","matte")
+   q(x+u*.027,.934,z-.299,.006,.009,.302,"cba565","metal")
+   type(x+u*.035,.985,z-.299,"预约座位   "+str(101+i*4+(1 if u>0. else 0)),.032,"ffda9c",u*HALF)
+ type(-18.56,1.451,-4.799,"4F    ·    中厅",.035,"f6e4ac")
+ _exam_pack(16.583,.802,-2.601)
+ # The transparent pouch, pen and exam handwarmers sit by the recorder.
+ q(-18.707,.786,-4.531,.313,.01,.227,"eee2bc","paper")
+ q(-18.69,.80,-4.563,.22,.016,.108,"dd7149","paper")
+ q(-18.705,.829,-4.528,.329,.069,.248,"efe8c33a","glass")
+ q(-18.549,.828,-4.534,.012,.061,.251,"23504f","cloth")
+ _flat(-18.69,.867,-4.545,"暖  贴",.043,"8c372c")
+ pole(-18.862,.831,-4.454,-18.639,.833,-4.454,.008,"214047")
+ pole(-18.641,.831,-4.454,-18.617,.831,-4.454,.007,"b58445")
+
+func _exam_pack(x,y,z):
+ # Original bag and winter stationery based on the campus exam care package.
+ q(x,y+.146,z,.29,.292,.098,"1e6654","cloth")
+ q(x,y+.277,z,.304,.018,.112,"184937","cloth")
+ q(x,y+.295,z,.248,.002,.062,"14312e","cloth")
+ for s in [-1.,1.]:
+  var a=x+s*.143
+  q(a,y+.135,z,.013,.269,.084,"124233","cloth")
+  var zz=z+.05*s
+  for j in 12:
+   var h=j*PI/12.;var v=h+PI/12.
+   pole(x+.077*cos(h),y+.286+.094*sin(h),zz,x+.077*cos(v),y+.286+.094*sin(v),zz,.008,"b6d796","cloth")
+  q(x,y+.037,zz,.279,.011,.006,"ecc56e","paper")
+  for j in 13:
+   var u=x-.119+j*.02
+   var h=.014+.022*absf(cos(j*.66))
+   q(u,y+.043+h*.5,zz+s*.004,.009,h,.004,"488264","paper")
+  type(x,y+.192,zz+s*.008,"大工告成",.055,"ffeda2",PI if s<0. else 0.)
+  type(x,y+.124,zz+s*.008,"金 榜 题 名",.027,"e3efd5",PI if s<0. else 0.)
+ _shadow(b,x,y+.004,z,.552,.225)

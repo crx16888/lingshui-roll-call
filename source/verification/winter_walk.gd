@@ -3,7 +3,7 @@ extends "winter_choices.gd"
 # frame; reaching the scene via teleportation would hide pathfinding faults.
 func cases():
  var routes=[]
- for id in 11:routes.append([id,0])
+ for id in 12:routes.append([id,0])
  return routes
 
 func travel():
