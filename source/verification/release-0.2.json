@@ -1,0 +1,727 @@
+{
+  "version": "0.2.0",
+  "engine": "4.8.stable.official.6b1d9928d",
+  "assets": {
+    "voice_lines": 70,
+    "voice_duration_s": 290.859,
+    "archive_clips": 16,
+    "campus_cells": 653,
+    "campus_triangles": 7915432,
+    "signal_stops": 6,
+    "initial_route_model_m": 2041.4,
+    "literal_resource_paths": 68,
+    "decoded_audio_files": 140,
+    "decoded_duration_s": 563.624,
+    "max_abs_sample": 0.97
+  },
+  "macOS": {
+    "logic": {
+      "cases": 33,
+      "passed": 33,
+      "assertions": 398,
+      "runs": [
+        {
+          "case": "checks",
+          "flags": "--checks",
+          "ok": true,
+          "expected": "CHECKS",
+          "passed": 82,
+          "exit": 0,
+          "summary": [
+            "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "story_easy",
+          "flags": "--walkthrough --ordinary --easy",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=24 shots=72 t=136.1 life=100.0 retries=0 damage=0 precision=72.2"
+          ]
+        },
+        {
+          "case": "story_normal",
+          "flags": "--walkthrough --ordinary",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=40 shots=115 t=148.0 life=100.0 retries=0 damage=0 precision=82.6"
+          ]
+        },
+        {
+          "case": "story_hard",
+          "flags": "--walkthrough --ordinary --hard",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=45 shots=128 t=157.5 life=100.0 retries=1 damage=0 precision=80.5"
+          ]
+        },
+        {
+          "case": "bridge_easy",
+          "flags": "--walkthrough --ordinary --radio --easy",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=10 shots=34 t=57.7 life=100.0 retries=0 damage=0 precision=79.4"
+          ]
+        },
+        {
+          "case": "bridge_normal",
+          "flags": "--walkthrough --ordinary --radio",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=21 shots=63 t=68.6 life=100.0 retries=0 damage=0 precision=79.4"
+          ]
+        },
+        {
+          "case": "bridge_hard",
+          "flags": "--walkthrough --ordinary --radio --hard",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=20 shots=80 t=74.5 life=100.0 retries=0 damage=0 precision=76.3"
+          ]
+        },
+        {
+          "case": "wind_easy",
+          "flags": "--walkthrough --ordinary --wind --easy",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=8 shots=23 t=68.1 life=100.0 retries=0 damage=0 precision=82.6"
+          ]
+        },
+        {
+          "case": "wind_normal",
+          "flags": "--walkthrough --ordinary --wind",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=16 shots=46 t=80.1 life=100.0 retries=0 damage=0 precision=80.4"
+          ]
+        },
+        {
+          "case": "wind_hard",
+          "flags": "--walkthrough --ordinary --wind --hard",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=31 shots=80 t=94.4 life=52.8 retries=0 damage=47 precision=95.0"
+          ]
+        },
+        {
+          "case": "finale_easy",
+          "flags": "--walkthrough --ordinary --finale --easy",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=26 shots=85 t=119.9 life=100.0 retries=0 damage=0 precision=70.6"
+          ]
+        },
+        {
+          "case": "finale_normal",
+          "flags": "--walkthrough --ordinary --finale",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=34 shots=96 t=116.2 life=65.0 retries=0 damage=35 precision=78.1"
+          ]
+        },
+        {
+          "case": "finale_hard",
+          "flags": "--walkthrough --ordinary --finale --hard",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=3 kills=46 shots=123 t=137.2 life=52.8 retries=1 damage=101 precision=84.6"
+          ]
+        },
+        {
+          "case": "two",
+          "flags": "--walkthrough --ordinary --two",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=2 kills=39 shots=103 t=134.2 life=100.0 retries=0 damage=0 precision=85.4"
+          ]
+        },
+        {
+          "case": "one",
+          "flags": "--walkthrough --ordinary --short",
+          "ok": true,
+          "expected": "CLEAR",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT CLEAR people=1 kills=33 shots=89 t=122.8 life=100.0 retries=0 damage=0 precision=82.0"
+          ]
+        },
+        {
+          "case": "track_easy",
+          "flags": "--lap --easy",
+          "ok": true,
+          "expected": "LAP",
+          "passed": 6,
+          "exit": 0,
+          "summary": [
+            "RESULT LAP people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "bus_easy",
+          "flags": "--line --easy",
+          "ok": true,
+          "expected": "LASTBUS",
+          "passed": 2,
+          "exit": 0,
+          "summary": [
+            "RESULT LASTBUS people=0 kills=95 shots=292 t=495.7 life=100.0 retries=0 damage=0 precision=71.9"
+          ]
+        },
+        {
+          "case": "track_normal",
+          "flags": "--lap",
+          "ok": true,
+          "expected": "LAP",
+          "passed": 6,
+          "exit": 0,
+          "summary": [
+            "RESULT LAP people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "bus_normal",
+          "flags": "--line",
+          "ok": true,
+          "expected": "LASTBUS",
+          "passed": 2,
+          "exit": 0,
+          "summary": [
+            "RESULT LASTBUS people=0 kills=146 shots=382 t=538.4 life=100.0 retries=0 damage=66 precision=82.5"
+          ]
+        },
+        {
+          "case": "track_hard",
+          "flags": "--lap --hard",
+          "ok": true,
+          "expected": "LAP",
+          "passed": 6,
+          "exit": 0,
+          "summary": [
+            "RESULT LAP people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "bus_hard",
+          "flags": "--line --hard",
+          "ok": true,
+          "expected": "LASTBUS",
+          "passed": 2,
+          "exit": 0,
+          "summary": [
+            "RESULT LASTBUS people=0 kills=197 shots=503 t=580.9 life=62.2 retries=3 damage=244 precision=83.7"
+          ]
+        },
+        {
+          "case": "checkpoint",
+          "flags": "--line --preview",
+          "ok": true,
+          "expected": "LASTBUS",
+          "passed": 31,
+          "exit": 0,
+          "summary": [
+            "RESULT LASTBUS people=0 kills=0 shots=0 t=86.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "campaign3",
+          "flags": "--sequence",
+          "ok": true,
+          "expected": "SEQUENCE",
+          "passed": 39,
+          "exit": 0,
+          "summary": [
+            "RESULT SEQUENCE people=3 kills=31 shots=105 t=117.4 life=79.0 retries=0 damage=21 precision=75.2"
+          ]
+        },
+        {
+          "case": "waves",
+          "flags": "--waves --marathon",
+          "ok": true,
+          "expected": "WAVES",
+          "passed": 12,
+          "exit": 0,
+          "summary": [
+            "RESULT WAVES people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "coda",
+          "flags": "--coda",
+          "ok": true,
+          "expected": "CODA",
+          "passed": 41,
+          "exit": 0,
+          "summary": [
+            "RESULT CODA people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "roam",
+          "flags": "--roam",
+          "ok": true,
+          "expected": "ROAM",
+          "passed": 33,
+          "exit": 0,
+          "summary": [
+            "RESULT ROAM people=0 kills=0 shots=0 t=0.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "campus",
+          "flags": "--wide --marathon",
+          "ok": true,
+          "expected": "OPEN",
+          "passed": 38,
+          "exit": 0,
+          "summary": [
+            "RESULT OPEN people=0 kills=0 shots=0 t=1.2 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "hours",
+          "flags": "--hours",
+          "ok": true,
+          "expected": "HOURS",
+          "passed": 5,
+          "exit": 0,
+          "summary": [
+            "RESULT HOURS people=0 kills=0 shots=0 t=1.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "library",
+          "flags": "--books",
+          "ok": true,
+          "expected": "BOOKS",
+          "passed": 32,
+          "exit": 0,
+          "summary": [
+            "RESULT BOOKS people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "equipment",
+          "flags": "--shots",
+          "ok": true,
+          "expected": "ACTION",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT ACTION people=0 kills=0 shots=6 t=19.6 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "details",
+          "flags": "--details",
+          "ok": true,
+          "expected": "DETAIL",
+          "passed": 2,
+          "exit": 0,
+          "summary": [
+            "RESULT DETAIL people=0 kills=0 shots=0 t=0.4 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "archive",
+          "flags": "--qa",
+          "ok": true,
+          "expected": "SCREENS",
+          "passed": 4,
+          "exit": 0,
+          "summary": [
+            "RESULT SCREENS people=0 kills=0 shots=0 t=2.1 life=0.0 retries=0 damage=9999 precision=0.0"
+          ]
+        },
+        {
+          "case": "voice",
+          "flags": "--qa --languages",
+          "ok": true,
+          "expected": "TUNER",
+          "passed": 55,
+          "exit": 0,
+          "summary": [
+            "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        }
+      ]
+    },
+    "metal": {
+      "cases": 16,
+      "passed": 16,
+      "assertions": 278,
+      "runs": [
+        {
+          "case": "hands",
+          "flags": "--hands --stock",
+          "ok": true,
+          "expected": "INPUT",
+          "passed": 15,
+          "exit": 0,
+          "summary": [
+            "RESULT INPUT people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "ui",
+          "flags": "--qa",
+          "ok": true,
+          "expected": "SCREENS",
+          "passed": 4,
+          "exit": 0,
+          "summary": [
+            "RESULT SCREENS people=0 kills=0 shots=0 t=2.1 life=0.0 retries=0 damage=9999 precision=0.0"
+          ]
+        },
+        {
+          "case": "line",
+          "flags": "--line --preview",
+          "ok": true,
+          "expected": "LASTBUS",
+          "passed": 31,
+          "exit": 0,
+          "summary": [
+            "RESULT LASTBUS people=0 kills=0 shots=0 t=86.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "details",
+          "flags": "--details",
+          "ok": true,
+          "expected": "DETAIL",
+          "passed": 4,
+          "exit": 0,
+          "summary": [
+            "RESULT DETAIL people=0 kills=0 shots=0 t=0.4 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "books",
+          "flags": "--books",
+          "ok": true,
+          "expected": "BOOKS",
+          "passed": 32,
+          "exit": 0,
+          "summary": [
+            "RESULT BOOKS people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "late",
+          "flags": "--coda",
+          "ok": true,
+          "expected": "CODA",
+          "passed": 41,
+          "exit": 0,
+          "summary": [
+            "RESULT CODA people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "roam",
+          "flags": "--roam",
+          "ok": true,
+          "expected": "ROAM",
+          "passed": 33,
+          "exit": 0,
+          "summary": [
+            "RESULT ROAM people=0 kills=0 shots=0 t=0.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "hours",
+          "flags": "--hours",
+          "ok": true,
+          "expected": "HOURS",
+          "passed": 5,
+          "exit": 0,
+          "summary": [
+            "RESULT HOURS people=0 kills=0 shots=0 t=1.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "campus",
+          "flags": "--wide",
+          "ok": true,
+          "expected": "OPEN",
+          "passed": 38,
+          "exit": 0,
+          "summary": [
+            "RESULT OPEN people=0 kills=0 shots=0 t=1.2 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "models",
+          "flags": "--model-qa",
+          "ok": true,
+          "expected": "MODELS",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT MODELS people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "weapons",
+          "flags": "--shots",
+          "ok": true,
+          "expected": "ACTION",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT ACTION people=0 kills=0 shots=6 t=19.6 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "relay",
+          "flags": "--bridge",
+          "ok": true,
+          "expected": "BRIDGE",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT BRIDGE people=3 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "stadium",
+          "flags": "--stadium",
+          "ok": true,
+          "expected": "FIELD",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT FIELD people=0 kills=0 shots=0 t=1.2 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "lap",
+          "flags": "--lap",
+          "ok": true,
+          "expected": "LAP",
+          "passed": 6,
+          "exit": 0,
+          "summary": [
+            "RESULT LAP people=0 kills=0 shots=0 t=0.0 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "gallery",
+          "flags": "--gallery",
+          "ok": true,
+          "expected": "GALLERY",
+          "passed": 0,
+          "exit": 0,
+          "summary": [
+            "RESULT GALLERY people=0 kills=0 shots=0 t=1.5 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        },
+        {
+          "case": "voice",
+          "flags": "--qa --languages --stock",
+          "ok": true,
+          "expected": "TUNER",
+          "passed": 69,
+          "exit": 0,
+          "summary": [
+            "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+          ]
+        }
+      ]
+    }
+  },
+  "radio": {
+    "db": {
+      "captions": 70,
+      "voice_clips": 65,
+      "duration_sec": 266.63,
+      "min_stddev": 0.1286,
+      "max_peak": 0.99228,
+      "uses_mandarin": [
+        "control0",
+        "control1",
+        "control2",
+        "control3",
+        "control4"
+      ]
+    },
+    "sc": {
+      "captions": 70,
+      "voice_clips": 70,
+      "duration_sec": 302.23,
+      "min_stddev": 0.1201,
+      "max_peak": 0.97391,
+      "uses_mandarin": []
+    },
+    "yue": {
+      "captions": 70,
+      "voice_clips": 59,
+      "duration_sec": 259.59,
+      "min_stddev": 0.1369,
+      "max_peak": 0.98482,
+      "uses_mandarin": [
+        "relay3",
+        "relay4",
+        "relay5",
+        "relay6",
+        "wind0",
+        "wind1",
+        "wind2",
+        "wind3",
+        "wind4",
+        "wind5",
+        "wind6"
+      ]
+    },
+    "zh": {
+      "captions": 70,
+      "voice_clips": 70,
+      "duration_sec": 290.86,
+      "min_stddev": 0.0974,
+      "max_peak": 0.91,
+      "uses_mandarin": []
+    }
+  },
+  "packages": {
+    "Lingshui-0.2.0-Windows-x64.zip": {
+      "bytes": 233847372,
+      "sha256": "38c3cc6ce3dcc3b35cb1dab17eac2134507e90aced7dcdf868c25ca028c042f1",
+      "public_download_matches": true
+    },
+    "Lingshui-0.2.0-macOS-Universal.zip": {
+      "bytes": 254013114,
+      "sha256": "e1bb77b75428efe140b18324eb8f1a15c74c7006e537e1c310d07211fa9df038",
+      "public_download_matches": true
+    },
+    "Lingshui-0.2.0-Linux-x64.zip": {
+      "bytes": 226708543,
+      "sha256": "f534dd8dd164d8622459834b1d897fa4b593741ffdb02f04f9131ba011ef8fb2",
+      "public_download_matches": true
+    }
+  },
+  "platforms": {
+    "winf-checks": {
+      "result": [
+        "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 82,
+      "victories": 0
+    },
+    "winf-view": {
+      "result": [
+        "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 69,
+      "victories": 0
+    },
+    "winf-sequence": {
+      "result": [
+        "RESULT SEQUENCE people=3 kills=31 shots=105 t=117.4 life=79.0 retries=0 damage=21 precision=75.2"
+      ],
+      "passed": 39,
+      "victories": 12
+    },
+    "vmfinal": {
+      "result": [
+        "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0",
+        "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 137,
+      "victories": 0
+    },
+    "macf-arm64-checks": {
+      "result": [
+        "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 82,
+      "victories": 0
+    },
+    "macf-arm64-languages": {
+      "result": [
+        "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 55,
+      "victories": 0
+    },
+    "macf-x86_64-checks": {
+      "result": [
+        "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 82,
+      "victories": 0
+    },
+    "macf-x86_64-languages": {
+      "result": [
+        "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 55,
+      "victories": 0
+    },
+    "prep-checks": {
+      "result": [
+        "RESULT CHECKS people=0 kills=0 shots=29 t=9.0 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 82,
+      "victories": 0
+    },
+    "prep-qa": {
+      "result": [
+        "RESULT TUNER people=0 kills=0 shots=0 t=1.4 life=100.0 retries=0 damage=0 precision=0.0"
+      ],
+      "passed": 55,
+      "victories": 0
+    },
+    "prep-sequence": {
+      "result": [
+        "RESULT SEQUENCE people=3 kills=31 shots=105 t=117.4 life=79.0 retries=0 damage=21 precision=75.2"
+      ],
+      "passed": 39,
+      "victories": 12
+    }
+  },
+  "browser": {
+    "desktop_nine_modes": true,
+    "public_site_assets_100": true,
+    "public_yue_plaza_bridge": true,
+    "landing_desktop_mobile": true
+  }
+}

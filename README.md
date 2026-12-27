@@ -1,5 +1,11 @@
 # 凌水 · 晚点名　/　Lingshui Roll Call
 
+**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.2.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
+
+选个频道直接开局　[普通话](https://crx16888.github.io/lingshui-roll-call/play/?voice=zh)　 [东北话](https://crx16888.github.io/lingshui-roll-call/play/?voice=db)　 [四川话](https://crx16888.github.io/lingshui-roll-call/play/?voice=sc)　 [粤语](https://crx16888.github.io/lingshui-roll-call/play/?voice=yue)
+
+手机可用 [广播试听](https://crx16888.github.io/lingshui-roll-call/#radio) 和 [校园全景](https://crx16888.github.io/lingshui-roll-call/#campus)。建议用电脑键鼠游玩，网页首次传输约 65 MB，后续地图按需加载。
+
 > “这里是凌水广播站。广场上那位同学，听得见吗？别出声，它们听得见。”
 
 以大连理工大学凌水校区为背景的中文单人生存 FPS。雨夜的主楼广场只剩下一部电台，晚点名还有三个人没答到。
@@ -52,3 +58,7 @@
 - 以大连理工大学凌水校区为背景的独立虚构游戏，场景有简化和改编。与学校及原作者无隶属或背书关系。场景改编自 [DUT-Modeling](https://github.com/ruihong1109-ctrl/DUT-Modeling) © 2026 DUT-Modeling contributors，相关模型采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，地形来自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。[完整署名和许可](https://github.com/crx16888/lingshui-roll-call/tree/main/credits)。
 
 本仓库用于分发可玩版本、游戏网页和说明。截图由游戏渲染，部分画面为演示布置。若遇到问题，可在 [Issues](https://github.com/crx16888/lingshui-roll-call/issues) 留下系统、显卡、运行版本及复现步骤。请勿附上个人资料。
+
+## 接手开发
+
+[游戏工程](source/) 内有 Godot 脚本、着色器、素材、场景处理工具与 [测试说明](source/TESTING.md)。从 [main 分支](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 克隆或下载后，按 [源码启动指南](source/README.md) 还原与网页共用的地图。需要了解创作目标、取舍、每章机制、配音覆盖与后续开发建议，先读 [项目交接](source/CONTEXT.md)。
