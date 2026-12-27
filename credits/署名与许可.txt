@@ -1,0 +1,31 @@
+凌水·晚点名   /   LINGSHUI ROLL CALL
+第一章　再喊一遍　　第二章　桥上回声　　第三章　叶落之前　　终章　全员到齐
+全校路线　末班车　　计时挑战　最后一圈
+
+独立虚构的单人游戏作品，非大连理工大学官方项目，未获学校或原模型作者背书。
+角色、剧情、设施与事件均为虚构。校名仅用来说明场景来源，场景非实测导航依据。
+
+校园几何来自《DUT-Modeling · 大连理工大学凌水主校区》v1.0
+© 2026 DUT-Modeling contributors
+https://github.com/ruihong1109-ctrl/DUT-Modeling
+原项目自行创作并有权授权的模型部分适用 CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+改编包括提取主楼与伯川广场局部、空中与地面校园漫游、全域生存、校园六站信号灯任务和关卡内方向指引、彩虹桥及相邻河岸、中心体育场及周边、伯川图书馆南广场、台阶和中庭（中央门扇常开，单层通行，重建水面和大理石倒影）、提取自行车、停放车辆、黑天鹅与野鸭，调整水鸟位置并加入游动动画、重置局部坐标、网格简化、相似植被重建、道路与公共建筑外观视距处理、
+程序材质与光影重制、碰撞与通行模拟、关卡装置与交互。含目测与艺术调整。公开版另对具名标志类网格作了筛选和剔除，重制校园地表、桥区与部分灯光、指引数据。相关几何改编沿用 CC BY 4.0。
+相关文件为 game/art 下的 quadrangle.lsc、campus_cycle.lsc、ground.lsc、clearance.lsc、light.png、reflect.png、plan.png、lamps.json、overview.lsc、sky_floor.lsc、sky_shadow.png、groves.lsc、details.lsc、walk.lsc、line0.lsc 至 line5.lsc、lastbus.json、atlas.png、shore.png、lanterns.json、lumen.png、field 系列选图画面及游戏内场景截图与 bridge、stadium 和 library 目录内容。
+校名、校徽、题字和上游第三方内容不纳入模型原创部分的许可，请参阅 DUT-Modeling-LICENSE-ASSETS.md。
+
+地图数据 © OpenStreetMap contributors（ODbL 1.0）。
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+地形采用 Mapzen Terrain Tiles。
+https://registry.opendata.aws/terrain-tiles/
+https://github.com/tilezen/joerd/blob/master/docs/attribution.md
+本包附带上游数据集与署名清单 terrain-attribution.md。
+
+原创人物、武器、临时装置（含体育场灯塔、计分牌和计时设备）、天气、动作、关卡与界面在本项目制作。
+配音、配乐、雨声、风声、日夜环境声、接驳车声与怪物嗓音使用 Sound 生成，语音经过剪辑、混音、滤波处理。人物采用虚构合成声音。普通话、东北话、四川话和粤语为游戏演绎，部分方言频道保留普通话片段。
+其余交互音效程序化合成。标题使用 Noto Sans CJK SC 黑体字形渲染，界面另附 Noto Sans CJK SC 2.004 字形子集，重命名为 Lingshui UI。
+© 2014-2021 Adobe (http://www.adobe.com/). SIL Open Font License 1.1，详见 Noto-SIL-OFL.txt。
+引擎 Godot Engine 4.8，MIT License，https://godotengine.org/license/
+引擎使用的第三方组件与许可详见 Godot-LICENSE.txt、Godot-COPYRIGHT.txt。
