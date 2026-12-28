@@ -4,6 +4,7 @@ Both meshes sit on the face node. Adjacent bundles share the same moving
 surface down to the nape. A continuous undercoat supports the
 individual curved fibres. The two shoulder falls move on the same rig.
 """
+from functools import lru_cache
 from math import cos, pi, sin
 import numpy as np
 from scipy.interpolate import CubicSpline
@@ -49,6 +50,82 @@ GUIDES=np.array([
  [[0,119,70],[0,115,79],[0,102,93],[0,86,104],[0,66,111],[0,39,116],[0,12,119],[0,-17,122],[0,-47,125]]],float)
 
 
+@lru_cache(maxsize=1)
+def _scalp():
+    """Seat the optical edge of the scan on the articulated forehead.
+    The long hair is restyled from the roots, not copied from the bun.
+    """
+    from pathlib import Path
+    from scipy.interpolate import LinearNDInterpolator
+    from features import head
+    with np.load(Path(__file__).with_name('roots.npz')) as data:
+        line=data['line'].astype(float)*.01
+        dome=data['dome'].astype(float)*.01
+    # Sample the actual registered skin. The first patch spans the forehead
+    # continuously; the eye and mouth apertures are outside this rectangle.
+    skin=head(5).batch[0][0].reshape(-1,3)*1000.
+    skin=np.unique(skin[(skin[:,1]>20)&(skin[:,1]<113)&(skin[:,2]<-15)],axis=0)
+    depth=LinearNDInterpolator(skin[:,:2],skin[:,2])
+    x=np.linspace(-56.,56.,len(line))
+    y=line[:,0]-2.  # same brow-to-crown registration as cranial.skull
+    z=depth(x,y)
+    # Depth in the colour transition includes fine hairs. Keep that
+    # residual as a sub-millimetre lift and pin roots to the actual skin.
+    z+=.54*np.tanh((-line[:,1]-z)*.36)
+    return CubicSpline(x,np.stack([x,y,z],-1)),depth,dome
+
+
+def _let_down(p,s):
+    """Shen. Ventilate from the measured line; retain her natural arch and
+    unequal temples even where a curtain of hair covers the original roots.
+    """
+    from scipy.ndimage import map_coordinates
+    line,skin,dome=_scalp()
+    # The seven-view depth map retains the convexity of the front hair and
+    # temples. Discard rear samples above the bun, then let the lengths drop.
+    q=p-[0.,22.,9.]
+    norm=np.linalg.norm(q,axis=-1)
+    x,y,z=q.transpose(2,0,1)
+    a=np.rad2deg(np.arctan2(x,-z))
+    e=np.rad2deg(np.arcsin(y/norm))
+    r=map_coordinates(dome,[e/4.,(a+105.)/5.],order=3,mode='nearest')
+    t=np.arange(9)[None,:]
+    u=U[:,None]
+    # Preserve clearance over the moving head and round the open part
+    # smoothly into the crown. The fall at the back has no scan constraint.
+    ker=np.clip((107.-abs(a))/22.,0.,1.)*np.clip((e+3.)/24.,0.,1.)
+    ker*=np.clip((.61-u)/.16,0.,1.)*np.clip(u/.09,0.,1.)
+    loft=9.+3.1*np.sin(t*.92+u*.32)+2.4*np.sin(u*5.8)
+    p+=q*(.74*ker*np.clip(r+loft-norm,-7.,5.)/norm)[:,:,None]
+
+    # A soft asymmetric front layer with a narrow part. The first few
+    # knots take their height and front depth from this woman's actual edge.
+    left=s<0
+    if left:
+        xx=[14.,-9.,-30.,-46.,-56.,-59.,-59.,-59.,-61.]
+        yy=[0.,-8.6,-19.8,-29.,32.,13.,-5.,-27.,-47.]
+        zz=[0.,9.3,11.,12.,-72.,-66.,-61.,-59.,-59.]
+    else:
+        xx=[14.,29.,40.,51.,58.,60.,61.,62.,65.]
+        yy=[0.,-1.9,-8.2,-8.2,40.,18.,-5.,-28.,-47.]
+        zz=[0.,8.5,10.3,12.3,-62.,-55.,-51.,-49.,-49.]
+    front=np.array([xx,yy,zz]).T.copy()
+    start=line(front[:4,0])
+    front[:4,1]+=start[:,1]-np.array([5.1,4.,1.5,.0])
+    front[:4,2]=-front[:4,2]+skin(front[:4,0],front[:4,1])
+    front[0,2]=.72*front[0,2]+.28*start[0,2]-3.9
+    delta=front-p[0]
+    p+=delta[None,:,:]*np.exp(-(u/.143)**2)[:,:,None]
+    # Keep both edges of the part on the same curve. Turn the outer
+    # sweep above the cheek before it falls towards the collar.
+    p[:,0,0]+=1.28*np.sin(u[:,0]*29.)
+    p[:,:,0]+=s*1.34*np.sin(u*27.+t*1.18+s*.87)*np.sin(u*pi)
+    p[:,:,1]+=(1.-u)*2.81*np.exp(-((t-1.62)/1.42)**2)*np.sin(pi*t/4)
+    p[:,:,2]-=np.exp(-(u/.16)**2)*np.array([1.4,2.6,3.4,3.7,2.7,3.7,3.3,2.8,2.8])
+    p[:,:,2]+=s*1.6*np.clip(t-4.,0.,1.)*np.exp(-(u/.24)**2)
+    return p
+
+
 def _guides(who,s):
     p=GUIDES.copy()
     t=np.arange(9)
@@ -56,7 +133,7 @@ def _guides(who,s):
     # Curve the root parting gradually towards the whorl. The asymmetric
     # front sweep ends at the two temples, leaving the crown in place.
     p[:,:,0]*=s
-    part={0:2.65,5:22.,6:17.8}[who]
+    part={0:2.65,5:14.,6:17.8}[who]
     p[:,:,0]+=(1.77*np.sin(u*35)+1.24*np.sin(u*46))*np.exp(-t*.84)
     p[:,:,0]+=part*(1.-u**1.4)*np.exp(-(t/2.38)**2)
     p[:,:,1]+=((3.6 if who==5 else 2.)*np.exp(-((t-1.8)/1.45)**2)
@@ -67,7 +144,7 @@ def _guides(who,s):
     p[:,:,1]-=rim*np.array([3.1,2.,1.,.2,1.8,.5,0.,0.,0.])
     p[:,:,2]-=rim*np.array([2.,1.1,.5,.2,1.6,2.5,2.5,2.5,2.5])
     p[:,:,0]-=s*rim*np.array([0.,.0,.5,.4,1.2,2.,2.,2.5,2.5])
-    if who in (5,6):
+    if who==6:
         across=s<0
         influence=np.exp(-(u/.23)**2)
         p[:,:,1]+=(np.array([.0,-8,-13,-10,-6,-4,0,1,0]) if across else
@@ -75,22 +152,7 @@ def _guides(who,s):
         p[:,:,2]+=(np.array([0,-2,-4,-4,-6,-2,0,0,0]) if across else
                     np.array([3.,6,10,8,8,8,7,6,5]))*influence
     if who==5:
-        # Chestnut, long and straight. The heavier veil crosses from a
-        # shallow side part to the opposite cheek. Both lengths frame
-        # the face and fall to the front of the high coat collar.
-        lift=np.array([.0,-1.8,-4.6,-5.9,-4.,-1.,0.,0.,0.])
-        inset=np.array([.0,.0,.0,2.,4.,6.2,5.9,5.3,4.3])
-        p[:,:,0]-=s*inset*np.exp(-(u/.27)**2)*(1.03 if s<0 else .76)
-        p[:,:,1]+=lift*rim*(1.13 if s>0 else .44)
-        p[:,:,2]-=np.array([.0,.4,1.,1.6,3.7,6.8,5.8,5.9,5.1])*np.exp(-(u/.27)**2)
-        p[:,:,2]-=np.sin(t*.46+u)*np.sin(u*pi)*1.45
-        p[:,:,1]+=np.sin(t*.56)*1.52*(1.-u)
-        # A low arched part and narrow temples draw both falls down over
-        # the cheekbones while leaving the eyes and brows unobstructed.
-        crest=np.exp(-(u/.157)**2)
-        p[:,:,1]-=crest*np.array([6.,9.,7.,4.,0.,0.,0.,0.,0.])
-        p[:,:,0]-=s*np.array([0.,1.,1.,2.,3.,5.,6.,6.,4.])*np.exp(-(u/.17)**2)
-        p[:,:,2]-=crest*np.array([4.,4.,3.,2.,4.,6.,6.,7.,5.])
+        p=_let_down(p,s)
     if who==6:
         # Keep the short side softly draped over the corner of the brow.
         p[:,:,1]-=np.array([5.,3.,3.,2.,0.,0.,0.,0.,0.])*rim
@@ -170,7 +232,8 @@ def _cut(who,s,front):
             if who==5:
                 x+=np.sin(a*3.7-y*.015+s*.53)*np.clip((-y-46)*.048,0,4.3)*a
                 z+=np.cos(a*6-y*.014+s*.33)*np.clip((-y-65)*.041,0,4)*a
-                z-=np.array([2,14,24,20,15,13,10,12,13,11,10])*(1.05-.16*v)
+                z-=np.array([3,18,34,34,24,17,12,14,15,14,12])*(1.05-.14*v)
+                x-=np.array([1.,3.,6.,4.,2.,0.,0.,0.,0.,0.,0.])*a
             if who==0:z-=np.array([1,2,1,9,11,11,10,11,11,11,11])
             q[k,:,0]=s*x
             q[k,:,1]=y
@@ -214,6 +277,9 @@ class Swatch:
         p[:,:,1]+=turn*span*np.exp(-((h-9.3)/2.5)**2)
         t=np.linspace(0,guide.shape[1]-1,257)
         self.pos=CubicSpline(knots,p,axis=1)(t)
+        if who==5:
+            reveal=(1.36+.26*np.sin(us*67.)+.13*np.sin(us*117.))*(1.-us)**1.67
+            self.pos[:,:,0]+=(s*reveal+.43*np.cos(us*97.+.41))[:,None]*np.exp(-(t/.61)**2)
         # Small variations shared by all tiers. Tip motion is spatially
         # correlated, instead of tapering every group to parallel needles.
         k=np.clip((t[None,:]-guide.shape[1]+6.)/5.,0,1)
@@ -325,7 +391,8 @@ class Swatch:
                 p[:,1]+=bend_zone*(2.7+.8*tier)*sin(phase)
                 early=np.exp(-(t/.052)**2)
                 along=(u+(0. if self.front else 1.))*38.2
-                p[:,0]+=early*(1.3*np.sin(2.8*along)+.91*np.cos(3.9*along)+1.4*cos(phase))
+                disturbance=1.3*np.sin(2.8*along)+.91*np.cos(3.9*along)+1.4*cos(phase)
+                p[:,0]+=early*disturbance*(.58 if self.who==5 else 1.)
                 p[:,1]+=early*(.77*np.sin(along*3.32+phase)+.56*cos(phase*2))
                 if self.front:
                     # The first groups are sparse against the skin. Their
@@ -410,6 +477,8 @@ def _thread(g,path,width,style,shade,seed,samples=20,tip=True,soft=.0):
     taper=(.63+.37*np.sin(pi*u))*np.clip((1-u)/(.32 if tip else .19),.03,1.)
     puff=1.12*width*taper[:,None,None]
     veil=None if soft==.0 else soft*(1.-np.clip(u[:,None]-.2,0.,1.))
+    if style==2 and soft>.0:
+        veil=soft*(.82+.16*np.cos(2*pi*u[:,None]))
     _sheet(g,p[:,None,:]+radial*puff,shade*(.92+.14*np.sin(w)),seed+.008*width*np.cos(w),style,radial,veil)
 
 
@@ -437,12 +506,12 @@ def _fringe(g,who,s,rng):
         path[0,0]+=rng.uniform(-2.,1.)*s
         path[-1,1]-=rng.uniform(2,7)
         path[1:]+=rng.uniform(-.68,.68,(m-1,3))
-        _thread(g,path,rng.uniform(.122,.34),style,rng.uniform(.77,1.28),rng.uniform(.05,.95),11,soft=.19)
+        _thread(g,path,(rng.uniform(.19,.43) if who==5 else rng.uniform(.122,.34)),style,rng.uniform(.77,1.28),rng.uniform(.05,.95),11,soft=.31 if who==5 else .19)
     tucked=who==6 and s>0
-    for i in range(9):
+    for i in range(2 if who==5 else 9):
         # The fine temple tendrils grow out of the front layer, clear of
         # the cheek. Stagger the bend to avoid an outline of parallel lines.
-        slip=i/9
+        slip=i/9 if who!=5 else .56+.32*i
         x=(59 if who==5 else 64)+slip*9
         y=-69-31*slip-7*sin(i)
         if who==6:y+=26
@@ -469,11 +538,60 @@ def _fringe(g,who,s,rng):
         _thread(g,path,rng.uniform(.17,.46),style,rng.uniform(.76,1.44),rng.uniform(.06,.94),20,soft=.15)
 
 
+def _regrowth(g,s,rng):
+    """Root arcs from the measured skin/hair junction to the visible bangs.
+    Tiny strokes emerge irregularly at the temple, broad groups sweep down
+    beside the cheek. They share the same bound mesh as the long falls.
+    """
+    line,skin,_=_scalp()
+    arc=CubicSpline(np.arange(9),_guides(5,s)[0])
+    for i in range(45):
+        u=(i+rng.uniform(.06,.94))/45.
+        anchor=line(14.+u*(s*54.-14.))
+        anchor[1]-=rng.uniform(-1.4,3.6)
+        anchor[2]=skin(*anchor[:2])+.82
+        v=np.interp(u,[0.,.32,.75,1.],[.0,1.,2.3,3.6])
+        if s>0:v*=.815
+        v+=rng.uniform(.0,.53)
+        arch=arc(v+np.array([.13,.52,.97,1.45,2.12]))
+        path=np.vstack([anchor,arch])
+        path[1]=.48*anchor+.52*arch[0]
+        path[1,2]=skin(*path[1,:2])-rng.uniform(.24,2.)
+        path[2:4,1]-=rng.uniform(.5,4.85)
+        path[2:4,2]-=rng.uniform(.5,2.)
+        path[3:,1]+=np.array([.4,2.,3.5])
+        path[-1,2]+=4.3
+        _thread(g,path,rng.uniform(.095,.24),2,rng.uniform(.71,1.11),
+                rng.uniform(.05,.95),10,soft=rng.uniform(.19,.61))
+    # Fine flyaway clusters cross just one brow corner. Leave the eyes
+    # clear at wide and narrow focal lengths and at the extremes of gaze.
+    if s<0:
+        strand=np.array([[7.,82.,-70.],[-6.,70.,-86.],[-22.,51.,-92.],
+            [-34.,38.,-88.],[-45.,25.,-81.],[-51.,15.,-75.],[-56.,-9.,-69.],
+            [-67.,-33.,-65.],[-70.,-50.,-60.]])
+    else:
+        strand=np.array([[16.,82.,-70.],[28.,70.,-81.],[40.,59.,-78.],
+            [48.,45.,-73.],[52.,28.,-70.],[53.,12.,-67.],[55.,-9.,-64.],
+            [59.,-30.,-65.],[65.,-57.,-63.]])
+    for i in range(7 if s<0 else 5):
+        count=9-i%4
+        path=strand[:count].copy()
+        v=np.linspace(0.,1.,count)
+        edge=np.sin(v*pi*.78)
+        path[:,0]+=s*edge*(2.9+4.71*cos(i*1.74)+np.sin(8*v+i*.76)*2.29)
+        path[:,1]+=v*(8.*cos(i*.84)+4.*sin(i*.6))
+        path[:,2]+=edge*3.5*sin(i*1.27)
+        path[-1,0]+=s*1.9*sin(i)
+        _thread(g,path,rng.uniform(.31,.49),2,rng.uniform(.81,1.15),
+                rng.uniform(.05,.95),18,soft=rng.uniform(.29,.53))
+
+
 def _roots(g,who,s,rng):
     """Short hairs connect the skin to the swept edge of the part.
     Approximate only the forehead section of the skull, in millimetres.
     """
     style={0:1,5:2,6:3}[who]
+    if who==5:return _regrowth(g,s,rng)
     arc=CubicSpline(np.arange(9),_guides(who,s)[0])
     for i in range(45):
         q=.03+(i+rng.uniform(.05,.95))*.097
@@ -508,14 +626,17 @@ def _part(g,who,rng):
     p[:,:,0]+=(.83*np.sin(u*29)+.52*np.sin(u*53))[:,None]
     p[:3,:,1]+=np.array([1.7,.7,.0])[:,None]
     p[:3,:,2]-=np.array([.95,.36,.0])[:,None]
-    _sheet(g,p,.72+.31*np.exp(-l*l*7),.14+l*.03,style,out[:,None,:]+0*p)
+    veil=None
+    if who==5:
+        veil=.45*np.exp(-(l*3.1)**2)*(1.-u[:,None])**1.21
+    _sheet(g,p,.72+.31*np.exp(-l*l*7),.14+l*.03,style,out[:,None,:]+0*p,veil)
     for i in range(35):
         side=1 if i%2 else -1
         v=rng.uniform(.015,.895)
         points=CubicSpline(U,_guides(who,side),axis=0)(v)[:rng.integers(3,6)]
         n=unit(CubicSpline(u,out)(v))
         points[0,0]-=side*rng.uniform(.61,5.2)
-        points[0]-=n*1.33
+        points[0]-=n*(1.91 if who==5 else 1.33)
         q=np.linspace(0,1,len(points))
         points+=n[None,:]*(rng.uniform(2.3,6.1)*np.sin(pi*q))[:,None]
         points[1:]+=rng.uniform(-2.,2.,(len(points)-1,3))
@@ -545,6 +666,44 @@ def _fold(g,swatches,rng):
             p+=n*(arch*(3.8+1.35*i)-2.55)[:,None]
             p[:,1]+=arch*(variation[1]*14.-7.)
             _thread(g,p,.183+.086*i,swatch.code,.84+.31*variation[2],.13+.77*variation[3],13)
+
+
+def _nape(g,s):
+    """A few inner lengths follow the rise of the shoulder seam.
+    Work in the same moving frame as the outer curtain.
+    """
+    rng=np.random.default_rng(327+s)
+    y=np.array([-39.,-70.,-101.,-138.,-168.,-206.,-245.])
+    x=np.array([85.,90.,92.,105.,123.,133.,132.])
+    z=np.array([21.,21.,32.,51.,79.,98.,113.])
+    t=np.linspace(0.,1.,len(y))
+    for i in range(11):
+        wing=np.sin(t*pi)
+        xx=x-wing*rng.uniform(5.,22.)
+        zz=z+wing*(rng.uniform(-6.,10.)+3.*np.sin(5.*t+i))
+        path=np.stack([s*xx,y,zz],-1)
+        _thread(g,path,rng.uniform(.18,.46),2,rng.uniform(.63,.9),rng.uniform(.05,.95),15)
+
+
+def _flyaways(g,swatch,rng):
+    """Release a few strands from the outside of the cut at the shoulder."""
+    for i in range(8):
+        t0=rng.uniform(.18,.36)
+        t1=rng.uniform(.48,.88)
+        t=np.linspace(t0,t1,10)
+        u0=rng.uniform(.012,.15) if i<4 else rng.uniform(.55,.96)
+        if not swatch.front:u0*=.83
+        u=np.full_like(t,u0)
+        p=swatch.get(swatch.pos,u,t)
+        n=swatch.get(swatch.up,u,t)
+        a=swatch.get(swatch.scale,u,t)
+        v=np.linspace(0.,1.,len(t))
+        roll=np.sin(pi*v)
+        bend=roll*(1.+.24*np.sin(10*v+i))
+        p+=n*(roll*rng.uniform(6.1,14.8)-3.4)[:,None]
+        p+=a*(bend*((-1. if i<4 else 1.)*rng.uniform(3.2,10.)))[:,None]
+        _thread(g,p,rng.uniform(.169,.33),swatch.code,rng.uniform(.84,1.41),
+                rng.uniform(.05,.95),12)
 
 
 def _loose(g,who,s,rng):
@@ -637,6 +796,8 @@ def hair(idx):
             edges.append(swatch)
             swatch.body(g)
             swatch.fibres(g,rng)
+            if idx==5:_flyaways(g,swatch,np.random.default_rng(487+s*2+section))
+        if idx==5:_nape(back,s)
         _fringe(front,idx,s,rng)
         if idx!=6:_fold(front,edges,rng)
     _part(front,idx,rng)

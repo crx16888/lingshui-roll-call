@@ -58,6 +58,33 @@ func approach(k):
  expect(a.position.distance_to(mark)<.02 and a.gait.weight<.03,"stop on mark "+k)
  expect(w.b.marks[k]==mark and w.nav.target==w.b.xz(mark),"fixed destination "+k)
  print("WINTER walk ",k," metres=",snappedf(start.distance_to(a.position),.01)," peak=",snappedf(peak,.01)," contacts=",contacts)
+func shen_line(studio=false):
+ var a=w.actors.shen
+ var words=w.exhibit.reading if studio else w.line
+ var cue=a.acting.diction
+ var read=""
+ var closures=""
+ var gap=false
+ var rounded=false
+ var spread=false
+ var accent=false
+ var lip_peak=.0
+ for frame in 520:
+  w.frame(1./60.)
+  if not cue.active:break
+  if not read.ends_with(cue.syllable):read+=cue.syllable
+  if cue.seal>.99 and a.lips<.004 and cue.syllable in "面没别波陪杯吧":closures+=cue.syllable
+  if cue.pause>.92 and a.lips<.028:gap=true
+  if cue.accent>.94 and a.acting.brows>.094:accent=true
+  rounded=rounded or a.lip_curve>.36
+  spread=spread or a.lip_curve<-.213
+  lip_peak=maxf(lip_peak,a.lips)
+ expect(read==words.replace("\n","") and not cue.active,"complete silent take "+w.branch)
+ expect(gap and accent and lip_peak>.41 and rounded and spread,"rest, emphasis and vowel transitions")
+ for c in "面没别波陪杯吧":
+  if c in words:expect(c in closures,"bilabial "+c)
+ w.frame(.19)
+ expect(not a.acting.was_speaking and a.lips<.09,"release after silent take")
 func gather():
  var cast=w.exhibit.PEOPLE
  var start={}
@@ -225,6 +252,7 @@ func prepare(game):
   expect(before.distance_to(g.position3)>2. and w.goal==k,"walk to photographer "+k)
   press(KEY_E)
   expect(w.ui=="talk" and w.actors[k].position==w.b.marks[k],"portrait dialogue "+k)
+  if k=="shen":shen_line()
   press(KEY_1+i)
   expect(w.ui=="album" and w.exhibit.selected==i,"enter shoot")
   press(KEY_F);press(KEY_Q);press(KEY_T);w.frame(.4)
@@ -234,7 +262,8 @@ func prepare(game):
   press(KEY_SPACE)
   expect(w.flags.get("face"+str(i))==i+1,"accept expression "+k)
  gather()
- walk();press(KEY_E);press(KEY_2);press(KEY_1)
+ walk();press(KEY_E);press(KEY_2)
+ shen_line();press(KEY_1)
  expect(w.flags.get("partner")==1,"invite Shen")
  for i in 64:w.frame(1./30.)
  for k in w.exhibit.PEOPLE:
@@ -257,6 +286,13 @@ func prepare(game):
  var a=w.actors.shen
  var at=a.position
  expect(a.parts.has("neck") and a.parts.neck.material_override==a.physiognomy,"cervical skin")
+ # The automatic welcome uses the smile take, never the open laugh.
+ var welcome=Vector3.ZERO
+ for tick in 195:
+  w.frame(1./30.)
+  welcome=welcome.max(Vector3(a.acting.smile,a.lips,a.acting.cheeks))
+ expect(welcome.x>.43 and welcome.y<.105 and welcome.z>.31,"gentle closed-lip welcome")
+ expect(a.acting.reaction<.0 and not a.in_dress and w.lens==2,"welcome settles without changing shot")
  press(KEY_R)
  var act_peak=Vector4.ZERO
  var motion=0.
@@ -285,6 +321,11 @@ func prepare(game):
  expect(peak>.34 and w.exhibit.reading!="","studio line drives jaw")
  press(KEY_V)
  expect(w.exhibit.reading=="" and w.radio.subtitle("风",.071).y>.35 and w.radio.subtitle("。",.047)==Vector2.ZERO,"pause and rounded lip")
+ w.frame(.12)
+ expect(not a.acting.diction.active and a.lips<.095,"manual line stop")
+ press(KEY_V);shen_line(true)
+ w.frame(.47)
+ expect(w.exhibit.reading=="","studio take ended")
  press(KEY_E);press(KEY_Y);press(KEY_B);w.frame(.14)
  expect(not w.exhibit.focus and w.exhibit.expression==1,"rack focus and expression")
  press(KEY_B);press(KEY_G);press(KEY_SPACE)

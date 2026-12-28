@@ -27,7 +27,7 @@ def fit(idx,x,y,z):
     weight*=1.-.85*fall(y,-33,-53)*fall(y,-84,-65)*fall(abs(x),7,22)
     weight*=1.-.31*fall(y,-9,2)*fall(y,26,11)
     weight*=1.-.25*np.exp(-((y+30)/12)**2-(x/18)**4)
-    scale={0:.76,5:.91,6:.82}[idx]
+    scale={0:.76,6:.82}[idx]
     # Blend laterally across the zygoma. In the neutral pose the philtrum
     # runs into the lip roll, not a deep groove between the nose and lip.
     v=z+weight*scale*(-depth-z)

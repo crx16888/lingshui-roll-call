@@ -1,5 +1,13 @@
 # 人物面部参考
 
-使用内置 imagegen 生成的原创虚构成年角色贴图。原图见 [portraits.png](../game/winter/portraits.png)。依次为林夏、赵原、小舟、玩家、售卖员与备用人物。只用作角色三维头部的表面纹理来源。发型、表情和服装在三维空间另行制作。
+## 0.12.0 沈弦
+
+[沈弦面部纹理](../game/winter/shen.png)由 ImageGen 重新制作。以配准后扫描的正面渲染为五官和轮廓参考，另用虚构人物参考图校准柔光、肤色与明暗过渡。最终呈现的是虚构成年角色。眼睑、嘴唇、下颌和颈部的运动由游戏网格与着色器处理。
+
+这份纹理用于沈弦的风衣和长裙造型。头发沿七帧扫描提取的发际线重新建模。原始几何、合成纹理及动画的来源分别见[人物制作](faces.md)、[全身扫描](BODY_SOURCES.md)和[面捕](FACE_SOURCES.md)。
+
+## 初版人物图集
+
+初版用 ImageGen 生成虚构成年角色的正面参考。原图见 [portraits.png](../game/winter/portraits.png)。依次为林夏、赵原、小舟、玩家、售卖员与备用人物。当前三位女主另有单独纹理，林夏和许棠的制作描述见[人物制作](faces.md)。发型、表情和服装在三维空间另行制作。
 
 Create one vertical 2:3 albedo reference contact sheet for modeling original realistic 3D videogame characters. EXACTLY 6 different fictional adult Chinese people, each face centered and looking directly straight into camera in a precise regular 2-column x 3-row grid. Six equal SQUARE tiles, edge-to-edge with no gutters or labels. Each cell shows one large full frontal head like a passport photograph with face filling most of the square, from crown to just below the chin, bare earlobes, eyebrows and entire forehead visible. Perfectly level heads, symmetrical straight-on, no tilt, facing straight forward with direct eye contact. Relaxed closed lips, very faint hint of smile. Same scale and soft neutral studio lighting and neutral light gray background for all. Clean authentic skin color, diffuse flat shadowless lighting for character texturing, high fidelity skin detail, no harsh shadows, no smoothing. NO GLASSES, jewelry, hats, bangs, stray hair across cheeks, or text. Higher hairline pulled completely back behind ears and off forehead for modeling. Top left: the heroine, strikingly beautiful 23-year-old young Chinese woman from Dalian, gentle elegant proud expression, flattering refined oval face, graceful tapered chin, luminous ivory skin with subtle warm blush and natural rosy lips, soft straight dark brows, dark glistening almond eyes, long straight jet black hair center parted brushed fully behind ears, off forehead. A small trace of red scarf under chin. Top right: her friend, a slender 23-year-old Chinese man with a thoughtful expression and neat short black side parted hair. Middle left: energetic slightly broad faced athletic 23-year-old Chinese man short buzz cut with prominent brows. Middle right: handsome 24-year-old young Chinese man with an angular face and short neatly styled textured black hair. Bottom left: a friendly 49-year-old Chinese female cook with black hair pulled into a tight bun and a hint of smile lines. Bottom right: a friendly 53-year-old Chinese man, salt and pepper short hair. No white borders. Six completely invented individuals. Photographic head scan quality. All adults fully clothed.

@@ -249,7 +249,7 @@ func hub():
 func portrait_studio():
  # Preview mode has no checkpoint, dialogue or ending writes.
  slot=12;shorts=true;lvl=7;idx=0;key="preview"
- title="眼底微光";steps=S.SHORT[7]
+ title="潮声入眸";steps=S.SHORT[7]
  mount(false)
  intro=.0;fade=.0;flash=.0;duration=.0;count=.0
  stroll.clear()
@@ -643,6 +643,11 @@ func frame(dt):
     subtitles=exhibit.selected!=0 and exhibit.read_time*5.23<exhibit.reading.length()
     if subtitles:a.speech=radio.subtitle(exhibit.reading,exhibit.read_time*5.23/7.36)
     a.question="？" in exhibit.reading
+   if id=="shen" and not voiced:
+    var take=exhibit.reading if exhibit.studio and exhibit.selected==1 else line if ui=="talk" and id==speaker and dubbed=="" else ""
+    if a.acting.diction.sync(take,exhibit.read_time if exhibit.studio else ui_time):
+     subtitles=a.acting.diction.active
+     a.speech=a.acting.diction.speech
    a.tick(dt,g.camera.position,voiced or subtitles,exhibit.speed if exhibit.studio else stroll.speed(k))
    if a.gait.footfall!=0 and (ui=="" or exhibit.studio) and g.camera.position.distance_squared_to(a.position)<72.:
     var clip="step"+str((a.peer+1+a.gait.footfall)%3)

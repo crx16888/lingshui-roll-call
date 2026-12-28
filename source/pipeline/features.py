@@ -39,9 +39,9 @@ GUIDES={
  0:(634,[(180,273,[285,276,270,268,268,270,275,282,294],[285,288,290,291,292,291,290,290,294]),
          (373,464,[293,280,273,269,267,268,271,276,282],[293,290,290,290,290,289,288,286,282])],
        (253,415,[472,480,483,484,486,484,480,476,466],[472,471,467,463,466,462,461,463,466],[472,491,506,513,516,513,506,490,466])),
- 5:(1254,[(367,533,[584,575,566,562,560,562,571,585,609],[584,593,601,605,607,606,605,604,609]),
-          (722,886,[609,584,570,562,560,562,566,575,584],[609,604,605,606,607,605,601,592,584])],
-       (523,744,[996,993,990,987,990,987,990,993,996],[996,973,960,947,954,947,960,973,996],[996,1014,1035,1045,1047,1045,1035,1014,996])),
+ 5:(1254,[(368,534,[515,507,496,488,486,488,496,514,547],[515,529,537,542,543,541,537,538,547]),
+          (717,887,[543,514,494,484,481,484,492,503,514],[543,534,534,536,538,536,531,524,514])],
+       (502,776,[923,926,925,922,925,922,922,922,918],[923,906,889,877,883,875,890,904,918],[923,945,970,988,992,985,969,941,918])),
  6:(526,[(167,237,[237,231,228,227,227,228,231,238,249],[237,241,243,244,244,243,244,245,249]),
          (315,381,[248,236,229,226,225,226,228,231,235],[248,244,243,243,242,241,240,238,235])],
        (216,351,[389,395,397,398,399,396,392,388,382],[389,386,383,381,384,380,380,382,382],[389,403,413,420,423,418,410,398,382]))}
@@ -63,7 +63,7 @@ def head(idx):
  if idx in CLOSE:
   profile[:10,1]={**others.PROFILE,
    0:[2,15.3,25.1,36.7,45.3,52.9,60.1,64.6,67.9,70.3],
-   5:[2,13.5,22.9,35.1,44.3,51.2,58.5,64.4,69.3,71.5],
+   5:[2,14.6,24.8,37.7,46.6,53.5,60.6,65.9,69.3,71.5],
    6:[2,16.2,26.,37.9,46.7,53.6,60.7,65.3,68.7,70.6]}[idx]
   # Fill out the buccal plane and ease the transition under the chin.
   profile[:9,2]=[69.,74.8,78.3,80.4,81.3,83.5,84.6,84.9,85.]
@@ -94,9 +94,13 @@ def head(idx):
  if idx in CLOSE:u=np.unique(np.r_[u,np.arange(0,18,.75),np.arange(18,54,1.0)])
  a=np.arcsin(u/70.)
  a=np.r_[a,np.linspace(pi/2,pi,19)[1:]]
+ if idx==5:
+  # Additional silhouette samples under the ear on three-quarter shots.
+  a=np.unique(np.r_[a,np.linspace(1.31,2.11,17)])
  a=np.r_[-a[:0:-1],a]
  y=np.unique(np.r_[[-106,-105,-104,-102,-99],np.arange(-96,-44,3),np.arange(-44,-22,1.1),np.arange(-22,26,2),np.arange(26,130,4),[-81,-63,-45,-10,6,22,131]])
  if idx in CLOSE:y=np.unique(np.r_[y,np.arange(-99,41,1.5),np.arange(-42,-23,.75)])
+ if idx==5:y=np.unique(np.r_[y,np.arange(-105.,-74.)])
  y,a=np.meshgrid(y,a,indexing='ij')
  cs=np.cos(a);u=np.round(70*np.sin(a),6)
  x=width(y)*np.sin(a);ax=abs(x)
@@ -119,7 +123,10 @@ def head(idx):
  disp+=.57*np.sin(x*.052)*G(22,-44,34,54)
  z-=disp*np.clip(cs*2.8,0,1)
  if idx in CLOSE:
-  z=others.refine(idx,x,y,z) if idx in others.CLOSE else fit(idx,x,y,z)
+  if idx==5:
+   from single import face
+   z=face(x,y,z)
+  else:z=others.refine(idx,x,y,z) if idx in others.CLOSE else fit(idx,x,y,z)
   if idx in (0,6):z+=1.326*G(33,-19,23,19)*np.clip(cs*2,0,1)
   if idx in (0,5,6):
    # At this scale a millimetre changes the alignment of the lips,
@@ -146,11 +153,20 @@ def head(idx):
   # Ease into an elliptical chin instead of a single apex.
   lift*=.41+.49*(1.-np.clip(cs,0,1))
   lift-=1.05*(1.-np.clip(cs,0,1))*exp(-((y+100.)/11.)**2)
-  lift+=3.29*exp(-((y+103.)/19.)**2)
+  lift+=(2.44 if idx==5 else 3.29)*exp(-((y+103.)/19.)**2)
  else:lift+=exp(-((y+106.)/7.)**2)*1.44
  if idx==5:
   from cranial import skull
   x,z=skull(x,y,z,cs)
+  # Even out the last 1 cm of the chin and blend it into the underside
+  # of the mandible before computing the shared shading normals.
+  # Use one continuous convex profile for the submental plane.
+  # The scan support tapers very quickly here as the chin meets the throat.
+  ch=Spline([-106,-104,-100,-96,-92,-88,-84,-80,-74,-64],
+            [-65.,-73.,-77.8,-80.6,-82.65,-83.64,-83.99,-84.12,-85.,-87.])
+  central=ch(np.clip(y,-106,-64))+.0088*x*x+.00000127*x**4
+  z+=(central-z)*np.clip((cs-.14)*1.67,0.,1.)*np.clip((-y-74.)/13.,0,1)*np.clip((42.-abs(x))/13.,0,1)
+  z+=.5*G(23,-95,19,8)*np.clip(cs*2.,0.,1.)
  pos=np.stack([x,y+lift,z],-1)
  regions=[(-52,-9,-10,22,-1),(9,52,-10,22,1),(-36,36,-81,-45,0)]
  omit=np.zeros((len(y)-1,len(y[0])-1),bool)
@@ -180,7 +196,7 @@ def head(idx):
   c=np.cos(theta);s=np.sin(theta)
   s[abs(s)<1e-7]=0
   if side:
-   half={**others.EYE_RADIUS,0:14.88,5:14.44,6:14.63}.get(idx,15.25)
+   half={**others.EYE_RADIUS,0:14.88,5:14.51,6:14.63}.get(idx,15.25)
    span=np.where(s>0,{0:5.9,5:6.23,6:5.46}.get(idx,5.5),{0:3.83,5:4.,6:3.6}.get(idx,3.5))
    ex=side*30.8+half*c
    ey=5.58+side*c*{0:1.56,5:2.02,6:1.13}.get(idx,1.3)+span*s*abs(s)**.36
@@ -192,10 +208,14 @@ def head(idx):
     # Blend the observed asymmetry with the continuous edge of the globe.
     ey=.66*(6.62+(shift-rim_y)*1254/(res*others.EYE_PX.get(idx,5.24)))+.34*ey
     rim_x=(start+end+c*(end-start))*.5
-    ey=6.4+(ey-6.4)*{0:.975,5:.854,6:.945}.get(idx,1.)+side*c*(.24 if idx==5 else .065)
+    ey=6.4+(ey-6.4)*{0:.975,5:.94,6:.945}.get(idx,1.)+side*c*(.24 if idx==5 else .065)
     ey-=.047*np.maximum(-s,0.)**1.53+.117*np.maximum(s,0.)**1.53
     ey-=.064*(1.-np.abs(s))*(1.-side*c)
-    if idx==5:ey+=.25-1.06*side*c+.18*np.maximum(-s,0.)-.14*np.maximum(s,0.)
+    if idx==5:
+     # Close the medial canthus above the bottom of the eye. The
+     # lower lid hugs the limbus and curves up at the tear duct.
+     ey+=.17-.44*side*c+.25*np.maximum(-s,0.)-.21*np.maximum(s,0.)
+     ey+=2.09*np.maximum(-side*c,0.)**4+.92*np.maximum(side*c,0.)**4
     if idx==0:ey+=.19*s+.206*side*c
     if idx==6:ey-=.24*s+.088*side*c
    ts=np.array([0,.027,.068,.14,.216,.264,.302,.358,.46,.65,.83,1.])[:,None]
@@ -247,7 +267,7 @@ def head(idx):
       h.raw(.001*tri,paint(tri[:,:,0],tri[:,:,1],240))
   else:
    # Vermilion loops following the Cupid's bow and a recessed wet seam.
-   half={**others.LIP_RADIUS,0:24.77,5:21.78,6:25.36}.get(idx,23.8)
+   half={**others.LIP_RADIUS,0:24.77,5:22.82,6:25.36}.get(idx,23.8)
    end={0:2.45,5:1.56,6:3.12}.get(idx,1.56)
    s2=np.sqrt(np.maximum(0,1.-c*c))
    seam=-63.+end*c*c-.42*exp(-(c/.19)**2)+.46*exp(-((abs(c)-.35)/.23)**2)
@@ -260,7 +280,7 @@ def head(idx):
     outside=np.where(s>0,sample(up,c),sample(down,c))
     seam=-63.+(.5 if idx==5 else .526)*(path[4]-rim_y)*1254/(res*others.MOUTH_PX.get(idx,5.82))
     height=np.abs(outside-rim_y)*1254/(res*others.LIP_PX.get(idx,6.35))
-   if idx==5:height*=1.018
+   if idx==5:height*=.79
    xx0=half*c;yy0=seam+.042*s
    out=np.stack([(half+1.32)*c,seam+height*s*abs(s)**.32],-1)
    if idx in GUIDES:
@@ -308,7 +328,7 @@ def head(idx):
   for j,(start,end) in enumerate([(0,7.43),(7.43,13.64),(13.64,19.68),(19.68,24.4)]):
    t,vv=np.meshgrid(np.linspace(0,1,7),np.linspace(0,1,6))
    xx=(start+(end-start)*t)*side
-   yy=-65.28+[0,.37,.18,.88][j]+.082*side+vv*8.+(.59+.18*j)*abs(2*t-1)**3
+   yy=(-64.26 if idx==5 else -65.28)+[0,.37,.18,.88][j]+.082*side+vv*8.+(.59+.18*j)*abs(2*t-1)**3
    zz=-84.28+.0147*xx*xx+.19*abs(2*t-1)**3+.39*abs(2*vv-1)**2
    patch(h,np.stack([xx,yy,zz],-1),pack(t,vv,230),flip=side==1)
  # Sculpt the helix, concha, lobe and antihelix as one graded patch.

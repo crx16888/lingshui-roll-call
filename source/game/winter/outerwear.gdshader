@@ -149,11 +149,18 @@ void fragment(){
   if(kind==11) {
    // Low sheen wool serge, with a diagonal weave fading at a distance.
    float twill=1.-smoothstep(.0008,.00337,length(fwidth(uv)));
-   float threads=sin(dot(uv,vec2(1632.,943.)))*.042*twill;
-   ALBEDO=ink*(.82+nap*.48+threads);
-   EMISSION=ink*.462+vec3(.024,.028,.039)*diffuse_edge+vec3(.008,.008,.014)*softbox;
+   float threads=sin(dot(uv,vec2(1632.,943.)))*.049*twill;
+   // Preserve blue-black mids across the coat. Soft directional fill gives
+   // low-contrast darts and pressed seams a readable edge against the sleeve.
+   vec3 cloth_n=normalize((INV_VIEW_MATRIX*vec4(N,0.)).xyz);
+   float facing=smoothstep(-.65,.85,dot(cloth_n,normalize(vec3(.85,.59,.64))));
+   float nap_sheen=pow(max(.0,dot(cloth_n,normalize(vec3(-.85,.53,.16)))),3.);
+   float shadow=.74+.54*facing;
+   ALBEDO=ink*(.93+nap*.56+threads)*shadow;
+   EMISSION=ink*(.64*shadow+.43*nap_sheen)+vec3(.022,.024,.031)*diffuse_edge+
+    vec3(.009,.009,.011)*softbox;
    METALLIC=.0;
-   SPECULAR=.269;
+   SPECULAR=.223;
    ROUGHNESS=.73+nap*.229;
   }else if(kind==15) {
    ALBEDO=ink*.71;
@@ -162,25 +169,36 @@ void fragment(){
   }else {
    // Soft environment streaks in the curved boot. These also work on
    // mobile without reflection probes, and track the ankle in motion.
-   float sky=smoothstep(-.06,.32,R.y);
-   float strip=pow(max(.0,1.-abs(R.x+.54)*1.69),5.)*(.39+.61*sky);
-   float second=pow(max(.0,1.-abs(R.x-.29)*2.7),4.9)*(.15+.57*sky);
-   float horizon=exp(-pow(abs(R.y-.104)*7.,2.));
-   float crown=smoothstep(.55,.98,R.y);
-   vec3 window=vec3(.93,.801,.642)*strip+vec3(.677,.757,1.)*second;
-   vec3 gloss=vec3(.032,.038,.054)*sky+vec3(.041,.036,.034)*horizon+
-     vec3(.64,.716,.813)*(diffuse_edge*.16+.04*crown)+window*.226;
-   float patent=kind==14?1.:.346;
+   // Curved reflections follow the world rather than the camera. Preserve
+   // a warm sunset, cooler sky and dark waterline even without a cubemap.
+   float sky=smoothstep(-.19,.57,R.y);
+   float strip=pow(max(.0,dot(R,normalize(vec3(.74,.22,.81)))),15.);
+   float second=pow(max(.0,dot(R,normalize(vec3(-.82,.16,.29)))),34.);
+   float horizon=exp(-pow(abs(R.y-.109)*6.9,2.));
+   float crown=smoothstep(.47,.94,R.y);
+   vec3 sunset=vec3(1.,.748,.531)*second;
+   vec3 window=vec3(.747,.798,.983)*strip;
+   float grain=(texture(pattern,uv*6.2).b-.5)*.136;
    if(kind==13) {
-    ALBEDO=ink*.994;
-    EMISSION=ink*(.41+.35*softbox+.84*gloss);
-    ROUGHNESS=.34+nap*.149;
-    METALLIC=.64;SPECULAR=.56;
+    // Brushed champagne brass with a narrow reflection on rounded rims.
+    vec3 gleam=vec3(.939,.743,.513);
+    ALBEDO=ink*.797;
+    EMISSION=ink*(.219+.24*sky+.28*softbox+grain)+
+     gleam*(.23*diffuse_edge+.121*horizon+.385*second+.289*crown);
+    ROUGHNESS=clamp(.32+nap*.18+grain,.204,.52);
+    METALLIC=.72;SPECULAR=.53;
    }else {
-    ALBEDO=ink*.87;
-    EMISSION=ink*.19+gloss*patent*(.81+nap*.207);
-    ROUGHNESS=(kind==14?.244:.357)+nap*.13;
-    METALLIC=.116;SPECULAR=.485;
+    // The toe is burnished, whereas the shaft is softer calfskin. Avoid
+    // repeated vertical white lines along the shaft when turning.
+    float toe=smoothstep(.057,.178,-pos.z)*smoothstep(.344,.431,-pos.y);
+    float polish=kind==14?.78+.29*toe:.33;
+    float edging=pow(1.-clamp(abs(dot(VIEW,N)),.0,1.),3.8);
+    vec3 gloss=vec3(.017,.019,.024)*sky+vec3(.017,.016,.017)*horizon+
+     vec3(.632,.711,.879)*(.121*edging+.047*crown)+.112*window+.153*sunset;
+    ALBEDO=ink*.82;
+    EMISSION=ink*.338+gloss*polish*(.917+nap*.206+grain);
+    ROUGHNESS=clamp((kind==14?.313-.063*toe:.397)+nap*.16+grain,.197,.556);
+    METALLIC=.046;SPECULAR=.403;
    }
   }
  }
@@ -200,7 +218,7 @@ void fragment(){
  EMISSION=pow(max(EMISSION,vec3(.0)),vec3(.59))*.69;
  // Keep fine dark seams visible in the strongly backlit sunset.
  if(kind==11 || kind==12 || kind==14) {
-  EMISSION=EMISSION*1.27+pow(clr.rgb,vec3(.89))*.286;
+  EMISSION=EMISSION*1.16+pow(clr.rgb,vec3(.89))*.208;
  }else if(kind==13) {
   EMISSION*=1.19;
  }

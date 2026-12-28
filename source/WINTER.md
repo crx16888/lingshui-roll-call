@@ -1,6 +1,6 @@
 # 《考完见》开发交接
 
-**0.11.0 · 眼底微光**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/GodotProject-0.11.0.zip)
+**0.12.0 · 潮声入眸**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip)
 
 初版设计稿保留立项时的玩法设想、目标时长、取材链接和验收标准。本页记录实际做出的内容。原作的四章、末班车、最后一圈、战斗模式和校园漫游都在同一工程里。
 
@@ -20,29 +20,31 @@
 
 可在选章页直接玩六个日常短篇。「窗边那一页」改题卡，「趁脆分一半」带早餐，「棋留一手」下棋和画画，「两个人的街」重游街角，「闭上眼听」剪声音明信片，「明年秋天」沿一小段银杏路走回合照。五个主线场景共有 15 张随手记，靠近金色光点按 R 阅读，暂停页可重读。
 
-## 《眼底微光》自由镜头
+## 《潮声入眸》自由镜头
 
-标题页按 **K → 8**，直接从沈弦的海边特写开始。也可[在网页打开](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。这里可以反复试镜，不写入任务进度、选片或邀请结果。要参加摄影展，请按 **Esc** 回到章节页，再按 **7**。
+标题页按 **K → 8**，海边特写里，沈弦看向镜头，闭唇浅笑，再慢慢收起笑意。等她停下来后按 **R**，可以对比更明显的露齿笑。也可[在网页打开](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。这里可以反复试镜，不写入任务进度、选片或邀请结果。要参加摄影展，请按 **Esc** 回到章节页，再按 **7**。
 
 | 自由镜头按键 | 效果 |
 | --- | --- |
-| R | 回眸微笑。再按一次从头播放，按 V 可切到台词 |
+| R | 从回眸到浅笑，再露齿笑。再按一次从头播放，按 V 可切到台词 |
 | G | 仅沈弦可用。切到长裙时显示全身，换回风衣时回到特写 |
 | 空格 | 沈弦自动换回风衣。切到全身，沿栈道走一段后自然停步。再按一次可提前停下 |
 | Tab | 在沈弦、许棠、林夏之间换人 |
 | Q / E、C | 按住环绕人物，按 C 回正 |
 | F、B | F 在全身、中景和特写之间变焦。B 开关景深，需选「均衡」或「精细」画质 |
 | Y、T | Y 换表情，T 换姿势 |
-| V | 林夏说一句原录音，沈弦与许棠跟随字幕开口。再按一次中断 |
+| V | 沈弦无声演绎「你镜头歪了。看桥面，别跟着浪走。」许棠也由字幕驱动，林夏播放原录音。再按一次中断 |
 | J、Esc | J 保存无界面的 PNG，Esc 返回章节页 |
 
-沈弦改为暖栗色侧分长直发，配黑色立领外套、腰带和长靴。林夏保留黑长直，许棠的茶棕短发一侧收在耳后。转头、抬手和海风会带动发束，发丝高光随光线移动。
+沈弦有两套造型。黑色立领风衣配腰带和长靴，可走动。长裙只在自由镜头里展示，保留扫描站姿，叠加呼吸和裙摆摆动。换姿势、换人或行走时恢复风衣。
 
-三位成年角色的面部以同一份真人面部扫描的局部曲面为基础，分别调整五官和轮廓。眼睑、口部可独立活动，颈部单独蒙皮，转头时从肩线向上逐渐跟随。沈弦两套造型的头颈轮廓取自同一帧[全身扫描](pipeline/BODY_SOURCES.md)。长裙只在自由镜头中保留扫描站姿，带轻微呼吸和裙摆摆动。换姿势、换人或行走时恢复风衣。
+两套造型共用[同一组全身扫描](pipeline/BODY_SOURCES.md)。七帧配准后提取面部、发际线和鬓角轮廓。第七帧提供头颈和长裙站姿。暖栗色侧分长发沿发际线重新建模。风衣版使用多帧测得的肩线、躯干和四肢轮廓，宽袖与长裙盖住的部位按关节位置推算。林夏和许棠继续用另一份局部面部扫描。三人的眼睑、嘴唇可独立活动，转头时颈部从肩线向上逐渐跟随。
 
-沿任务路线行走时，三人使用重定向的真人步行动捕，程序按速度和落脚位置修正步态。脚底仍以当前位置的地面为准，未逐级采样台阶。
+沿任务路线行走时，三人使用重定向的[步行动捕](pipeline/WALK_SOURCES.md)。起步沿用站姿的脚位，减速时预估落脚点，后脚抬起再归位。手肘和前臂的摆动给风衣留出空间。脚底以当前位置的地面为准，未逐级采样台阶。
 
-[真人面捕](pipeline/FACE_SOURCES.md)提供视线、眨眼和表情变化的时间曲线，嘴角和脸颊形变另取自[笑容扫描](pipeline/SMILE_SOURCES.md)。这些记录来自不同的表演者，未按游戏台词逐句采集。林夏和赵原的 15 段录音按声音强弱和频段估计开口与圆唇。无配音的对白按文字和标点驱动口型。详见[人物素材与改编](ASSETS.md#冬季扩展篇)、[面部建模](pipeline/faces.md)和[步行动捕](pipeline/WALK_SOURCES.md)。
+[真人面捕](pipeline/FACE_SOURCES.md)提供视线、眨眼和表情的时间曲线，嘴角和脸颊形变另取自[笑容扫描](pipeline/SMILE_SOURCES.md)。这些素材和步行动捕来自其他表演者。沈弦的[逐字编排](game/winter/shen_diction.gd)覆盖摄影展的桥边自我介绍、被邀请喝美式后的回应，以及自由镜头的短句。三处都没有录音。注意看「面」字开头双唇先合拢，「走」字的嘴角逐渐收圆，句号处嘴唇合上，眉眼才放松。
+
+林夏和赵原的 15 段录音按声音强弱和频段估计开口与圆唇。其余无配音对白按文字和标点驱动口型。详见[人物素材与改编](ASSETS.md#冬季扩展篇)和[面部建模](pipeline/faces.md)。
 
 ## 摄影展番外《风从海上来》
 
@@ -83,11 +85,14 @@
 | --- | --- |
 | game/winter/gallery.gd、gallery_*.gdshader、exhibit.gd、focus.gdshader | 海滨展场、邀请分支、选片册、自由镜头和景深 |
 | game/winter/sea.gd、sea_*.gdshader | 海面、桥梁、渡船、飞鸟与滨海步道 |
-| pipeline/surface.npz、surface.py、features.py、portrait.py | 扫描曲面融合、头面与颈部几何、五官和配饰 |
+| pipeline/features.py、portrait.py、surface.py | 头面与颈部几何、五官和配饰。林夏、许棠使用 surface.npz 的局部深度 |
+| pipeline/bake_single.py、single.py、bake_roots.py、locks.py | 沈弦七帧面部配准、发际线与发束 |
+| pipeline/measure_shen.py、shen_tailor.py、verify_shen_fit.py | 着装扫描尺寸、风衣身形、手部和步行造型检查 |
 | pipeline/bake_cranial.py、cranial.npz、scan_outfit.py、game/winter/silk.gdshader | 沈弦的头颈轮廓、长裙与呼吸 |
 | pipeline/bake_face.py、game/winter/face_samples.gd、performance.gd | 表情和眼神采样、回眸时序、说话与动作衔接 |
 | pipeline/bake_grin.py、game/winter/scan_grin.gdshaderinc | 微笑、抬颊的三维位移 |
-| pipeline/locks.py、winter_clothes.py、fashion.py | 发束、衣物与关节 |
+| game/winter/shen_diction.gd、friend.gd、radio.gd | 沈弦的逐字口型、闭唇与语气控制，已有录音和其他字幕的口型 |
+| pipeline/winter_clothes.py、fashion.py | 衣物与关节 |
 | game/winter/portrait.gdshader、strand.gdshader、outerwear.gdshader | 眼睑与嘴部、颈部变形、发丝高光、衣摆和鞋靴 |
 | pipeline/bake_walk.py、game/winter/walk_samples.gd、gait.gd、promenade.gd | 动捕曲线、步态与同行路线 |
 | game/winter/story.gd、director.gd | 步骤清单、任务标记、镜头、语音和对话分支 |

@@ -1,0 +1,53 @@
+{
+  "version": "0.12.0",
+  "engine": "Godot 4.8",
+  "preview": true,
+  "main": 5,
+  "short": 8,
+  "notes": 21,
+  "verification": {
+    "choices": 731,
+    "save_reloads_included": 25,
+    "walking": 264,
+    "packaged_winter": 206,
+    "original_game": 82,
+    "original_voice_macos": 55,
+    "failed": 0,
+    "combat_probes": "scripted aim and damage guard; not a difficulty benchmark",
+    "desktop": [
+      "macOS arm64",
+      "macOS x64 via Rosetta",
+      "Windows x64 via Wine headless",
+      "Linux x64 via QEMU headless"
+    ],
+    "web": "WebGL desktop Chrome. W8 direct entry, gaze replay, costume change, focus, lines, walk, switch, PNG, back. W7 gallery and invitation.",
+    "site": 229,
+    "comparison_pairs": 18,
+    "mesh": "two closed hand surfaces and 10 articulated garment and limb components"
+  },
+  "audio": {
+    "winter_language": "zh-CN",
+    "spoken_lines": 22,
+    "partially_subtitled_only": true,
+    "jaw_guides": 15,
+    "shen": {
+      "subtitled_takes": 3,
+      "voice": false,
+      "diction": "authored syllable timing"
+    }
+  },
+  "desktop_files": {
+    "Lingshui-0.12.0-Linux-x64.zip": {
+      "bytes": 273882305,
+      "sha256": "836db39af9f732822b1c930e4feec254d05d3b2de6b6c4edd4e924b6550d7f1b"
+    },
+    "Lingshui-0.12.0-Windows-x64.zip": {
+      "bytes": 281021138,
+      "sha256": "8fe4a9f453d7f6ea5f6c812f49232d50f5b591254e1fcbb3b6c1aaa6295d8406"
+    },
+    "Lingshui-0.12.0-macOS-Universal.zip": {
+      "bytes": 301199809,
+      "sha256": "c55ca5b3734757e38c654542bffb2b205f941dd1a097b03b8be7cc0aebeb806c"
+    }
+  }
+}

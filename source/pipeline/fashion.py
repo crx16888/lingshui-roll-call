@@ -16,8 +16,8 @@ from winter_clothes import _curve, _loft, _front, _panel, _ginkgo, _sphere, _edg
 PALETTE = {
     0: ('e6dcc8:4','f2e9d8:4','b52339:4','d4c4a9:4','c19455:1',
         '403b40:4','362931:6','edb69c','d6a08c'),
-    5: ('202334:11','292d42:11','161629:11','17151e:12','d3ac6f:13',
-        '171722:11','1c1e29:14','e7b197','cf9583'),
+    5: ('282b37:11','353948:11','181925:11','191822:12','bf9f72:13',
+        '171722:11','171720:14','e7b197','cf9583'),
     6: ('b87646:4','cb8b59:4','e9dac0:4','764733:6','c89a52:1',
         '51433e:4','56332b:6','eab39c','d09b89')
 }
@@ -523,6 +523,12 @@ def _arms(arm,fore,s,k):
         bunch=np.exp(-((y+262.)/35.)**2)
         wave+=bunch*1.62*np.cos((y+276.)*.224+2.15*np.cos(a-s*.5))
         wave*=np.clip((-y-6.)/46.,0.,1.)*.64+.36
+        if k==5:
+            # Bias-cut sleeve. Tension runs diagonally across the elbow.
+            env2=np.exp(-((y+256.)/59.)**2)+.44*np.exp(-((y+34.)/42.)**2)
+            wave+=env2*1.87*np.sin(y*.171+3.61*np.cos(a+s*.35))
+            ao*=1.-.183*np.exp(-((np.sin(a)+.39)/.18)**2)*np.maximum(s*np.cos(a),0.)
+            ao*=1.-.087*env2+.017*wave
         x+=(wave+delta)*np.cos(a)
         z-=(wave+delta)*np.sin(a)
         y+=env*(2.6*np.sin(a*2+y*.039)-1.04*np.sin(a*4-y*.067))
@@ -534,15 +540,16 @@ def _arms(arm,fore,s,k):
                (-151,41,50),(-119,42,51),(-84,44,54),(-46,45,57,-s,0),
                (-32,46,58,-s*3,0),(-19,45,58,-s*4,0),(-4,42,55,-s*7,0),
                (7,38,51,-s*11,0),(16,31,44,-s*16,2),(22,24,37,-s*25,2),
-               (27,15,26,-s*32,2),(31,9,12,-s*40,2)],col,14,.94,dress)
+               (27,15,26,-s*32,2),(31,9,12,-s*40,2)],col,20 if k==5 else 14,.94,dress)
     _loft(fore,[(-231,35,37,0,0,.83),(-226,37,40),(-209,37,40),(-193,38,42),
                 (-173,37,42),(-146,37,43),(-128,38,43),(-106,39,44),
                 (-85,40,46),(-65,41,44),(-45,39,45,0,1,.96),
                 (-28,39,43,0,0,.98),(-15,38,42),(-1,36,40),(13,34,38),
-                (28,28,32),(40,17,21)],col,14,.94,dress)
+                (28,28,32),(40,17,21)],col,20 if k==5 else 14,.94,dress)
     if k==5:
+        from shen_tailor import hand
         _officer_cuff(fore,s)
-        _hands(fore,s,k)
+        hand(fore,s,PALETTE[k][-2])
         return
     _loft(fore,[(-236,28,32,0,0,.67),(-231,33,35),(-221,33,35)],
           tint(knit,.65),12,.89)
@@ -699,11 +706,20 @@ def _brass(g,p,r=10.,metal=None):
     _disk(g,(x,y,z),r+1.9,4.,'131522:11',16)
     _disk(g,(x,y,z-2.1),r,4.,metal,16)
     _disk(g,(x,y,z-3.85),r*.829,1.68,tint(metal,.53),16)
-    _sphere(g,(x,y,z-4.84),(r*.716,r*.716,r*.317),tint(metal,.92),14,rings=7)
+    _sphere(g,(x,y,z-4.84),(r*.716,r*.716,r*.317),tint(metal,.94),14,rings=7)
+    if r>8.:
+        # A shallow pair of chevrons echoes the engraving on the clasp.
+        for high in (.12,-.12):
+            points=[]
+            for u in [-.412,-.233,0.,.233,.412]:
+                v=high-.133+.48*abs(u)
+                depth=.317*r*np.sqrt(1.-(u*u+v*v)/(.716*.716))
+                points.append((x+u*r,y+v*r,z-4.94-depth))
+            _curve(g,points,[.19,.37,.47,.37,.19],tint(metal,.59),5)
 
 
 def _naval_belt(g):
-    wool,_,_,hide,alloy=PALETTE[5][:5]
+    wool,trim_ink,_,hide,alloy=PALETTE[5][:5]
     ring=_loft(g,[(116,118,94,0,3,.77),(117,121,96,0,3),(121,121,96,0,3,.95),
                   (126,120,96,0,3),(151,119,95,0,3),(157,119,95,0,3),
                   (161,120,96,0,3),(163,117,94,0,3,.78)],hide,48,.922)
@@ -721,16 +737,34 @@ def _naval_belt(g):
         p=107*side
         _panel(g,f,[(111,p-6,p+6,3),(119,p-6,p+6,8),
                      (160,p-6,p+6,8),(167,p-6,p+6,3)],wool,1.,11.,4)
-    # A satin gold plate with a recessed arc, inlaid bead and two rivets.
-    _bevel(g,(0,139,-94),(81,49,11),'201c24:12',3)
-    _bevel(g,(0,139,-100),(78,46,6),tint(alloy,1.18),2.6)
-    _bevel(g,(0,139,-103),(73,41,2.2),alloy,1.5)
-    arc=np.linspace(0.,pi,17)
-    for off,size,t in [(0.,3.48,.62),(-1.6,2.,1.15)]:
-        _curve(g,[(19*cos(a),155.-20*sin(a),-105.+off) for a in arc],size,tint(alloy,t),7)
-    for s in [-1.,1.]:
-        _disk(g,(19*s,155.,-107),3.66,3.,tint(alloy,1.06),10)
-        _disk(g,(31*s,139.,-104.63),1.38,1.62,tint(alloy,.66),8)
+    # Two rear loops stitched to the waist, with a subdued saddle edge.
+    back=_front(ring,-1)
+    for side in [-1,1]:
+        p=side*78.
+        band=_panel(g,back,[(113,p-8,p+8,1),(119,p-8,p+8,5.7),
+                           (157,p-8,p+8,5.7),(165,p-8,p+8,1)],wool,1.,7.,5,side=-1)
+        for i in (1,-2):_curve(g,band[i]+[0.,0.,.68],.72,trim_ink,5)
+        _edge(g,back,[(x*side,124.,1.12) for x in (0,22,41,56,72,90,104,110)],
+              '453c39:12',.55)
+    # Framed satin brass plate with an engraved crest and two inset pins.
+    _bevel(g,(0,139,-94),(79,49,11),'201c24:12',4.)
+    _bevel(g,(0,139,-99),(76,46,5),tint(alloy,.88),3.5)
+    _bevel(g,(0,139,-101.8),(73,43,2.2),tint(alloy,1.1),3.1)
+    _bevel(g,(0,139,-103.1),(69,39,1.25),tint(alloy,.55),2.6)
+    _bevel(g,(0,139,-103.9),(66,36,1.1),tint(alloy,.85),2.2)
+    for side in (-1.,1.):
+        arc=np.linspace(.0,.59*pi,15)
+        for dz,r,t in [(-104.54,1.91,.53),(-105.41,1.29,1.23)]:
+            _curve(g,[(side*18.6*sin(a),141.-13.3*cos(a),dz) for a in arc],
+                   np.linspace(r,r*.7,15),tint(alloy,t),6)
+        for u in [1,2,3]:
+            y=143.-u*3.88
+            x=5.+u*1.6
+            _curve(g,[(0.,y-2.,-104.65),(side*x*.56,y,-105.13),(side*x,y+2.,-105.4)],
+                   [.86,1.16,.52],tint(alloy,1.23),6)
+        for y in [128.,150.]:
+            _disk(g,(27*side,y,-104.5),1.54,2.,tint(alloy,1.2),8)
+    _bevel(g,(0,149,-105.),(4.83,4.83,1.53),tint(alloy,1.36),.44,(0.,0.,45.))
 
 
 def _high_collar(g):
@@ -781,13 +815,29 @@ def _tunic(g):
         cloth=np.cos(11*a+y*.019)+.37*np.cos(21*a+y*.038+.34)
         ripple=np.exp(-((y-189.)/34.)**2)*np.sin(y*.149+2.4*c-3.4*s)
         waist=np.exp(-((y-152.)/75.)**2)
-        roll=cloth*(.686+1.298*waist)+ripple*1.51-.82*dart
+        # Soft stress lines converge on the belt and arm openings. Keep the
+        # centre facing taut and fade the tuck toward each side seam.
+        edge=np.abs(x)
+        angular=(y-186.-.21*x+2.8*np.sin(a*3.))
+        fold=np.exp(-((angular/46.)**2))*np.cos(angular*.141)*np.clip((edge-22.)/51.,0.,1.)
+        torsion=np.exp(-((y-244.+.48*edge)/31.)**2)*np.sin(y*.149+edge*.079)
+        shoulder=np.exp(-((y-331.-.76*(edge-80))/38.)**2)
+        pull=shoulder*np.sin((y-.86*edge)*.154)*np.clip((edge-76.)/39.,0.,1.)
+        ease=1.94*fold+1.14*torsion+1.43*pull
+        roll=cloth*(.766+1.298*waist)+ripple*1.66-1.36*dart+ease
+        ao*=1.+.047*ease-.125*np.exp(-((y-167.)/6.)**2)
         z-=s*roll;x+=c*roll
         ao*=.998+.013*roll-.16*(1.-s*s)**3*np.exp(-((y-355.)/93.)**2)
         ao*=1.-.147*np.exp(-((y-144.)/25.)**2)-.059*dart
         ao*=1.-.129*np.exp(-((y-442.)/51.)**2)*front
         ao*=1.-.137*np.exp(-((np.abs(x)-47.)/31.)**2-((y-418.)/67.)**2)*front
-    mesh=_loft(g,profile,wool,48,.934,fit)
+    # Extra rings allow angled creases to carry continuous normals.
+    profile=[list(row)+[1.]*(6-len(row)) for row in profile]
+    fine=[]
+    for lo,hi in zip(profile,profile[1:]):
+        count=max(1,int(np.ceil((hi[0]-lo[0])/8.)))
+        fine.extend(np.linspace(lo,hi,count,endpoint=False))
+    mesh=_loft(g,fine+[profile[-1]],wool,72,.934,fit)
     f=_front(mesh);back=_front(mesh,-1)
     # Hidden button stand with one row of domed copper alloy buttons.
     for j in [-1,1]:
@@ -803,22 +853,48 @@ def _tunic(g):
     heights=[45.,67.,92.,119.,136.,162.,184.,206.,224.,245.,258.,272.,286.,304.,322.,339.,362.,382.,401.,419.,433.,451.,469.,478.]
     placket=_panel(g,f,[(y,-19,17,3.8) for y in heights],wool,.54,6.47,7)
     _curve(g,placket[:,0],1.19,tint(trim,.669),6)
-    _curve(g,placket[:,1]-[0.,0.,.58],.7,tint(trim,.92),4)
-    for y,r in [(194.,10.32),(287.,10.76),(383.,10.6),(449.,6.2)]:
+    _curve(g,placket[:,1]-[0.,0.,.83],.68,tint(trim,1.175),4)
+    _curve(g,placket[:,-1]-[0.,0.,.64],.94,tint(wool,.63),5)
+    _curve(g,placket[:,-2]-[0.,0.,.81],.6,tint(trim,1.1),5)
+    # A low storm yoke descends to the centre of the back. Its bottom
+    # edge is offset from the shell so a grazing view shows the overlap.
+    cape=_panel(g,back,[(363,-9,9,4.1),(373,-67,67,5.7),(391,-122,122,5.6),
+                        (402,-134,134,4.8),(417,-139,139,3.6),
+                        (442,-139,139,2.5),(456,-124,124,2.6),(470,-89,89,2.4)],
+                tint(wool,1.062),1.15,6.83,20,side=-1)
+    _curve(g,np.vstack([cape[4::-1,0],cape[0,1:-1],cape[:5,-1]]),1.55,tint(wool,.63),6)
+    for h in (-1,1):
+        _edge(g,back,[(h*x,y,d) for x,y,d in [(0,368,6.4),(61,377,7.5),
+               (89,385,7.8),(120,397,6.41),(132,404,5.38)]],tint(trim,1.07),.86)
+    for y,r in [(195.,9.66),(279.,10.27),(366.,10.09),(443.,8.91)]:
         _brass(g,f(0.,y,6.12),r)
     for j in [-1,1]:
         # Slanted shoulder tab and functional stud. The tip follows the
         # slope at the natural arm seam, clear of the rotating sleeve head.
-        tab=_panel(g,f,[(433,*sorted([117*j,149*j]),5.2,-5*j,.88),
-                        (445,*sorted([100*j,147*j]),6.,-7*j),
-                        (454,*sorted([91*j,139*j]),7.,-8*j),
-                        (462,*sorted([84*j,122*j]),7.,-5*j),
-                        (468,*sorted([80*j,108*j]),7.,-4*j)],trim,2.4,8.,6)
-        for ix in [0,6]:_curve(g,tab[:,ix],1.31,tint(trim,1.143),6)
-        _curve(g,tab[0],1.7,tint(wool,.734),6)
-        _brass(g,f(107*j,451,11.8),9.35,alloy)
-        _curve(g,[(93*j,475,-12),(113*j,472,-15),(147*j,461,-13),(162*j,451,-3)],
-               [7.6,8.1,7.7,4.4],wool,9)
+        # The front of each epaulette follows the dome of the sleeve.
+        # The brass press stud sits on a cloth tongue, facing outwards.
+        tab=_panel(g,f,[(411,*sorted([129*j,151*j]),5.,-4*j,.84),
+                        (417,*sorted([119*j,152*j]),6.6,-6*j),
+                        (429,*sorted([106*j,152*j]),8.9,-8*j),
+                        (442,*sorted([96*j,147*j]),8.6,-8*j),
+                        (455,*sorted([83*j,137*j]),7.4,-6*j),
+                        (467,*sorted([78*j,111*j]),6.6,-3*j)],
+                   tint(trim,.975),1.18,10.,9)
+        for ix in [0,9]:_curve(g,tab[:,ix],1.51,tint(wool,.72),6)
+        for ix in [1,8]:_curve(g,tab[:,ix]-[0,0,.62],.84,tint(trim,1.28),5)
+        _curve(g,tab[0],1.64,tint(wool,.691),6)
+        stud=Shape("stud")
+        _brass(stud,(0.,0.,.0),10.1,alloy)
+        g.insert(stud,pos=f(133*j,425,11.8)*.001,rot=(-11.,-53.*j,0.))
+        # Narrow padded cross piece over the shoulder with bound edges.
+        strap=np.array([(88*j,478,-12),(109*j,474,-13),
+                        (132*j,469,-10),(149*j,461,-5),(161*j,451,-3)],float)
+        band=np.array([strap+[j*0.,-1.63*(v**2),v*16.5] for v in [-1.,-.72,0.,.72,1.]])
+        _grid(g,band,tint(trim,.94),reverse=j==1)
+        for v in (-1.,1.):
+            _curve(g,strap+[0.,-2.1,16.5*v],[2.15,2.34,2.33,2.12,1.82],tint(wool,.7),6)
+            _curve(g,strap+[0.,-.6,13.*v],1.1,tint(trim,1.16),5)
+        _curve(g,strap-[0.,3.7,0.],[6.7,6.8,6.43,5.3,4.4],wool,9)
     _high_collar(g)
     _naval_belt(g)
 
@@ -833,7 +909,12 @@ def _closed_hem(g):
         slack=(np.cos(7*a+.69*fall)+.64*np.sin(11*a+.38*fall))*(.71+2.18*fall)
         seams=np.exp(-((np.abs(c)-.863)/.042)**2)
         x+=c*(slack-seams*1.2)
-        z-=s*slack
+        # Long pressed folds and shallow tension at the pocket opening.
+        u=(np.abs(x)-106.+.38*y)
+        pull=np.exp(-((y+64.)/71.)**2)*np.sin(u*.193)*np.exp(-((u-9.)/25.)**2)
+        bias=np.cos(a*13.+fall)*np.exp(-((y+40.)/95.)**2)
+        z-=s*(slack+pull*2.25+1.57*bias)
+        ao*=1.+.067*pull+.037*bias
         y+=fall*(1.91*np.sin(4*a)+1.37*np.cos(6*a)+4.4*s)
         ao*=.996+.013*slack-.066*seams-.038*np.exp(-((y+35.)/42.)**2)
     profile=[(-328,185,157,0,5,.82),(-325,186,158,0,5),
@@ -861,7 +942,11 @@ def _closed_hem(g):
     _curve(g,shell[3],.59,tint(trim,.851),5)
     f=_front(q);back=_front(q,-1)
     for h in [f,back]:
-        _edge(g,h,[(0.,y,1.45) for y in q[:,12,1]],tint(wool,.667),1.24)
+        _edge(g,h,[(0.,y,1.59) for y in q[:,12,1]],tint(wool,.61),1.24)
+    line=_panel(g,f,[(y,-18.,17.,2.65) for y in q[2:,12,1]],wool,.96,4.,7)
+    _curve(g,line[:,0]-[0.,0.,.41],1.03,tint(wool,.52),5)
+    _curve(g,line[:,1]-[0.,0.,.83],.67,tint(trim,1.084),5)
+    _curve(g,line[:,-1]-[0.,0.,.67],.78,tint(wool,.644),5)
     for j in [-1,1]:
         _curve(g,q[:,4 if j>0 else 20],1.31,tint(wool,.716),5)
         # Forward sloping single-welt pocket with rolled lips and bar tacks.
@@ -870,7 +955,7 @@ def _closed_hem(g):
             rows.append((y,j*x-9,j*x+9,5.,j*2.8))
         strip=_panel(g,f,rows,tint(wool,1.04),.87,6.,5)
         for side in [0,-1]:_curve(g,strip[:,side],1.85,tint(wool,.625),5)
-        _curve(g,strip[:,4 if j>0 else 1],1.09,tint(trim,1.046),5)
+        _curve(g,strip[:,4 if j>0 else 1]-[0,0,.96],.965,tint(trim,1.286),5)
         for band in [0,-1]:_curve(g,strip[band],1.25,tint(wool,.661),5)
 
 
@@ -890,10 +975,12 @@ def _shoe_shape(x,y,z,a,ao):
     heel=np.clip((z+119.)/121.,0.,1.)
     heel=heel*heel*(3.-2.*heel)
     toe=np.clip((-z-99.)/110.,0.,1.)
-    x*=1.-.26*heel*np.clip((-y-376.)/50.,0.,1.)-.28*toe*toe
-    z-=5.*toe**4
+    # Asymmetric almond last, with room over the ball of the foot and
+    # an extended toe that rolls upwards without a squared-off cap.
+    x*=1.-.27*heel*np.clip((-y-376.)/50.,0.,1.)-.426*toe*toe
+    z-=13.7*toe**3
     instep=np.clip((-y-351.)/99.,.0,1.)
-    y+=48.*heel*instep+9.*toe**4
+    y+=48.*heel*instep+9.4*toe**4-4.*toe**2*np.clip((y+471.)/26.,0.,1.)
     ao*=.999-.034*heel
 
 
@@ -904,16 +991,16 @@ def _boot_last(g,j,shaft,folds):
     sole='11111a:12'
     def last(x,y,z,a,ao):
         _shoe_shape(x,y,z,a,ao)
-        x-=j*4.94*np.clip((-z-99.)/110.,0.,1.)
-    _loft(g,[(-485,14,16,0,30),(-482,15,17,0,30),
-             (-478,15,17,0,30)],sole,14,.657)
-    _loft(g,[(-479,15,17,0,30,.91),(-465,16,17,0,29),
-             (-452,17,19,0,27),(-443,19,22,0,25),
+        x-=j*3.67*np.clip((-z-99.)/110.,0.,1.)
+    _loft(g,[(-485,10,12,0,30),(-482,11,13,0,30),
+             (-478,11,13,0,30)],sole,14,.657)
+    _loft(g,[(-479,11,13,0,30,.91),(-465,11,13,0,30),
+             (-452,13,15,0,28),(-443,17,20,0,25),
              (-437,21,24,0,22),(-431,24,28,0,19),
              (-424,24,28,0,19)],hide,18,.68)
     base=Shape("sole")
     q=_loft(base,[(-485,44,121,0,-69),(-482,46,124,0,-70),
-                  (-476,47,125,0,-70),(-471,47,125,0,-70)],sole,36,.862,last)
+                  (-476,47,125,0,-70),(-473,47,125,0,-70)],sole,36,.964,last)
     g.batch.append(base.batch[0])
     right=q[0,np.arange(-8,9)%36]
     left=q[0,np.arange(-10,-27,-1)%36]
@@ -923,7 +1010,7 @@ def _boot_last(g,j,shaft,folds):
     for i in [1,3]:
         _curve(g,np.vstack([q[i],q[i,0]]),1.19 if i==3 else .72,
                '282531:12' if i==3 else sole,6)
-    foot=[(-473,46,123,0,-69),(-465,46,123,0,-69),(-456,46,121,0,-68),
+    foot=[(-474,46,123,0,-69),(-466,46,123,0,-69),(-458,46,121,0,-68),
           (-447,45,115,0,-63),(-441,44,105,0,-54),(-434,43,84,0,-33),
           (-428,42,74,0,-24),(-419,42,63,0,-13),(-410,41,55,0,-6),
           (-400,40,50,0,-4),(-390,39,48,0,-3),(-380,37,46,0,-2),
@@ -935,8 +1022,18 @@ def _boot_last(g,j,shaft,folds):
     # A single continuous upper, avoiding any visible ankle joint as the
     # toe lifts and the shader blends the heel rotation into the calf.
     temp=Shape("boot")
-    q=_loft(temp,foot+shaft,hide,28,.95,shape)
+    q=_loft(temp,foot+shaft,hide,28,.99,shape)
     g.batch.extend([temp.batch[0],temp.batch[2]])
+    # Rear counter, burnished heel and knife-edge side stitching.
+    for side in [-1,1]:
+        # Interpolate the angular sample continuously over the quarter.
+        u=np.array([-2.2,-2.1,-2.,-1.96,-1.8,-1.58,-1.26,-.95,-.47,.15,.97])
+        u=u if side==1 else 14.-u
+        i=np.floor(u).astype(int)
+        mix=(u-i)[:,None]
+        path=q[np.arange(11),i%28]*(1.-mix)+q[np.arange(11),(i+1)%28]*mix
+        _curve(g,path+[side*.63,0.,0.],1.04,'292632:12',5)
+    _curve(g,np.vstack((q[9,14:],q[9,0]))+[0.,0.,.55],.83,'201c24:12',5)
     return q[len(foot)-3:]
 
 
@@ -965,8 +1062,8 @@ def _shaft(leg,shin,j):
         c=np.cos(a);s=np.sin(a)
         ankle=np.exp(-((y+338.)/42.)**2)
         knee=np.exp(-((y+30.)/34.)**2)
-        offset=ankle*(1.81*np.cos(y*.247+3.51*s+2.73*j*c)+
-                      1.37*np.sin(.158*y+3.86*c*j-2.*s))
+        offset=ankle*(1.53*np.cos(y*.247+3.51*s+2.73*j*c)+
+                      1.21*np.sin(.158*y+3.86*c*j-2.*s))
         offset+=.673*np.sin(.069*y+4.*a)*np.exp(-((y+217.)/105.)**2)
         offset+=knee*1.21*np.sin(.243*y+4.81*c*j)
         x+=c*offset;z-=s*offset
@@ -1011,7 +1108,7 @@ def _shaft(leg,shin,j):
         side=0 if j==1 else 14
         path=q[:,(side+j)%28]+[j*1.15,0.,-.34]
         _curve(bone,path,1.85,hide,5)
-        _curve(bone,path+[j*1.45,0.,-.31],.71,'655446:12',5)
+        _curve(bone,path+[j*1.45,0.,-.31],.62,'453c38:12',5)
         _curve(bone,q[:,(side-j*4)%28],1.07,seam,5)
     pull=top[15,1 if j==1 else 13]+[j*2.,0.,-.5]
     x,y,z=pull
@@ -1056,7 +1153,17 @@ def _naval():
         _arms(arm,fore,j,5)
         _tall_legs(leg,shin,j)
         pieces.extend([arm,fore,leg,shin])
+    from shen_tailor import fit
+    fit(pieces)
     for obj in pieces:
+        # Give folded-under panel edges a separate shading normal. Their
+        # neighbouring faces can point in opposite directions at thin hems.
+        if obj.name=='coat':
+            v,n,c=obj.arrays()
+            face=unit(np.cross(v[:,1]-v[:,0],v[:,2]-v[:,0]))
+            edge=np.einsum('ij,ij->i',face,n.mean(axis=1))<.075
+            n[edge]=face[edge,None,:]
+            obj.batch=[(v,n,c)]
         shade(obj)
         if obj.name.startswith(("arm","hand")):
             _join_sleeves(obj,5)

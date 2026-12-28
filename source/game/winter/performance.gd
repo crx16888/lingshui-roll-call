@@ -6,6 +6,7 @@ var state=-1
 var phase=.0
 var eye_time=.0
 var speech_time=.0
+var diction=preload("res://winter/shen_diction.gd").new()
 var was_speaking=false
 var reaction=-1.
 var cheeks=.0
@@ -22,7 +23,10 @@ var convergence=.0
 var clip=""
 var cycle=0
 
-func replay():
+var quiet_take=false
+
+func replay(quiet=false):
+ quiet_take=quiet
  reaction=.0
  state=-1
 
@@ -60,11 +64,16 @@ func advance(a,dt:float,speaking:bool,speed:float):
   gaze=look.gaze*.685*(1.-smoothstep(1.22,2.26,reaction))
   if reaction<boundary:
    clip="rest";seconds=reaction
+  elif quiet_take:
+   # The entry shot stays with the closed-lip take. Let the smile
+   # settle instead of cutting straight from rest into an open laugh.
+   clip="smile";seconds=minf(2.36,(reaction-boundary)*1.36)
+   weight=.95*(1.-smoothstep(3.95,6.04,reaction))
   elif reaction<4.14:
    clip="smile";seconds=(reaction-boundary)*.94
   else:
    clip="laugh";seconds=.53+(reaction-4.14)*1.61
-  weight=1.-smoothstep(5.87,6.26,reaction)
+  if not quiet_take:weight=1.-smoothstep(5.87,6.26,reaction)
  elif speaking:
   clip="speech";seconds=fmod(speech_time,Capture.duration("speech"))
  elif requested==1:
@@ -98,13 +107,26 @@ func advance(a,dt:float,speaking:bool,speed:float):
   cheek=.066+.077*sample.upper
   shape=Vector3(sample.upper,sample.lower,sample.press)*a.speech.x
   tight=.047
+  if hero and diction.active:
+   # Let the brow lead a stressed syllable. Keep warmth through a pause
+   # while the captured upper/lower lip movement yields to the closure.
+   var beat=diction.accent
+   var warmth=diction.warmth
+   target+=warmth*(.76+.24*beat)+.026*diction.pause-.094*diction.seal
+   lift=lift*(1.-.59*diction.pause)+.173*beat
+   cheek+=maxf(.0,warmth)*(.68+.19*diction.pause)
+   tight+=.04*beat+.15*maxf(.0,warmth)
+   asym=.104*warmth+.051*beat
+   shape.z=maxf(shape.z,.737*diction.seal)
  elif clip=="laugh" or clip=="smile" or clip=="soft":
   target=bias*.52+sample.smile*(1.11 if hero and clip=="soft" else .992 if hero else .87)
   cheek=clampf(.74*sample.cheek+.41*sample.smile+.102*sample.squint,.0,.95)
   lift=.052+.325*sample.brow
   voice=maxf(.0,(sample.jaw-.052)*.86)
-  if clip=="laugh":voice=maxf(voice,.56*sample.smile+.13*sample.lower)
-  else:voice*=.18
+  if clip=="laugh":
+   voice=maxf(voice,.56*sample.smile+.13*sample.lower)
+   if hero:voice*=.84
+  else:voice*=.12 if hero else .18
   tight=.167*sample.squint
   asym=sample.asymmetry*.68
   shape=Vector3(sample.upper,sample.lower,sample.press)*.79
@@ -120,6 +142,14 @@ func advance(a,dt:float,speaking:bool,speed:float):
   voice=.5*sample.jaw
   tight=.11*sample.squint
   asym=.29*sample.asymmetry
+ if hero and not speaking:
+  # Roll the cheek ahead of the mouth. A small unilateral dimple
+  # persists as the corners soften, especially in the closing shot.
+  if clip in ["smile","soft","laugh"]:
+   target*=.9
+   cheek=clampf(cheek+.115*target,.0,.94)
+   asym+=.13*cheek
+  elif clip=="rest":target+=.033
  if reaction<.0:
   gaze=eyes.gaze*.48
   if clip=="look":gaze+=sample.gaze*.48

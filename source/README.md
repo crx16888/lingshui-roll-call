@@ -1,10 +1,10 @@
 # 凌水 · 晚点名　开发者入口
 
-这是 0.11.0《眼底微光》公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.11.0)。
+这是 0.12.0《潮声入眸》公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.12.0)。
 
 - [项目背景、设计决定和续做任务](CONTEXT.md)
 - [地图覆盖与场景来源](ASSETS.md) · [建模与烘焙流程](pipeline/BUILD.md) · [许可清单](licenses/署名与许可.txt)
-- [验证范围和已知问题](TESTING.md) · [0.11 检验记录](verification/release-0.11.json) · [旧版记录](verification/release-0.2.json)
+- [验证范围和已知问题](TESTING.md) · [冬季回归命令](verification/winter_qa.md) · [旧版记录](verification/release-0.2.json)
 
 ## 冬季篇《考完见》
 
@@ -12,18 +12,22 @@
 
 | 按键 | 网页入口 | 内容 |
 | --- | --- | --- |
-| K → 8 | [眼底微光](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh) | 自由镜头从沈弦特写开始，不写任务进度 |
+| K → 8 | [潮声入眸](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh) | 自由镜头从沈弦特写开始，不写任务进度 |
 | K → 7 | [风从海上来](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) | 摄影展任务、选片、邀请和合影 |
 | K → 6 | [考完去看海](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh) | 在星海湾听浪和拍照 |
 | K → 1–5 | [从第一教学馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh) | 五章冬季主线 |
 
-自由镜头中，R 回眸微笑，G 切换沈弦风衣与长裙，空格走动或停下（自动换回风衣），Tab 换人，Q / E 环绕，F 变焦，Y 换表情，V 试台词，B 开关景深，J 保存照片，Esc 回章节。景深需选「均衡」或「精细」画质。摄影展任务中空格用于选片。
+自由镜头开场自动播放沈弦的闭唇浅笑。**R** 播放完整的回眸和露齿笑，**V** 试台词，再按一次中断。沈弦的试镜短句、桥边自我介绍和接受邀请的回应都按字编排口型，三处均无配音。
 
-[冬季篇交接](WINTER.md)列出输入、任务和脚本入口。[素材清单](ASSETS.md#冬季扩展篇)记录素材与改编方式。[头颈与长裙](pipeline/BODY_SOURCES.md)、[面捕曲线](pipeline/FACE_SOURCES.md)、[微笑与抬颊](pipeline/SMILE_SOURCES.md)各有独立的重建脚本。修改角色后可运行 `python3 pipeline/winter_friends.py` 重新烘焙，需 NumPy 和 SciPy。步态曲线单独生成，见[动捕复现说明](pipeline/WALK_SOURCES.md)。直接运行游戏无需重建这些资源。另见[实景取材](PLACES.md)。
+**G** 切换沈弦风衣与长裙，空格走动或停下（自动换回风衣），Tab 换人，Q / E 环绕，F 变焦，Y 换表情，B 开关景深，J 保存照片，Esc 回章节。景深需选「均衡」或「精细」画质。摄影展任务中空格用于选片。
+
+[冬季篇交接](WINTER.md)列出输入、任务和脚本入口。[素材清单](ASSETS.md#冬季扩展篇)记录角色与场景来源。沈弦的脸、发际线、头颈、身形和长裙均取材于[同一组全身扫描](pipeline/BODY_SOURCES.md)。改动角色请看[人物制作与重建](pipeline/faces.md)。使用随项目提供的数据时，安装 NumPy、SciPy 后可运行 `python3 pipeline/winter_friends.py` 重新烘焙，游戏运行和导出无需重建。
+
+[面捕曲线](pipeline/FACE_SOURCES.md)、[笑容形变](pipeline/SMILE_SOURCES.md)和[步行动捕](pipeline/WALK_SOURCES.md)有各自的来源与生成脚本。沈弦的逐字口型见 [shen_diction.gd](game/winter/shen_diction.gd)，更改对白时需同步检查 [exhibit.gd](game/winter/exhibit.gd) 和 [verify_winter.gd](game/winter/verify_winter.gd)。另见[实景取材](PLACES.md)。
 
 ## 最快启动
 
-使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/GodotProject-0.11.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
+使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
 
 从 GitHub 获取源码时，请使用 [完整 main 分支 ZIP](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 或下面的命令。首次打开编辑器前，运行随附脚本，从同一份仓库的 `docs/play/data/` 还原 21 个完整地图文件。该步骤使用 Python 3.9 及以上版本的标准库，仅在本机读取文件。项目与网页版共用同一份大型场景数据。
 
@@ -49,7 +53,7 @@ godot --headless --path game --quit-after 1300 -- --qa --languages
 godot --headless --path game --quit-after 9000 -- --sequence
 ```
 
-日志中应依次出现 `RESULT WINTER`、`RESULT CHECKS`、`RESULT TUNER`、`RESULT SEQUENCE`。冬季自检共 184 项，原作基础自检共 82 项。分支和行走检查另见[冬季回归测试](verification/winter_qa.md)。验证脚本隔离玩家存档。普通模式下运行 `godot --path game -- --voice=yue` 可直接选择粤语，另有 `zh`、`db`、`sc`。
+日志中应依次出现 `RESULT WINTER`、`RESULT CHECKS`、`RESULT TUNER`、`RESULT SEQUENCE`。冬季自检共 206 项，原作基础自检共 82 项。分支和行走检查另见[冬季回归测试](verification/winter_qa.md)。验证脚本隔离玩家存档。普通模式下运行 `godot --path game -- --voice=yue` 可直接选择粤语，另有 `zh`、`db`、`sc`。
 
 ## 导出
 

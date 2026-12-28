@@ -36,12 +36,12 @@ void vertex(){
   contrast=.32+tone/37.;
   float sparse=max(.0,(tone-51.)/12.);
   if(sparse>.0)contrast=.93;
-  float deep=cut<1.5?1.:0.;
+  float deep=cut<1.5?1.:(cut<2.5?.82:0.);
   float crown=smoothstep(.055,.128,p.y)*(1.-smoothstep(.04,.106,p.z));
-  float part_x=(cut<1.5?.0027:(cut<2.5?.022:.0178))*(1.-smoothstep(-.071,.074,p.z)*.81);
+  float part_x=(cut<1.5?.0027:(cut<2.5?.014:.0178))*(1.-smoothstep(-.071,.074,p.z)*.81);
   float centre=1.-smoothstep(.0025,.0145,abs(p.x-part_x));
   root_light=vec3(deep,crown*centre,sparse);
-  pigment=cut<1.5?vec3(.137,.126,.13):(cut<2.5?vec3(.272,.182,.137):vec3(.269,.19,.154));
+  pigment=cut<1.5?vec3(.137,.126,.13):(cut<2.5?vec3(.133,.113,.115):vec3(.269,.19,.154));
   // Ends are less dense and catch a little more warm light.
   pigment*=mix(vec3(.97),vec3(1.102,1.048,1.012),smoothstep(.085,.42,-p.y));
   comb=vec2(CUSTOM0.b,VERTEX.y);
@@ -100,29 +100,41 @@ void fragment(){
  float weave=1.+coarse*bands+fine*grain;
  float seed=.5+.5*sin(u*56.+comb.y*2.6);
  float black=root_light.x;
+ float night=1.-step(.05,abs(black-.82));
  float part=root_light.y;
  float sparse=root_light.z;
  // A large number of fine fibres overlap beneath the ear. Their
  // specular lobe widens as neighbouring strands fan over the shoulder.
  float bend=1.-smoothstep(.026,.122,abs(comb.y+.069));
  float tone=(.19+.81*contrast)*mix(weave,1.,bend*.21);
+ tone=mix(tone,1.+.71*(tone-1.),night);
  vec3 core=pow(max(pigment*tone,vec3(.001)),vec3(2.12));
  // Two lobes follow the cortex. Fine strands shift the reflection angles.
  lobes=vec2(.057+.053*seed,-.133-.045*seed)+fine*grain*.12;
  sheen=clamp(.19+.8*tone*tone,.51,1.71)*mix(.91,1.02,smoothstep(.14,.24,pigment.r));
  sheen*=(1.-.81*part)*(1.-sparse)*(1.-.12*bend);
+ // A broad lobe follows each lock. Narrower highlights break into
+ // fine strokes only when the projected width supports them.
+ lobes+=night*(.036*sin(u*44.+comb.y*11.)+.015*seed+fine*grain*.18);
+ sheen*=1.-night*(.26-.12*seed);
  float rim=pow(1.-abs(clamp(dot(NORMAL,VIEW),-1.,1.)),2.65);
  // Fine, loosely packed roots pick up light reflected by the forehead.
  // Modulate the tiny hairs locally without enabling alpha sorting.
  vec3 through=mix(vec3(.17,.093,.063),vec3(.096,.065,.056),black)*sparse*(.83+.17*weave);
+ through+=night*sparse*vec3(.079,.033,.024);
  core+=through;
- ALBEDO=core*.8;
+ ALBEDO=core*mix(.8,.51,night);
  EMISSION=core*(.363+.277*black)+vec3(.008,.007,.008)*rim*sheen;
  // The broad warm sky reflection follows the tangent as the head turns.
  vec3 sky=normalize(VIEW+normalize(vec3(.89,.51,.28)));
  float stripe=(dot(normalize(fibre),sky)+lobes.x*.85)*(1.-.183*bend);
  float shine=(.51*exp(-48.*stripe*stripe)+.49*exp(-14.*stripe*stripe))*sheen;
  vec3 sun=mix(vec3(.129,.081,.047),vec3(.058,.050,.050),black);
+ sun=mix(sun,vec3(.070,.064,.069),night);
+ // Low sun grazes the free edges. Let the nape stay in shade.
+ float west=smoothstep(.04,.75,-NORMAL.x+.23*NORMAL.y);
+ float scatter=pow(1.-clamp(dot(NORMAL,VIEW),.0,1.),1.57);
+ EMISSION+=night*scatter*vec3(.113,.058,.028)*sheen*west;
  EMISSION+=sun*shine*smoothstep(.022,.72,dot(NORMAL,sky));
  vec3 fill=normalize(VIEW+normalize(vec3(-.76,.84,.21)));
  float spread=dot(normalize(fibre),fill)-.048;
@@ -152,6 +164,7 @@ void light(){
  float breadth=1.-.383*(1.-smoothstep(.032,.137,abs(comb.y+.065)));
  vec2 glint=exp(-x*x*vec2(58.,23.)*breadth);
  vec3 tint=mix(vec3(.77,.75,.82),vec3(1.,.645,.435),smoothstep(.095,.23,pigment.r));
+ float night=1.-step(.05,abs(root_light.x-.82));
  float diffuse=max(nl,0.)*.73+.195*sin_t;
  vec3 radial=mix(vec3(.88),tint,.48)*glint.x+tint*glint.y*.52;
  vec3 reflected=radial*(.095*sheen*clamp(.28+.74*nl,.0,1.)*(.73+.27*nv));
@@ -159,6 +172,7 @@ void light(){
 #if CURRENT_RENDERER == RENDERER_COMPATIBILITY
  reflected=pow(max(reflected,vec3(.0)),vec3(.69))*.515;
 #endif
+ reflected*=1.-.46*night;
  DIFFUSE_LIGHT+=LIGHT_COLOR*ATTENUATION*diffuse*.31831;
  SPECULAR_LIGHT+=LIGHT_COLOR*ATTENUATION*reflected*.31831;
 }

@@ -96,3 +96,9 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+0.12.0 潮声入眸
+沈弦两套造型均改编自 Real Women modelling © Vaishakh I Kuppast (vaishak.i.kuppast)
+https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+重配准七帧，重建正面曲面、发际与头冠，按着装扫描量取肩腰、腕手与踝足，补建遮挡部分。皮肤色图由 ImageGen 重制，放下的长发、风衣和靴子为重新造型。既有表情和步行动作来自独立数据，沈弦台词按音节制作字幕口型。详见 BODY_SOURCES.md。

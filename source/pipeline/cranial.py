@@ -64,7 +64,7 @@ def skull(x,y,z,cs):
     strength=.78-.47*temple
     strength*=1.-.71*fall(y,44.,98.)*fall(cs,.33,-.6)
     strength*=1.-.49*fall(y,-54.,-85.)*fall(cs,.2,-.36)
-    # A denser frontal scan already contributes the nasal bridge and
+    # The seven-frame fit already contributes the nasal bridge and
     # cheek details. Keep the lid loops and lips free to articulate.
     front=fall(cs,.16,.82)
     lids=fall(abs(y-6.),20.,9.)*fall(abs(abs(x)-31.),24.,16.)
@@ -89,7 +89,7 @@ def throat(x,y,z):
     w=fall(y,466.,504.)*fall(y,602.,563.)
     # The upper-front band disappears inside the articulating jaw.
     w*=1.-.79*fall(y,530.,562.)*fall(np.cos(a),.34,.92)
-    motion=6.48*np.tanh(d/6.48)*w
+    motion=8.16*np.tanh(d/8.16)*w
     ring=np.broadcast_to(np.linspace(-np.pi,np.pi,x.shape[1]),x.shape)
     motion=smooth(motion,y,ring,(5.8,11.2))
     return x+motion*np.sin(a),z-motion*np.cos(a)

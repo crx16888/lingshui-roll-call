@@ -57,7 +57,7 @@ func setup(models,id:int,sitting=false):
  if parts.has("neck"):
   joint("neck","coat",Vector3.ZERO)
   parts.neck.material_override=physiognomy
- physiognomy.set_shader_parameter("iris_uv",{0:Vector4(452.,546.,820.,545.),5:Vector4(449.,572.,806.,572.),6:Vector4(486.,553.,832.,550.)}.get(id,Vector4.ZERO)/1254.)
+ physiognomy.set_shader_parameter("iris_uv",{0:Vector4(452.,546.,820.,545.),5:Vector4(450.,507.,797.,503.),6:Vector4(486.,553.,832.,550.)}.get(id,Vector4.ZERO)/1254.)
  if id in [1,2,3,4]:
   var eyes=[Vector4(712.35,224.56,826.67,224.33),Vector4(201.79,722.84,322.58,723.16),Vector4(721.85,730.57,839.23,730.81),Vector4(204.17,1242.1,320.15,1242.16)]
   physiognomy.set_shader_parameter("iris_uv",eyes[id-1]/Vector4(1024.,1536.,1024.,1536.))
@@ -152,10 +152,14 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
   acting.advance(self,dt,speaking,speed)
   if posing and acting.reaction>=.0:
    tilt_goal+=Vector2(acting.gaze.y*.29,-acting.gaze.x*.58)
+   if peer==5:tilt_goal.x-=.047*acting.cheeks
  var settling=1.-exp(-dt*7.84)
  head_motion=head_motion.lerp(tilt_goal,settling)
  var lean=.041*smile-.02+slant*.42+.017*sin(t*1.68+phase)+.022*listening*quiet
  if posing and acting.reaction>=.0:lean+=acting.cheeks*.044
+ if peer==5 and posing:
+  # A small incline towards the listener with a lag behind the eyes.
+  lean+=.027+.054*acting.cheeks+.027*brow_follow
  f.rotation=f.rotation.lerp(Vector3(head_motion.x,head_motion.y,lean),1.-exp(-dt*14.2))
  var intent=Vector3(.07+.17*smile,.049*sin(t*.92+phase),.03)
  if speaking:intent=Vector3(.104+.19*smile+.07*inflection,(.47 if question else .07)+.31*brow_follow+.19*accent,.067)
@@ -194,7 +198,7 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  var fixation_offset=dart*(.42 if posing and not candid else 1.)
  if captured:
   fixation_offset=acting.gaze+dart*.147
-  if acting.reaction>=.0:fixation_offset+=acting.gaze*.34
+  if acting.reaction>=.0:fixation_offset+=acting.gaze*(.15 if peer==5 else .34)
  var convergence=clampf(.0308/maxf(.42,-local_eye.z),.0,.052)*eye_contact*(1.-smoothstep(.6,1.22,absf(eye_aim.x)))
  acting.convergence=lerpf(acting.convergence,convergence,1.-exp(-dt*18.))
  var aim=(follow+fixation_offset).clamp(Vector2(-.347,-.211),Vector2(.347,.192))
@@ -209,6 +213,10 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  physiognomy.set_shader_parameter("lip_shape",acting.lip_shape)
  lips=lerpf(lips,mouth,1.-exp(-dt*31.))
  lip_curve=lerpf(lip_curve,speech.y if speaking else .0,1.-exp(-dt*22.))
+ if speaking and peer==5 and acting.diction.active:
+  # Hold the seal even when the preceding vowel is still decaying.
+  lips*=1.-acting.diction.seal
+  lip_curve*=1.-acting.diction.seal
  physiognomy.set_shader_parameter("blink",0. if posing and not candid else blink)
  physiognomy.set_shader_parameter("glance",gaze)
  physiognomy.set_shader_parameter("detail",1. if peer in [0,5,6] else .91)

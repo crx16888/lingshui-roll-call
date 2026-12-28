@@ -11,8 +11,8 @@ from scipy.spatial import cKDTree
 from scipy.interpolate import PchipInterpolator
 from scipy.ndimage import gaussian_filter,median_filter
 
-def samples(source):
-    # Surface vertices from every primitive of the seventh capture.
+def samples(source,frame=6):
+    # Surface vertices from every primitive of a capture.
     with open(source,'rb') as f:
         header=f.read(20)
         assert header[:4]==b'glTF'
@@ -20,7 +20,7 @@ def samples(source):
         f.read(8)
         base=f.tell()
         parts=[]
-        pose=data['nodes'][1]['children'][6]
+        pose=data['nodes'][1]["children"][frame]
         for node in data['nodes'][pose]['children']:
             idx=data['nodes'][node]['mesh']
             for section in data['meshes'][idx]['primitives']:
