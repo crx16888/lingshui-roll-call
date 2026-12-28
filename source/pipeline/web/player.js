@@ -12,12 +12,12 @@ function voiceTitle(){
   if(winterOn){
     document.documentElement.classList.add('snow');
     $('#station').hidden=true;
-    const place=['第一教学馆','中心食堂','伯川 101','凌水西门','凌水广播站','星海湾','灯塔摄影展','潮声入眸'][Number(winter)-1];
+    const place=['第一教学馆','中心食堂','伯川 101','凌水西门','凌水广播站','星海湾','灯塔摄影展','镜头之外'][Number(winter)-1];
     $('.signal').innerHTML='<i></i> '+place+' <b>/</b> 考完见';
     $('#launch span').textContent=winter==='8'?'看沈弦':winter==='7'?'去摄影展':winter==='6'?'去星海湾':'进入冬季篇';
     if(winter==='7'||winter==='8')document.documentElement.classList.add('beacon');
     if(winter==='6')document.documentElement.classList.add('shore');
-    document.title='凌水 · 晚点名 | '+(winter==='8'?'潮声入眸':winter==='7'?'风从海上来':winter==='6'?'考完去看海':'考完见');
+    document.title='凌水 · 晚点名 | '+(winter==='8'?'镜头之外':winter==='7'?'风从海上来':winter==='6'?'考完去看海':'考完见');
     $('#desc').textContent=(winter==='8'?'自由镜头  /  ':winter==='7'?'摄影番外  /  ':winter==='6'?'海边番外  /  ':'考完见  /  ')+['再背一遍','趁热吃','靠窗的座位','西门见','十秒以后','考完去看海','风从海上来','人物近景'][Number(winter)-1]+(winter==='8'?'　·　Q / E 环绕，空格看步态':winter==='7'?'　·　中文字幕':'　·　普通话配音，中文字幕');
     return;
   }
@@ -135,7 +135,7 @@ window.LingshuiMaps={
   },
   started(selected){
     this.channel=selected;sessionStarted=true;
-    document.title='凌水 · 晚点名  |  '+(winterOn?(winter==='8'?'潮声入眸':winter==='7'?'风从海上来':winter==='6'?'考完去看海':'考完见'):locales[selected]);
+    document.title='凌水 · 晚点名  |  '+(winterOn?(winter==='8'?'镜头之外':winter==='7'?'风从海上来':winter==='6'?'考完去看海':'考完见'):locales[selected]);
     requestAnimationFrame(()=>requestAnimationFrame(()=>{gate.hidden=true;canvas.focus();refreshControls()}));
   },
   setState(state,playmode){

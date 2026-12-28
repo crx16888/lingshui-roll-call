@@ -24,7 +24,7 @@ def helpfile(osname):
 https://crx16888.github.io/lingshui-roll-call/
 https://github.com/crx16888/lingshui-roll-call/releases/tag/v{version}
 
-新功能    潮声入眸
+新功能    镜头之外
 标题页按 K 再按 8，可直接看沈弦。按 R 看回眸微笑，按 G 切换扫描长裙和风衣。长裙是拍照姿势，走动时会换回风衣。空格让她走动或停下，Tab 换人，V 看带口型的字幕台词（沈弦暂无独立录音），B 开关景深。此处不改剧情存档。
 按 Q / E 环绕，F 切焦距，Y 变表情，T 换姿势，B 切景深（中、高画质），J 保存，Esc 返回。
 

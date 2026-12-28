@@ -37,3 +37,7 @@ python3 pipeline/verify_shen_fit.py
 python3 pipeline/winter_friends.py
 python3 pipeline/scan_outfit.py 98a9dc4.glb game/art
 ```
+
+## 0.13.0 镜头之外
+
+本版在上述配准曲面上重塑沈弦的下颌、颧颊、鼻形、眼睑和唇缘，调整发根。面部材质为新生成的虚构人物图，表情及行走素材来自独立的表演者。扫描只作为几何基础，不能将角色外观或表演归于原模特。

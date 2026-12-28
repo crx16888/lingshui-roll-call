@@ -102,3 +102,6 @@ SOFTWARE.
 https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 重配准七帧，重建正面曲面、发际与头冠，按着装扫描量取肩腰、腕手与踝足，补建遮挡部分。皮肤色图由 ImageGen 重制，放下的长发、风衣和靴子为重新造型。既有表情和步行动作来自独立数据，沈弦台词按音节制作字幕口型。详见 BODY_SOURCES.md。
+
+0.13.0 镜头之外
+林夏、沈弦、许棠、赵原、小舟、玩家及售卖员为虚构人物。四张正面颜色贴图由内置 ImageGen 重新生成，按七组独立标记重建眼睑和唇缘，并在既有几何基础上调整眉弓、鼻尖、颧颊及下颌。沈弦保留前述扫描作为基础，角色外观由创作设定，表情与步行仍使用独立素材。详见 pipeline/faces.md 与 pipeline/portrait-prompt.md。

@@ -1,6 +1,10 @@
 # 《考完见》开发交接
 
-**0.12.0 · 潮声入眸**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip)
+**[七个人物的试镜照](https://crx16888.github.io/lingshui-roll-call/portraits/cast.html)**　·　[三位主角的新旧对照](https://crx16888.github.io/lingshui-roll-call/portraits/)
+
+林夏、沈弦、许棠与赵原、小舟、玩家和售卖员都换了新面孔。每个人有独立的眼型、唇形与脸部轮廓。这次也重做了角膜反光、嘴角和面颊联动。七个人物均为虚构，肤色和五官纹理由 ImageGen 生成。
+
+**0.13.0 · 镜头之外**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/GodotProject-0.13.0.zip)
 
 初版设计稿保留立项时的玩法设想、目标时长、取材链接和验收标准。本页记录实际做出的内容。原作的四章、末班车、最后一圈、战斗模式和校园漫游都在同一工程里。
 
@@ -20,7 +24,7 @@
 
 可在选章页直接玩六个日常短篇。「窗边那一页」改题卡，「趁脆分一半」带早餐，「棋留一手」下棋和画画，「两个人的街」重游街角，「闭上眼听」剪声音明信片，「明年秋天」沿一小段银杏路走回合照。五个主线场景共有 15 张随手记，靠近金色光点按 R 阅读，暂停页可重读。
 
-## 《潮声入眸》自由镜头
+## 《镜头之外》自由镜头
 
 标题页按 **K → 8**，海边特写里，沈弦看向镜头，闭唇浅笑，再慢慢收起笑意。等她停下来后按 **R**，可以对比更明显的露齿笑。也可[在网页打开](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。这里可以反复试镜，不写入任务进度、选片或邀请结果。要参加摄影展，请按 **Esc** 回到章节页，再按 **7**。
 

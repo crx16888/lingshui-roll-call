@@ -57,11 +57,9 @@ func setup(models,id:int,sitting=false):
  if parts.has("neck"):
   joint("neck","coat",Vector3.ZERO)
   parts.neck.material_override=physiognomy
- physiognomy.set_shader_parameter("iris_uv",{0:Vector4(452.,546.,820.,545.),5:Vector4(450.,507.,797.,503.),6:Vector4(486.,553.,832.,550.)}.get(id,Vector4.ZERO)/1254.)
- if id in [1,2,3,4]:
-  var eyes=[Vector4(712.35,224.56,826.67,224.33),Vector4(201.79,722.84,322.58,723.16),Vector4(721.85,730.57,839.23,730.81),Vector4(204.17,1242.1,320.15,1242.16)]
-  physiognomy.set_shader_parameter("iris_uv",eyes[id-1]/Vector4(1024.,1536.,1024.,1536.))
-  physiognomy.set_shader_parameter("sheet",1.)
+ var eyes=[Vector4(217,245,412,244),Vector4(119,111,207,111),Vector4(430,112,517,113),Vector4(121,426,209,426),Vector4(433,433,521,433),Vector4(223,249,412,249),Vector4(225,257,410,257)]
+ physiognomy.set_shader_parameter("iris_uv",eyes[id]/627.)
+ if id in [1,2,3,4]:physiognomy.set_shader_parameter("sheet",1.)
  physiognomy.set_shader_parameter("lin",1. if id==0 else 0.)
  physiognomy.set_shader_parameter("hero",1. if id==5 else 0.)
  hair=ShaderMaterial.new()

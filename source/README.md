@@ -1,6 +1,10 @@
 # 凌水 · 晚点名　开发者入口
 
-这是 0.12.0《潮声入眸》公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.12.0)。
+**[七个人物的试镜照](https://crx16888.github.io/lingshui-roll-call/portraits/cast.html)**　·　[三位主角的新旧对照](https://crx16888.github.io/lingshui-roll-call/portraits/)
+
+林夏、沈弦、许棠与赵原、小舟、玩家和售卖员都换了新面孔。每个人有独立的眼型、唇形与脸部轮廓。这次也重做了角膜反光、嘴角和面颊联动。七个人物均为虚构，肤色和五官纹理由 ImageGen 生成。
+
+这是 0.13.0《镜头之外》公开体验版的 Godot 4.8 工程。只想玩，可以去 [在线试玩](https://crx16888.github.io/lingshui-roll-call/) 或 [下载桌面包](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.13.0)。
 
 - [项目背景、设计决定和续做任务](CONTEXT.md)
 - [地图覆盖与场景来源](ASSETS.md) · [建模与烘焙流程](pipeline/BUILD.md) · [许可清单](licenses/署名与许可.txt)
@@ -12,7 +16,7 @@
 
 | 按键 | 网页入口 | 内容 |
 | --- | --- | --- |
-| K → 8 | [潮声入眸](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh) | 自由镜头从沈弦特写开始，不写任务进度 |
+| K → 8 | [镜头之外](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh) | 自由镜头从沈弦特写开始，不写任务进度 |
 | K → 7 | [风从海上来](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) | 摄影展任务、选片、邀请和合影 |
 | K → 6 | [考完去看海](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh) | 在星海湾听浪和拍照 |
 | K → 1–5 | [从第一教学馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh) | 五章冬季主线 |
@@ -27,7 +31,7 @@
 
 ## 最快启动
 
-使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
+使用独立的 [**Godot 工程压缩包**](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/GodotProject-0.13.0.zip) 时，完整解压后，在 Godot 4.8 标准版中导入 `game/project.godot`，等待资源导入，按 F5 运行。大地图已经还原。无需下载 Blender 模型、原始录音、额外字体或付费服务。
 
 从 GitHub 获取源码时，请使用 [完整 main 分支 ZIP](https://github.com/crx16888/lingshui-roll-call/archive/refs/heads/main.zip) 或下面的命令。首次打开编辑器前，运行随附脚本，从同一份仓库的 `docs/play/data/` 还原 21 个完整地图文件。该步骤使用 Python 3.9 及以上版本的标准库，仅在本机读取文件。项目与网页版共用同一份大型场景数据。
 

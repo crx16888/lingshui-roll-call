@@ -171,9 +171,15 @@ func advance(a,dt:float,speaking:bool,speed:float):
  var smooth=1.-exp(-dt*12.6)
  var fast=1.-exp(-dt*23.)
  var amount=(1.-moving*.79)*weight
- smile=lerpf(smile,clampf(target*amount,-.31,.945),smooth)
- cheeks=lerpf(cheeks,cheek*amount,1.-exp(-dt*9.45))
- side=lerpf(side,asym*amount,smooth)
+ # Preserve the captured timing. Soften the release under the eyes and
+ # give each sitter a favoured corner only during the onset of a smile.
+ var goal=clampf(target*amount,-.31,.945)
+ var onset=clampf(goal-smile,0.,.42)
+ var lead=-.55 if a.peer==0 else .78 if hero else -.34
+ smile=lerpf(smile,goal,smooth)
+ var cheek_rate=10.4 if cheek*amount>cheeks else 6.8
+ cheeks=lerpf(cheeks,cheek*amount,1.-exp(-dt*cheek_rate))
+ side=lerpf(side,(asym+lead*onset)*amount,smooth)
  brows=lerpf(brows,lift*amount,smooth)
  focus=lerpf(focus,tight+.11*moving,smooth)
  lip_shape=lip_shape.lerp(shape,fast)

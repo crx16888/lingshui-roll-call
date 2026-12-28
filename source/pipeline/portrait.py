@@ -1,22 +1,6 @@
-"""Measurements from the original diffuse references and head accessories."""
+"""Head accessories."""
 from sculpt import *
-from scipy.interpolate import PchipInterpolator as Spline
-# centre x and y of hairline, brows, eyes, nose wings, commissure, chin, jaw breadth
-LAND=[(264,94,200,239,329,378,457,.965),(773,84,193,226,318,369,452,1.02),(262,601,691,725,813,866,962,1.09),(781,607,701,733,826,881,969,1.),(264,1103,1200,1246,1336,1378,1469,1.07),(519,54,265,329,510,607,756,.966),(518,817,1028,1103,1271,1377,1530,.98)]
-WIDTH=[
- [140,139,136,132,118,98,67,22],
- [139,141,139,132,121,111,86,27],
- [144,146,145,139,128,119,93,24],
- [146,148,146,140,128,119,90,27],
- [139,142,141,139,131,112,75,21],
- [282,280,268,249,220,193,132,43],
- [278,277,275,252,229,187,117,42]]
-# Full-resolution portraits. The origin moves by a few pixels through the jaw,
-# rather than mirroring one half of the face onto the other.
-CLOSE={
- 0:([652,653,647,637,636,617,625],[1206,960,836,550,443,123,1],5.97),
- 5:([640,638,634,626,623,621,621],[1157,923,790,512,401,122,2],5.71),
- 6:([669,670,662,658,657,662,647],[1199,949,831,555,460,101,1],5.63)}
+
 def accessory(idx):
  f=idx in [0,4,5,6]
  g=Shape('trim')

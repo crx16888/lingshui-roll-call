@@ -1,8 +1,14 @@
-# 0.12.0 潮声入眸 · 人物制作
+# 0.13.0 镜头之外 · 人物制作
+
+## 七张脸的造型与表演
+
+[recast.py](recast.py) 用每人独立的面中线、头部截面与鼻颧曲面塑造脸型。眼睑和唇缘采用每条九点的实测轮廓。坐标按 627 逻辑像素标注，四张 1254 像素的颜色图分别对应三位主角和 2 × 2 配角图集。眼球、眼睑、睫毛、唇缘、口腔和牙齿仍然是三维网格。配角的头颈继续使用程序建模。
+
+从自然到微笑，嘴角先后启动，眼下肌肉随面颊抬起，表情结束时延迟回落。按 R 观察沈弦回眸，按 V 检查台词，按住 Q 或 E 检查侧面。 [七人同光位试镜](https://crx16888.github.io/lingshui-roll-call/portraits/cast.html) 展示自然、转头、微笑、灰模四种状态。灰模模式仅替换皮肤颜色，保留眼球与头发。
 
 ## 沈弦的头颈、发际线与身体
 
-沈弦的中性面部、头颈、发际线和身体尺寸来自同一位模特的七帧着装扫描。[Real Women modelling](https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958) 由 Vaishakh I Kuppast 使用 40 台 RGB-D 相机采集，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名改编。原文件信息与长裙重建见 [BODY_SOURCES.md](BODY_SOURCES.md)。
+沈弦的头颈、面部深度基底、发际线和体型基础来自同一位模特的七帧着装扫描。[Real Women modelling](https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958) 由 Vaishakh I Kuppast 使用 40 台 RGB-D 相机采集，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名改编。原文件信息与长裙重建见 [BODY_SOURCES.md](BODY_SOURCES.md)。
 
 | 部位 | 取样与制作 | 对应文件 |
 | --- | --- | --- |
@@ -13,7 +19,7 @@
 | 手部 | 第七帧提供前臂、腕和手背曲面，第二帧提供四指背侧轮廓。手心和部分指尖贴着长裙，需要补建掌心、拇指、指尖与甲面，再将两手镜像适配 | [shen_tailor.py](shen_tailor.py)、[verify_shen_fit.py](verify_shen_fit.py) |
 | 长裙 | 第七帧重建的衣物与身体合计 122,000 个三角面，仅在自由镜头中展示。站姿叠加呼吸和裙摆起伏。按空格恢复可行走的风衣 | [scan_outfit.py](scan_outfit.py)、[silk.gdshader](../game/winter/silk.gdshader) |
 
-沈弦的[面部纹理](../game/winter/shen.png)由 ImageGen 参考扫描的正面渲染与另一幅虚构角色参考图的光影重新绘制。眼球、眼睑、鼻孔、口腔和耳廓等细节在三维网格上制作。中性脸的几何、角色纹理与表情运动可以分别调整。详见[纹理说明](portrait-prompt.md)。
+沈弦的[面部纹理](../game/winter/shen.png)由 ImageGen 参考虚构角色的气质和光影重新绘制。眼球、眼睑、鼻孔、口腔和耳廓等细节在三维网格上制作。中性脸的几何、角色纹理与表情运动可以分别调整。详见[纹理说明](portrait-prompt.md)。
 
 ## 表情、口型与步态
 
@@ -71,4 +77,4 @@ Create one square neutral diffuse reference headshot for a very high-fidelity 3D
 
 ## 其他人物与说话测试
 
-`others.py` 为赵原、小舟、玩家和售卖员保留原图集，分别校准脸型、眼睑、口腔、耳廓、发帽与颈部。这四人没有使用上述全身或正脸扫描建模。三位女主可在标题页按 K 再按 8，按 V 测试台词。林夏播放现有录音，沈弦与许棠由文本驱动，未新增配音。
+`others.py` 为赵原、小舟、玩家和售卖员改用新图集，分别校准脸型、眼睑、口腔、耳廓、发帽与颈部。这四人没有使用上述全身或正脸扫描建模。三位女主可在标题页按 K 再按 8，按 V 测试台词。林夏播放现有录音，沈弦与许棠由文本驱动，未新增配音。
