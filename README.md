@@ -1,18 +1,22 @@
 # 凌水 · 晚点名　/　Lingshui Roll Call
 
-**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.12.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
+**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.13.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
 
 原作广播入口　[普通话](https://crx16888.github.io/lingshui-roll-call/play/?voice=zh)　 [东北话](https://crx16888.github.io/lingshui-roll-call/play/?voice=db)　 [四川话](https://crx16888.github.io/lingshui-roll-call/play/?voice=sc)　 [粤语](https://crx16888.github.io/lingshui-roll-call/play/?voice=yue)
 
 手机可用 [广播试听](https://crx16888.github.io/lingshui-roll-call/#radio) 和 [校园全景](https://crx16888.github.io/lingshui-roll-call/#campus)。建议用电脑键鼠游玩，网页首次载入需要下载引擎和基础资源，后续地图按需加载。
 
-## 0.12.0 《潮声入眸》
+## 0.13.0 《镜头之外》
+
+**[七个人物的试镜照](https://crx16888.github.io/lingshui-roll-call/portraits/cast.html)**　·　[三位主角的新旧对照](https://crx16888.github.io/lingshui-roll-call/portraits/)
+
+林夏、沈弦、许棠与赵原、小舟、玩家和售卖员都换了新面孔。每个人有独立的眼型、唇形与脸部轮廓。这次也重做了角膜反光、嘴角和面颊联动。七个人物均为虚构，肤色和五官纹理由 ImageGen 生成。
 
 **[看沈弦近景](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)**　·　**[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh)**　·　[55 秒实机演示](https://crx16888.github.io/lingshui-roll-call/media/winter.mp4)　·　[人物和场景开发记录](source/WINTER.md)
 
 ![沈弦与星海湾](docs/media/beacon-cover.webp)
 
-[两版同步看微笑和口型](https://crx16888.github.io/lingshui-roll-call/media/duet.mp4)　·　[24 秒人物实机近景](https://crx16888.github.io/lingshui-roll-call/media/cast.mp4?v=0.12.0)　·　[新旧版同机位对照](https://crx16888.github.io/lingshui-roll-call/portraits/)　·　[面部建模记录](source/pipeline/faces.md)　·　[步行动作来源](source/pipeline/WALK_SOURCES.md)
+[两版同步看微笑和口型](https://crx16888.github.io/lingshui-roll-call/media/duet.mp4)　·　[24 秒人物实机近景](https://crx16888.github.io/lingshui-roll-call/media/cast.mp4?v=0.13.0)　·　[新旧版同机位对照](https://crx16888.github.io/lingshui-roll-call/portraits/)　·　[面部建模记录](source/pipeline/faces.md)　·　[步行动作来源](source/pipeline/WALK_SOURCES.md)
 
 在标题页按 **K → 8**。沈弦先移开视线，回头时轻轻一笑。按 **R** 看她从微笑到露齿笑，再慢慢放松。按 **V** 看她说「你镜头歪了」。她的三段台词按音节制作了口型和停顿，暂无单独录音。
 
@@ -59,17 +63,17 @@
 
 还有六个独立日常短篇，包括秋日的银杏路。加上两篇海边番外共有 21 张可收集的随手记。冬季篇的室内布局、店面和街道有艺术加工，未做实地测量。原作故事、漫游和四个广播频道均保留。
 
-## 下载 0.12.0 公开体验版
+## 下载 0.13.0 公开体验版
 
 **每个桌面版 ZIP 都含冬季篇、原作四章、四个原作广播频道和其他模式。只需按电脑系统选一份，完整解压后启动。** 无需账号、联网或安装 Godot。
 
 | 系统 | 直接下载 | 解压后打开 |
 | --- | --- | --- |
-| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-Windows-x64.zip) | `Lingshui.exe` |
-| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-macOS-Universal.zip) | `凌水·晚点名.app` |
-| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-Linux-x64.zip) | `Lingshui.x86_64` |
+| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/Lingshui-0.13.0-Windows-x64.zip) | `Lingshui.exe` |
+| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/Lingshui-0.13.0-macOS-Universal.zip) | `凌水·晚点名.app` |
+| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/Lingshui-0.13.0-Linux-x64.zip) | `Lingshui.x86_64` |
 
-下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/SHA256SUMS.txt)。
+下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/SHA256SUMS.txt)。
 
 ## 原作广播
 
@@ -108,7 +112,7 @@
 
 ## 接手开发
 
-**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
+**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.13.0/GodotProject-0.13.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
 
 解压后使用 Godot 4.8 导入 `game/project.godot`，等资源导入后按 **F5**。这个独立压缩包包含完整地图。GitHub 自动生成的 Source code 对应发布当时的早期快照，请使用这里的工程包或 main 分支。
 

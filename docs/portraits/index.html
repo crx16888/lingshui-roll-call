@@ -1,14 +1,14 @@
 <!doctype html>
 <html lang="zh-CN">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>潮声入眸 · 同机位对照 | 凌水 · 晚点名</title>
+<title>镜头之外 · 同机位对照 | 凌水 · 晚点名</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#141719;color:#f6f1e7;font:15px/1.55 -apple-system,"PingFang SC",sans-serif}
 main{margin:0 auto;max-width:1160px;padding:24px clamp(16px,3vw,48px)}
 header,nav,footer,.tray{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap}
 header{color:#dbb591;font-size:13px;letter-spacing:.16em;border-bottom:1px solid #444342;padding:0 0 17px}
 a{color:inherit;text-decoration:none;letter-spacing:0}a:hover{text-decoration:underline;text-underline-offset:4px}
-.links{display:flex;gap:22px;color:#ded9cf}
+.links{display:flex;flex-wrap:wrap;gap:8px 18px;color:#ded9cf}
 h1{font:500 clamp(24px,3.2vw,41px)/1.18 "Songti SC","STSong",serif;margin:0;letter-spacing:.06em}
 nav{margin:23px 0 18px}button{border:0;color:#b9b9bb;background:transparent;padding:8px 15px;cursor:pointer;font:inherit;border-radius:5px}
 button:hover{background:#323537;color:white}button[aria-pressed=true]{background:#e7c29d;color:#181b1f;font-weight:600}
@@ -27,17 +27,17 @@ footer{border-top:1px solid #444342;padding-top:14px;font-size:13px;color:#bbb8b
 @media(max-width:745px){main{padding:16px 12px}.stage{gap:4px}img{height:62vw;max-height:504px}figcaption{padding:35px 9px 9px;font-size:11px}header,.links{font-size:12px;gap:12px}nav{margin:15px 0}#angles{gap:0}#angles button{font-size:13px;padding:8px}button{padding:6px 11px}.tray{gap:10px}.single img{height:58vw}footer{gap:7px}}
 </style>
 <main>
-<header><span>凌水 · 晚点名　/　潮声入眸</span><div class="links"><a href="../media/duet.mp4">两版同步播放 ↗</a><a href="../media/cast.mp4?v=0.12.0">看 24 秒实机片段 ↗</a><a href="https://crx16888.github.io/lingshui-roll-call/play/?winter=8&amp;voice=zh">进入游戏 ↗</a></div></header>
+<header><span>凌水 · 晚点名　/　镜头之外</span><div class="links"><a href="cast.html">七人试镜 ↗</a><a href="../media/duet.mp4">两版同步播放 ↗</a><a href="../media/cast.mp4?v=0.13.0">看 24 秒实机片段 ↗</a><a href="https://crx16888.github.io/lingshui-roll-call/play/?winter=8&amp;voice=zh">进入游戏 ↗</a></div></header>
 <nav><h1>人物近景对照</h1><div id="people" role="group" aria-label="切换角色"></div></nav>
 <div class="stage" id="stage" aria-live="polite">
-<figure><img id="past" alt=""><figcaption>0.11.0<b>眼底微光</b></figcaption></figure>
-<figure><img id="current" alt=""><figcaption>0.12.0<b>潮声入眸</b></figcaption></figure>
+<figure><img id="past" alt=""><figcaption>0.12.0<b>潮声入眸</b></figcaption></figure>
+<figure><img id="current" alt=""><figcaption>0.13.0<b>镜头之外</b></figcaption></figure>
 </div>
 <div class="tray"><div id="angles" role="group" aria-label="镜头或动作"></div><button id="view">看单张原画幅</button></div>
 <footer><span>同一机位与焦距，取自两版游戏。人物会随呼吸、视线和姿势轻微移动。</span><p id="hint">← → 切换镜头　↑ ↓ 切换角色</p></footer>
 </main>
 <script>
-const gallery={"shen0": ["11-shen0.webp", "12-shen0.webp"], "shen45": ["11-shen45.webp", "12-shen45.webp"], "shenrev": ["11-shenrev.webp", "12-shenrev.webp"], "shenlid": ["11-shenlid.webp", "12-shenlid.webp"], "shenjaw": ["11-shenjaw.webp", "12-shenjaw.webp"], "shenhalf": ["11-shenhalf.webp", "12-shenhalf.webp"], "lin0": ["11-lin0.webp", "12-lin0.webp"], "lin45": ["11-lin45.webp", "12-lin45.webp"], "linrev": ["11-linrev.webp", "12-linrev.webp"], "linlid": ["11-linlid.webp", "12-linlid.webp"], "linjaw": ["11-linjaw.webp", "12-linjaw.webp"], "linhalf": ["11-linhalf.webp", "12-linhalf.webp"], "tang0": ["11-tang0.webp", "12-tang0.webp"], "tang45": ["11-tang45.webp", "12-tang45.webp"], "tangrev": ["11-tangrev.webp", "12-tangrev.webp"], "tanglid": ["11-tanglid.webp", "12-tanglid.webp"], "tangjaw": ["11-tangjaw.webp", "12-tangjaw.webp"], "tanghalf": ["11-tanghalf.webp", "12-tanghalf.webp"]};
+const gallery={"shen0": ["12-shen0.webp", "13-shen0.webp"], "shen45": ["12-shen45.webp", "13-shen45.webp"], "shenrev": ["12-shenrev.webp", "13-shenrev.webp"], "shenlid": ["12-shenlid.webp", "13-shenlid.webp"], "shenjaw": ["12-shenjaw.webp", "13-shenjaw.webp"], "shenhalf": ["12-shenhalf.webp", "13-shenhalf.webp"], "lin0": ["12-lin0.webp", "13-lin0.webp"], "lin45": ["12-lin45.webp", "13-lin45.webp"], "linrev": ["12-linrev.webp", "13-linrev.webp"], "linlid": ["12-linlid.webp", "13-linlid.webp"], "linjaw": ["12-linjaw.webp", "13-linjaw.webp"], "linhalf": ["12-linhalf.webp", "13-linhalf.webp"], "tang0": ["12-tang0.webp", "13-tang0.webp"], "tang45": ["12-tang45.webp", "13-tang45.webp"], "tangrev": ["12-tangrev.webp", "13-tangrev.webp"], "tanglid": ["12-tanglid.webp", "13-tanglid.webp"], "tangjaw": ["12-tangjaw.webp", "13-tangjaw.webp"], "tanghalf": ["12-tanghalf.webp", "13-tanghalf.webp"]};
 const cast=[["shen","沈弦"],["lin","林夏"],["tang","许棠"]], poses=[["0","正面",50],["rev","回眸",61],["45","斜侧",34],["lid","闭眼",50],["jaw","开口",44],["half","半身",50]];
 let role=0,pose=0,full=false,serial=0
 const el=s=>document.getElementById(s),stage=el("stage");

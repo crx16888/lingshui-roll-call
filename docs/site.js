@@ -72,7 +72,7 @@ scrub.addEventListener('input',()=>{
  else{listen.currentTime=next;progress()}
 });
 tuning();
-const release='?v=0.12.0';
+const release='?v=0.13.0';
 const castCaptions=`WEBVTT
 
 00:00:00.000 --> 00:00:04.000
@@ -94,7 +94,7 @@ const castCaptions=`WEBVTT
 const films={
  campus:['原作实机演示','media/campus.mp4','media/burst.webp','captions.vtt'],
  winter:['冬季篇与海边番外实机演示','media/winter.mp4'+release,'media/winter-7.webp'+release,'winter.vtt'+release],
- cast:['潮声入眸 · 沈弦实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
+ cast:['镜头之外 · 沈弦实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
 };
 const clipChapters=$('#clip-chapters');
 const clipButtons=many('button',clipChapters);
