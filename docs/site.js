@@ -72,28 +72,29 @@ scrub.addEventListener('input',()=>{
  else{listen.currentTime=next;progress()}
 });
 tuning();
-const release='?v=0.11.0';
+const release='?v=0.12.0';
 const castCaptions=`WEBVTT
 
 00:00:00.000 --> 00:00:04.000
-沈弦的目光从一旁转回镜头
+沈弦微微转头，目光回到镜头前
 
 00:00:04.000 --> 00:00:09.000
-她的嘴角轻轻扬起，眼睛也跟着弯了起来
+她的嘴角扬起，眼角弯起来，露齿一笑
 
 00:00:09.000 --> 00:00:15.000
-侧脸特写，沈弦说话时双唇开合
+侧脸特写，沈弦做出说话的口型
+“你镜头歪了。看桥面，别跟着浪走。”
 
-00:00:15.000 --> 00:00:19.500
+00:00:15.000 --> 00:00:18.750
 沈弦换上长裙，镜头带到全身
 
-00:00:19.500 --> 00:00:24.000
-镜头拉近，回到沈弦的面部特写
+00:00:18.750 --> 00:00:24.000
+沈弦换回风衣长靴，向镜头走来，停下脚步
 `;
 const films={
  campus:['原作实机演示','media/campus.mp4','media/burst.webp','captions.vtt'],
  winter:['冬季篇与海边番外实机演示','media/winter.mp4'+release,'media/winter-7.webp'+release,'winter.vtt'+release],
- cast:['眼底微光 · 沈弦实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
+ cast:['潮声入眸 · 沈弦实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
 };
 const clipChapters=$('#clip-chapters');
 const clipButtons=many('button',clipChapters);
@@ -208,6 +209,11 @@ lightbox.addEventListener('keydown',event=>{
   previewPartner((selectedPhoto+(event.key==='ArrowRight'?1:-1)+photoCount)%photoCount);
  }
 });
+const portraitControls={
+ lin:['回眸','听原声','林夏的台词有配音和中文字幕。'],
+ shen:['露齿笑','试台词','沈弦按字幕逐字做口型，没有单独录音。'],
+ tang:['回眸','试台词','许棠按字幕逐字做口型，没有单独录音。']
+};
 function previewPartner(next){
  partnerTabs.forEach((tab,i)=>{
   const chosen=i===next;
@@ -218,6 +224,10 @@ function previewPartner(next){
  selectedPhoto=next;
  const face=partnerTabs[next].dataset.face;
  $('#partners').dataset.portrait=face;
+ const [replay,line,note]=portraitControls[face];
+ $('#replay-hint').textContent=replay;
+ $('#line-hint').textContent=line;
+ $('#line-note').textContent=note;
  for(const picture of many('.print img'))picture.setAttribute('aria-hidden',String(picture.dataset.face!==face));
  $('#print-index').textContent='0'+(next+1)+' / 03';
  $('#enlarge').setAttribute('aria-label','放大'+partnerTabs[next].getAttribute('aria-label')+'的照片');

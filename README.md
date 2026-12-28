@@ -1,24 +1,29 @@
 # 凌水 · 晚点名　/　Lingshui Roll Call
 
-**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.11.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
+**[在线游玩和实机演示](https://crx16888.github.io/lingshui-roll-call/)**　 · 　[桌面版下载](https://github.com/crx16888/lingshui-roll-call/releases/tag/v0.12.0)　 · 　[开发者入口](source/README.md)　 · 　[项目上下文](source/CONTEXT.md)
 
 原作广播入口　[普通话](https://crx16888.github.io/lingshui-roll-call/play/?voice=zh)　 [东北话](https://crx16888.github.io/lingshui-roll-call/play/?voice=db)　 [四川话](https://crx16888.github.io/lingshui-roll-call/play/?voice=sc)　 [粤语](https://crx16888.github.io/lingshui-roll-call/play/?voice=yue)
 
 手机可用 [广播试听](https://crx16888.github.io/lingshui-roll-call/#radio) 和 [校园全景](https://crx16888.github.io/lingshui-roll-call/#campus)。建议用电脑键鼠游玩，网页首次载入需要下载引擎和基础资源，后续地图按需加载。
 
-## 0.11.0 《眼底微光》
+## 0.12.0 《潮声入眸》
 
 **[看沈弦近景](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)**　·　**[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh)**　·　[55 秒实机演示](https://crx16888.github.io/lingshui-roll-call/media/winter.mp4)　·　[人物和场景开发记录](source/WINTER.md)
 
 ![沈弦与星海湾](docs/media/beacon-cover.webp)
 
-[24 秒人物实机近景](https://crx16888.github.io/lingshui-roll-call/media/cast.mp4?v=0.11.0)　·　[新旧版同机位对照](https://crx16888.github.io/lingshui-roll-call/portraits/)　·　[面部建模记录](source/pipeline/faces.md)　·　[步行动作来源](source/pipeline/WALK_SOURCES.md)
+[两版同步看微笑和口型](https://crx16888.github.io/lingshui-roll-call/media/duet.mp4)　·　[24 秒人物实机近景](https://crx16888.github.io/lingshui-roll-call/media/cast.mp4?v=0.12.0)　·　[新旧版同机位对照](https://crx16888.github.io/lingshui-roll-call/portraits/)　·　[面部建模记录](source/pipeline/faces.md)　·　[步行动作来源](source/pipeline/WALK_SOURCES.md)
 
-标题页按 **K → 8**，从沈弦的海边特写开始。按 **R** 看她转回视线，眨眼，笑起来。按 **G** 换上长裙，连按两次 **F** 从全身切到特写。长裙保留扫描时的站姿，有轻微的呼吸和裙摆起伏。按 **空格** 换回风衣走一段，再按一次停下。
+在标题页按 **K → 8**。沈弦先移开视线，回头时轻轻一笑。按 **R** 看她从微笑到露齿笑，再慢慢放松。按 **V** 看她说「你镜头歪了」。她的三段台词按音节制作了口型和停顿，暂无单独录音。
 
-**Q / E** 环绕，**Y** 换表情，**V** 试台词，**Tab** 换人，**B** 开关景深，**J** 存 PNG。林夏有原录音，沈弦、许棠跟随字幕开口。按 **Esc** 返回章节，自由镜头不会改动剧情进度。
+| 想看哪里 | 操作 |
+| --- | --- |
+| 侧脸、鬓发和颈部 | **Q / E** 绕到侧面，**C** 回正，**B** 开关景深 |
+| 风衣长靴、起步和停步 | **空格** 走动，再按一次停下。**F** 切换远近 |
+| 扫描长裙 | **G** 切换造型。长裙保留原始站姿，按空格时换回风衣 |
+| 其他表情与同伴 | **Y** 切换表情，**Tab** 换人，**J** 存 PNG。**Esc** 返回章节，保留剧情进度 |
 
-沈弦的头颈轮廓和长裙取自同一帧[全身扫描](source/pipeline/BODY_SOURCES.md)。三位女主的五官融合了[局部人脸扫描](source/pipeline/faces.md)。[真人面捕](source/pipeline/FACE_SOURCES.md)提供眼神和表情时序，[笑容扫描](source/pipeline/SMILE_SOURCES.md)提供嘴角与脸颊的立体变化。素材来自不同表演者，未按中文台词逐句录制面捕。
+沈弦两套造型的扫描数据都来自[同一位模特](source/pipeline/BODY_SOURCES.md)。七帧配准用于面部、发际和头冠，身形按肩线、腰胯、前臂、手背与踝足拟合。原素材为盘发长裙，衣服遮住的部位按比例补建，长直发和风衣长靴另做。五官色图由 ImageGen 重制。[面捕](source/pipeline/FACE_SOURCES.md)、[笑容形变](source/pipeline/SMILE_SOURCES.md)和[步行](source/pipeline/WALK_SOURCES.md)使用独立表演数据。林夏和许棠沿用原有[局部扫描](source/pipeline/faces.md)。
 
 | 林夏 · 偏爱冬天的人 | 沈弦 · 看桥的人 | 许棠 · 镜头后的人 |
 | --- | --- | --- |
@@ -54,17 +59,17 @@
 
 还有六个独立日常短篇，包括秋日的银杏路。加上两篇海边番外共有 21 张可收集的随手记。冬季篇的室内布局、店面和街道有艺术加工，未做实地测量。原作故事、漫游和四个广播频道均保留。
 
-## 下载 0.11.0 公开体验版
+## 下载 0.12.0 公开体验版
 
 **每个桌面版 ZIP 都含冬季篇、原作四章、四个原作广播频道和其他模式。只需按电脑系统选一份，完整解压后启动。** 无需账号、联网或安装 Godot。
 
 | 系统 | 直接下载 | 解压后打开 |
 | --- | --- | --- |
-| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/Lingshui-0.11.0-Windows-x64.zip) | `Lingshui.exe` |
-| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/Lingshui-0.11.0-macOS-Universal.zip) | `凌水·晚点名.app` |
-| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/Lingshui-0.11.0-Linux-x64.zip) | `Lingshui.x86_64` |
+| Windows 10 / 11，x64 | [Windows 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-Windows-x64.zip) | `Lingshui.exe` |
+| macOS 13+，Apple 芯片及 Intel | [Mac 通用版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-macOS-Universal.zip) | `凌水·晚点名.app` |
+| Linux x86_64 图形桌面 | [Linux 版](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/Lingshui-0.12.0-Linux-x64.zip) | `Lingshui.x86_64` |
 
-下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/SHA256SUMS.txt)。
+下载列表中的 **Source code** 是 GitHub 自动生成的仓库快照。直接玩游戏请选择文件名以 **Lingshui-** 开头的 ZIP。Windows 和 Linux 需要把同目录的 `.pck` 文件一起保留。[核对 SHA-256](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/SHA256SUMS.txt)。
 
 ## 原作广播
 
@@ -95,7 +100,7 @@
 ## 体验版说明
 
 - macOS 应用为本地临时签名，未获 Apple 公证。Windows 程序未用商业证书签名，系统可能提示无法确认发布者。
-- 在 Apple M4 上做了原生测试。Intel 架构经 Rosetta 测试，Windows 经 Wine 测试，Linux 经 QEMU 无窗口测试。四种环境均通过冬季篇 184 项与原作 82 项基础自检。实际电脑的显卡和驱动可能影响表现。
+- 在 Apple M4 上做了原生测试。Intel 架构经 Rosetta 测试，Windows 经 Wine 测试，Linux 经 QEMU 无窗口测试。四种环境均通过冬季篇 206 项与原作 82 项基础自检。实际电脑的显卡和驱动可能影响表现。
 - 含感染体、射击与光闪。可在「设置」弱化强光及镜头晃动。
 - 以大连理工大学凌水校区为背景的独立虚构游戏，场景有简化和改编。与学校及原作者无隶属或背书关系。场景改编自 [DUT-Modeling](https://github.com/ruihong1109-ctrl/DUT-Modeling) © 2026 DUT-Modeling contributors，相关模型采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。地图数据 © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，地形来自 [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/)。[完整署名和许可](https://github.com/crx16888/lingshui-roll-call/tree/main/credits)。
 
@@ -103,7 +108,7 @@
 
 ## 接手开发
 
-**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/GodotProject-0.11.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
+**[下载完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.12.0/GodotProject-0.12.0.zip)**　 · 　[最初的 8 页游戏企划](design/Original-brief.pdf)　 · 　[设计与开发交接](source/CONTEXT.md)
 
 解压后使用 Godot 4.8 导入 `game/project.godot`，等资源导入后按 **F5**。这个独立压缩包包含完整地图。GitHub 自动生成的 Source code 对应发布当时的早期快照，请使用这里的工程包或 main 分支。
 

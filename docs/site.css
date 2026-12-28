@@ -492,6 +492,10 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
 }
 .print-line{display:flex;align-items:center;gap:18px;margin-top:15px;font-size:13px;color:#bcc9cb;letter-spacing:.08em}
 .print-line i{flex:1;height:4px;background:repeating-linear-gradient(to right,#95a5b069 0 1px,transparent 1px 8px)}
+.print-line a,.print-line #print-index{white-space:nowrap}
+.print-line .compare{color:var(--tone);padding-block:12px;letter-spacing:.025em}
+.print-line .compare:hover{color:#fff}
+.print-line time{font:500 1em var(--mono)}
 #print-index{font:500 14px var(--mono);color:var(--tone);letter-spacing:.08em}
 .cast-copy{grid-area:copy;align-self:start}
 .cast-copy h3{display:flex;margin:0 0 12px;align-items:center;font-size:clamp(25px,2.2vw,40px);letter-spacing:.11em;font-weight:650}
@@ -509,6 +513,8 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
  color:#c4d1d3;font-size:clamp(12px,1.02vw,16px);white-space:nowrap;
  margin-top:16px;padding-top:17px;border-top:1px solid var(--edge)
 }
+.pose-keys b{font-weight:inherit}
+.cast-copy .reading-note{min-height:0;margin-top:14px;color:#abbfc5;font-size:clamp(12px,.93vw,16px);line-height:1.65;letter-spacing:0}
 .pose-keys kbd{font-size:.98em;color:var(--tone);text-align:center;min-width:1.9em;line-height:1.45}
 [data-portrait=shen] .stance-key,.partners:not([data-portrait=shen]) .dress-key{display:none}
 .shoot-link{
@@ -555,12 +561,15 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
  .shoot-link{justify-content:space-between;gap:2px 9px}
 }
 @media(max-width:365px){
+ .print-line{gap:6px;letter-spacing:0}
+ .print-line .textlink svg{width:16px;margin-right:5px}
+ .print-line #print-index{font-size:11px;letter-spacing:0}
  .shoot-link a{font-size:15px}
  .shoot-link span{font-size:11px}
 }
 
-.blurb a{color:#ffe0c9;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#ffad765e}
-.blurb a:hover{color:#ffb184;text-decoration-color:currentColor}
+.winter .section-head a,.blurb a{color:#ffe0c9;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.25em;text-decoration-color:#ffad765e}
+.winter .section-head a:hover,.blurb a:hover{color:#ffb184;text-decoration-color:currentColor}
 #enlarge{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:flex-end;cursor:zoom-in;z-index:3;width:100%;height:100%;color:#fff}
 #enlarge:focus-visible{outline-offset:-3px}
 #enlarge svg{background:#041015aa;box-sizing:content-box;padding:9px;margin:clamp(18px,2vw,33px);height:19px;width:19px;stroke-width:1.7;transition:background .22s}
