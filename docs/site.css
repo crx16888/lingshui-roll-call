@@ -51,8 +51,9 @@ kbd{font:500 .88em var(--mono);border:1px solid #fff4;border-radius:3px;padding:
 .title{margin:clamp(27px,3vw,54px) 0 0 -1.1%;width:clamp(350px,45vw,770px)}
 .title img{width:100%;height:auto;opacity:.97}
 .subtitle{font-size:clamp(12px,1.04vw,19px);font-weight:670;letter-spacing:.37em;color:var(--orange);margin-top:clamp(12px,2.2vh,25px);line-height:1.4}
-.lede{margin:clamp(29px,4.3vh,60px) 0 12px -.47em;letter-spacing:.06em;font-weight:590;font-size:clamp(22px,2.12vw,39px);line-height:1.5}
+.lede{margin:clamp(29px,4.3vh,60px) 0 12px;letter-spacing:.06em;font-weight:590;font-size:clamp(22px,2.12vw,39px);line-height:1.5}
 .blurb{color:#cad2d2;font-weight:440;font-size:clamp(15px,1.12vw,20px);line-height:1.85;letter-spacing:.016em;text-shadow:0 1px 10px #000}
+.blurb kbd{background:#0b131b91;line-height:1.25;color:#ffe0c9;border-color:#ffe0c96b}
 .action{gap:14px;margin-top:clamp(30px,4.8vh,56px)}
 .ts-button,.alternate{justify-content:center;height:clamp(56px,4.2vw,70px);padding:0 clamp(26px,2.9vw,57px);font-size:clamp(16px,1.26vw,22px);font-weight:700;gap:13px;border-radius:2px;color:var(--black);background:var(--orange);letter-spacing:.026em;white-space:nowrap;width:fit-content;text-decoration:none}
 .ts-button svg,.alternate svg{width:23px;height:23px;stroke-width:1.85}
@@ -205,6 +206,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:25px;position:absolute;right:8px;top:50%;transform:translateY(-50%);font-weight:400;color:var(--orange)}
 details[open] summary:after{content:"−"}
 details p{max-width:53em;padding:0 20px 24px 0}
+details p a{color:#f3d7be;text-decoration:underline;text-underline-offset:4px}
 footer{color:#9babb0;font-size:13px;padding-bottom:50px}
 footer p{margin-top:8px}
 footer p a{text-decoration:underline;text-underline-offset:3px}
@@ -216,6 +218,13 @@ body:has(dialog[open]){overflow:hidden}
 dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:42px;height:42px;background:#050d12bc;z-index:2}
 #watch{width:92vw;background:#000}
 #watch video{width:100%;aspect-ratio:16/9;max-height:90dvh;display:block}
+#watch:has(#clip-chapters:not([hidden])) video{max-height:calc(90dvh - 64px)}
+#clip-chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#0b171e}
+#clip-chapters button{display:flex;align-items:center;justify-content:center;gap:12px;border-top:2px solid #35434a;color:#cad4d7;font-size:15px;height:62px}
+#clip-chapters time{font:14px var(--mono);color:var(--muted)}
+#clip-chapters button[aria-current=true]{background:#15242d;color:white;border-color:var(--orange)}
+#clip-chapters button:hover,#clip-chapters button[aria-current=true] time{color:#ffa977}
+#clip-chapters button:focus-visible{outline-offset:-4px}
 #sharebox{padding:38px min(7vw,42px) 20px;width:424px;text-align:center}
 #sharebox h2{font-size:26px;line-height:1.4}
 #sharebox img{height:177px;width:177px;display:block;margin:25px auto 14px}
@@ -273,8 +282,10 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
  .eyebrow{font-size:12px;gap:11px;color:#ffefe3}
  .title{width:min(94%,410px);margin:20px 0 0 -4px}
  .subtitle{margin-top:12px;font-size:10px;letter-spacing:.29em}
- .lede{font-size:clamp(18px,5.4vw,25px);margin:24px 0 9px -.47em;letter-spacing:.035em}
- .blurb{font-size:14px;max-width:26em;letter-spacing:0;line-height:1.8}.blurb br{display:none}
+ .lede{font-size:clamp(18px,5.4vw,25px);margin:24px 0 9px;letter-spacing:.035em}
+ .blurb{font-size:clamp(12px,3.7vw,14px);max-width:26em;letter-spacing:0;line-height:1.8}
+ #clip-chapters button{font-size:13px;flex-direction:column;gap:5px}
+ #clip-chapters time{font-size:12px}
  .action{margin-top:23px;gap:10px}
  .action>*{flex:1;font-size:clamp(14px,3.75vw,18px);padding-inline:9px;height:53px;gap:9px}
  .action svg{width:20px;height:20px}
@@ -356,6 +367,8 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
 .winter .section-head{margin-bottom:clamp(32px,3vw,50px)}
 .winter .kicker{color:#ff9b66}
 .winter h2{font-size:clamp(2.65rem,4.8vw,5.6rem);letter-spacing:0}
+.winter .clip{flex-shrink:0;align-self:center}
+@media(max-width:1060px){.winter .clip{align-self:flex-start}}
 .reel{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,1vw,16px)}
 .reel button{text-align:left;display:flex;align-items:center;gap:clamp(8px,.9vw,19px);border-top:2px solid #80909675;padding:19px 0 25px;color:#bfcccf;font-size:clamp(17px,1.33vw,24px);font-weight:630;letter-spacing:.07em}
 .reel span{font:500 .88em var(--mono);color:var(--dim)}
@@ -491,6 +504,13 @@ dialog [data-close]{position:absolute;top:12px;right:12px;display:grid;place-ite
  min-height:5.65em;font-size:clamp(15px,1.12vw,20px);color:#c9d0d2;
  line-height:1.87;letter-spacing:.012em;text-wrap:pretty
 }
+.pose-keys{
+ display:grid;grid-template-columns:1fr 1.16fr .86fr;gap:11px 4px;
+ color:#c4d1d3;font-size:clamp(12px,1.02vw,16px);white-space:nowrap;
+ margin-top:16px;padding-top:17px;border-top:1px solid var(--edge)
+}
+.pose-keys kbd{font-size:.98em;color:var(--tone);text-align:center;min-width:1.9em;line-height:1.45}
+[data-portrait=shen] .stance-key,.partners:not([data-portrait=shen]) .dress-key{display:none}
 .shoot-link{
  display:flex;align-items:center;flex-wrap:wrap;gap:4px 24px;
  margin-top:clamp(13px,1.55vw,26px)

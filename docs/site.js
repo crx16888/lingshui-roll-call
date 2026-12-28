@@ -72,37 +72,52 @@ scrub.addEventListener('input',()=>{
  else{listen.currentTime=next;progress()}
 });
 tuning();
-const release='?v=0.10.0';
+const release='?v=0.11.0';
 const castCaptions=`WEBVTT
 
 00:00:00.000 --> 00:00:04.000
-【音乐】沈弦望向镜头，微微一笑
+沈弦的目光从一旁转回镜头
 
-00:00:04.000 --> 00:00:07.500
-林夏沿海边栈道走来
+00:00:04.000 --> 00:00:09.000
+她的嘴角轻轻扬起，眼睛也跟着弯了起来
 
-00:00:07.500 --> 00:00:12.300
-林夏　还剩一张。就咱们俩，拍吗？
+00:00:09.000 --> 00:00:15.000
+侧脸特写，沈弦说话时双唇开合
 
-00:00:12.300 --> 00:00:15.300
-沈弦穿着金扣黑风衣和亮皮长靴走来
+00:00:15.000 --> 00:00:19.500
+沈弦换上长裙，镜头带到全身
 
-00:00:15.300 --> 00:00:19.600
-许棠笑了起来
-
-00:00:19.600 --> 00:00:24.000
-【快门声】沈弦、林夏和许棠的合影
+00:00:19.500 --> 00:00:24.000
+镜头拉近，回到沈弦的面部特写
 `;
 const films={
  campus:['原作实机演示','media/campus.mp4','media/burst.webp','captions.vtt'],
  winter:['冬季篇与海边番外实机演示','media/winter.mp4'+release,'media/winter-7.webp'+release,'winter.vtt'+release],
- cast:['海风来信 · 人物实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
+ cast:['眼底微光 · 沈弦实机短片','media/cast.mp4'+release,'media/cast-shen.webp'+release,'data:text/vtt;charset=utf-8,'+encodeURIComponent(castCaptions)]
 };
+const clipChapters=$('#clip-chapters');
+const clipButtons=many('button',clipChapters);
+function markChapter(){
+ if(clipChapters.hidden)return;
+ const t=movie.currentTime;
+ clipButtons.forEach((button,i)=>{
+  const inRange=t>=Number(button.dataset.start)&&(!clipButtons[i+1]||t<Number(clipButtons[i+1].dataset.start));
+  button.setAttribute('aria-current',String(inRange));
+ });
+}
+for(const button of clipButtons)button.onclick=async()=>{
+ movie.currentTime=Number(button.dataset.start);
+ markChapter();
+ try{await movie.play()}catch{}
+};
+movie.addEventListener('timeupdate',markChapter);
+movie.addEventListener('seeked',markChapter);
 for(const b of many('[data-film]'))b.onclick=async event=>{
  if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
  event.preventDefault();
  const [title,src,poster,captions]=films[b.dataset.film||'campus'];
  const source=movie.querySelector('source');
+ clipChapters.hidden=b.dataset.film!=='cast';
  listen.pause();
  if(source.getAttribute('src')!==src){
   watch.setAttribute('aria-label',title);
@@ -111,6 +126,7 @@ for(const b of many('[data-film]'))b.onclick=async event=>{
   movie.querySelector('track').src=captions;
   movie.load();
  }
+ markChapter();
  watch.showModal();try{await movie.play()}catch{}
 };
 watch.addEventListener('close',()=>{movie.pause()});
