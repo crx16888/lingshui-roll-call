@@ -1,18 +1,19 @@
 # 凌水 · 晚点名　项目交接
 
-[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.10.0/GodotProject-0.10.0.zip)　·　[0.10.0 测试和已知限制](TESTING.md)
+[八页立项稿 · PDF](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Original-brief.pdf)　·　[完整 Godot 工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/GodotProject-0.11.0.zip)　·　[0.11.0 测试和已知限制](TESTING.md)
 
 立项稿保留了最初的首关脚本、声音设计、场景标准、原型测试目标和工作量预估。参考图取自上游模型，时间和指标是当时的计划。当前实际功能、覆盖范围和测试结果以本文及版本记录为准。
 
 ## 目前的版本
 
-0.10.0《海风来信》新增海边自由镜头。冬季扩展篇已完成五章、六个日常短篇、海边番外《考完去看海》和《风从海上来》，共有二十一张随手记。开发细节、地图边界、配音覆盖、选项与兼容性见 [《考完见》开发交接](WINTER.md)。[冬季初版企划](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf) 中的时长和验收样本数是目标。以下保留原作设计与取舍。
+0.11.0《眼底微光》为海边自由镜头加入回眸微笑和沈弦的长裙造型。冬季扩展篇已完成五章、六个日常短篇、海边番外《考完去看海》和《风从海上来》，共有二十一张随手记。开发细节、地图边界、配音覆盖、选项与兼容性见 [《考完见》开发交接](WINTER.md)。[冬季初版企划](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf) 中的时长和验收样本数是目标。以下保留原作设计与取舍。
 
-## 《海风来信》人物与镜头
+## 《眼底微光》人物与镜头
 
-[自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)从沈弦特写开始。标题页按 **K → 8**，空格走动或停下，Tab 换人，Q / E 环绕，F 变焦，Y 换表情，V 试台词，B 开关景深，Esc 回章节。自由镜头复用海边展场，独立于任务进度。按 **K → 7** 仍可[参加摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh)，空格选片，表情随选片存入进度，旧档缺少表情时采用自然表情。
+[自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)从沈弦特写开始。标题页按 **K → 8**，R 回眸微笑，G 切换沈弦的风衣与长裙，空格走动或停下，Tab 换人，Q / E 环绕，F 变焦，Y 换表情，V 试台词，B 开关景深，Esc 回章节。自由镜头复用海边展场，独立于任务进度。按 **K → 7** 仍可[参加摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh)，空格选片，表情随选片存入进度，旧档缺少表情时采用自然表情。
 
-- 林夏、沈弦和许棠的[头面模型](pipeline/features.py)融合了[真人面部扫描的局部曲面](pipeline/surface.py)。眼睑与口部独立活动，颈部单独蒙皮。沈弦重新绘制了合成美术参考，采用暖栗长直发和黑色立领外套。身体、服装和[发束](pipeline/locks.py)仍由工程生成。
+- 林夏、沈弦和许棠的[头面模型](pipeline/features.py)融合了[真人面部扫描的局部曲面](pipeline/surface.py)。眼睑与口部独立活动，颈部单独蒙皮。沈弦重新绘制了合成美术参考，采用暖栗长直发和黑色立领外套。两套造型共用[第七帧全身扫描](pipeline/BODY_SOURCES.md)的头颈轮廓。扫描长裙保留站姿，按空格会切回可行走的风衣。
+- [面捕时序](pipeline/FACE_SOURCES.md)和[笑容扫描](pipeline/SMILE_SOURCES.md)分别提供眼神与表情变化、嘴角与脸颊的立体位移。游戏根据视线补入转头动作。采样来源各异，未针对中文配音逐句录制面捕。
 - [步行动捕曲线](pipeline/WALK_SOURCES.md)驱动三人的起伏、摆臂与脚步。[路线](game/winter/promenade.gd)决定位置，[步态](game/winter/gait.gd)按速度和落脚位置调整姿势。转头、表情及对白由[角色控制脚本](game/winter/friend.gd)处理。林夏和赵原的 15 段口型曲线来自[配音分析](pipeline/articulation.py)，其余对白按文字和标点估计。
 - [相机与选片](game/winter/exhibit.gd)共用镜头控制。修改自由镜头后，要检查进出时的任务进度和邀请选择，并复测摄影展。素材来源与改编见[素材清单](ASSETS.md#冬季扩展篇)。
 
@@ -20,7 +21,7 @@
 
 让熟悉大连理工大学凌水校区的人，一进游戏就能认出主楼广场。玩家作为校园中的一名学生，在架空的丧尸入侵事件里寻找失联同伴。希望第一次就能玩到一个有结局的第一人称射击游戏，之后还能把体验版发给朋友。独立虚构作品，与学校、原模型作者没有隶属或背书关系。
 
-第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.10.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
+第一版先解决 Mac 本地游玩。公开版增加 Windows、Linux、浏览器入口、中文字体子集、四套广播和独立字幕。当前版本为 0.11.0，单人、离线桌面存档，网页版按场景联网取资源。尚无联机、用户账号、云同步或跨设备排行榜。
 
 ## 一局的节奏
 

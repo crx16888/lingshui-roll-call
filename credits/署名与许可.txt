@@ -64,3 +64,35 @@ https://www.ianxmason.com/100style/
 截取 Neutral_FW 向前行走的动作，重采样、闭环、混合、重定向并叠加脚部逆向运动学。
 两项素材许可 https://creativecommons.org/licenses/by/4.0/
 表情、风动与发声由程序驱动。人物与故事虚构，扫描和动作的作者、表演者不代表或代言本作。
+
+0.11.0 眼底微光
+真人全身扫描 Real Women modelling © Vaishakh I Kuppast (vaishak.i.kuppast)，CC BY 4.0。
+https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958
+经 Allen AI Objaverse 1.0 取得。截取第七帧，重建头颈轮廓、身体和长裙，修复与减面，调整颜色与活动连接。保留 0.10.0 的局部面部扫描与步行动作。许可 https://creativecommons.org/licenses/by/4.0/
+微笑与抬颊曲面源自 John Hable 的 Colin 扫描解算，CC0 1.0。经配准、采样和位移拟合。
+https://filmicworlds.com/blog/solving-face-scans-for-arkit/
+真人面捕源自 Alexandre Donciu-Julin 的 Live Link Face 表情记录，MIT。截取、归一化、量化、重定向并与游戏的视线和台词混合。
+https://github.com/alexdjulin/LiveLinkFace-CSV-Retarget-For-Motionbuilder
+来源、改编与许可详见 BODY_SOURCES.md、SMILE_SOURCES.md、FACE_SOURCES.md。人物与故事虚构，素材提供者不代表或代言本作。
+
+MIT License
+
+Copyright (c) 2021 Alexandre Donciu-Julin
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

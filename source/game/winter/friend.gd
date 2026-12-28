@@ -1,5 +1,6 @@
 extends Node3D
 var parts={}
+var acting=preload("res://winter/performance.gd").new()
 var gait=preload("res://winter/gait.gd").new()
 var speech=Vector2.ZERO
 var expression=0
@@ -88,6 +89,23 @@ func setup(models,id:int,sitting=false):
  blink_time+=fmod(phase*.683,2.18)
  tick(.1,position+Vector3(0,1.4,-1.))
  return self
+var fitted:MeshInstance3D
+var in_dress=false
+var wardrobe_layers={}
+func costume(models,show:bool):
+ if peer!=5 or in_dress==show:return
+ if show and not fitted:
+  var cloth=ShaderMaterial.new()
+  cloth.shader=preload("res://winter/silk.gdshader")
+  fitted=models.instantiate("winter_dress",self,cloth).robe
+  for key in parts:
+   if key not in ["face","trim","hair","locks","neck"]:
+    wardrobe_layers[key]=parts[key].layers
+ in_dress=show
+ fitted.visible=show
+ for key in wardrobe_layers:parts[key].layers=0 if show else wardrobe_layers[key]
+ physiognomy.set_shader_parameter("fitted",1. if show else 0.)
+
 func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  if frozen:return
  elapsed+=dt
@@ -120,14 +138,24 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
  parts.coat.rotation=Vector3(-.062 if seated else -.014+sway*.52+.013*mood,yaw*.24+.025*turn,sway*.59+slant+(.013*signum if posing else 0.))
  if parts.has("hem"):
   parts.hem.rotation=Vector3(.012+.018*wind*sin(t*1.9),-parts.coat.rotation.y*.55+.025*wind*sin(t*1.1),-parts.coat.rotation.z*.66+.017*sin(t*1.7)*wind)
+ if in_dress:
+  parts.coat.position=Vector3(0.,.927+breath*.0023,.018)
+  parts.coat.rotation=Vector3.ZERO
+  fitted.material_override.set_shader_parameter("pulse",breath)
  var f=parts.face
  var quiet=1.-smoothstep(.06,.86,speed)
  var tilt_goal=Vector2(tilt*.77+nod+breath*.012+.019,yaw*.69)
  if candid:
   tilt_goal+=quiet*Vector2(listening*.036-.012,.057*turn+dart.x*.266)
+ var captured=peer in [0,5,6]
+ if captured:
+  acting.advance(self,dt,speaking,speed)
+  if posing and acting.reaction>=.0:
+   tilt_goal+=Vector2(acting.gaze.y*.29,-acting.gaze.x*.58)
  var settling=1.-exp(-dt*7.84)
  head_motion=head_motion.lerp(tilt_goal,settling)
  var lean=.041*smile-.02+slant*.42+.017*sin(t*1.68+phase)+.022*listening*quiet
+ if posing and acting.reaction>=.0:lean+=acting.cheeks*.044
  f.rotation=f.rotation.lerp(Vector3(head_motion.x,head_motion.y,lean),1.-exp(-dt*14.2))
  var intent=Vector3(.07+.17*smile,.049*sin(t*.92+phase),.03)
  if speaking:intent=Vector3(.104+.19*smile+.07*inflection,(.47 if question else .07)+.31*brow_follow+.19*accent,.067)
@@ -138,10 +166,7 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
   intent+=Vector3(.117*listening,.133*turn,.036*(1.+listening))
  expression_value=expression_value.lerp(intent,1.-exp(-dt*(7.2 if speaking else 5.8)))
  var face_look=expression_value
- if peer==0:face_look.x-=.137 if not speaking else .04
- if peer==5:
-  face_look.x+=(.304 if not posing or expression==0 else .155) if not speaking else .076
-  face_look.y+=.201 if expression!=2 else .118
+ if captured:face_look=Vector3(acting.smile,acting.brows,acting.focus)
  # Asymmetric close, hold, then relax. Each actor has a different blink cycle.
  blink_clock+=dt
  var blink=smoothstep(.0,.068,blink_clock-blink_time)*(1.-smoothstep(.095,.218,blink_clock-blink_time))
@@ -165,24 +190,30 @@ func tick(dt:float,at:Vector3,speaking=false,speed=0.):
   eye_contact=lerpf(tracking,.94,1.-smoothstep(.24,1.04,absf(eye_aim.x)))
  var follow=eye_aim.clamp(Vector2(-.32,-.18),Vector2(.32,.18))*eye_contact
  if absf(eye_aim.x)>1.47 or q.length()>10.:follow=Vector2.ZERO
- if posing and expression==2:follow+=Vector2(.175,-.103)
+ if posing and expression==2 and not captured:follow+=Vector2(.175,-.103)
  var fixation_offset=dart*(.42 if posing and not candid else 1.)
- if candid and peer==5 and posing and expression==0:fixation_offset.y-=.017
+ if captured:
+  fixation_offset=acting.gaze+dart*.147
+  if acting.reaction>=.0:fixation_offset+=acting.gaze*.34
+ var convergence=clampf(.0308/maxf(.42,-local_eye.z),.0,.052)*eye_contact*(1.-smoothstep(.6,1.22,absf(eye_aim.x)))
+ acting.convergence=lerpf(acting.convergence,convergence,1.-exp(-dt*18.))
  var aim=(follow+fixation_offset).clamp(Vector2(-.347,-.211),Vector2(.347,.192))
  gaze=gaze.lerp(aim,1.-exp(-dt*27.))
  var mouth=speech.x*.81 if speaking else .535+.056*smile if posing and expression==3 else .0
- if peer==5 and not speaking and (not posing or expression==0):
-  mouth=.014+.169*smoothstep(.18,.93,breath)+.014*sin(t*3.37)
-  if candid:mouth*=smoothstep(-.625,.18,turn+.33)
- elif candid and not speaking and posing and expression==0:
-  mouth=.119*smoothstep(.62,.936,listening)
+ if captured:
+  blink=acting.blink
+  mouth=acting.mouth
+ physiognomy.set_shader_parameter("cheeks",acting.cheeks if captured else clampf((face_look.x-.08)*.88,.0,.87))
+ physiognomy.set_shader_parameter("convergence",acting.convergence)
+ physiognomy.set_shader_parameter("lid_split",acting.split)
+ physiognomy.set_shader_parameter("lip_shape",acting.lip_shape)
  lips=lerpf(lips,mouth,1.-exp(-dt*31.))
  lip_curve=lerpf(lip_curve,speech.y if speaking else .0,1.-exp(-dt*22.))
  physiognomy.set_shader_parameter("blink",0. if posing and not candid else blink)
  physiognomy.set_shader_parameter("glance",gaze)
  physiognomy.set_shader_parameter("detail",1. if peer in [0,5,6] else .91)
  physiognomy.set_shader_parameter("breath",lips)
- physiognomy.set_shader_parameter("asymmetry",(.61*sin(phase)+.39*listening)*quiet)
+ physiognomy.set_shader_parameter("asymmetry",acting.side*quiet if captured else (.61*sin(phase)+.39*listening)*quiet)
  physiognomy.set_shader_parameter("smile",face_look.x)
  physiognomy.set_shader_parameter("brow",face_look.y)
  physiognomy.set_shader_parameter("focus",face_look.z)

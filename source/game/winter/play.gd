@@ -249,7 +249,7 @@ func hub():
 func portrait_studio():
  # Preview mode has no checkpoint, dialogue or ending writes.
  slot=12;shorts=true;lvl=7;idx=0;key="preview"
- title="海风来信";steps=S.SHORT[7]
+ title="眼底微光";steps=S.SHORT[7]
  mount(false)
  intro=.0;fade=.0;flash=.0;duration=.0;count=.0
  stroll.clear()

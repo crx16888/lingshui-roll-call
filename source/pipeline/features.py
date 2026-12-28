@@ -148,6 +148,9 @@ def head(idx):
   lift-=1.05*(1.-np.clip(cs,0,1))*exp(-((y+100.)/11.)**2)
   lift+=3.29*exp(-((y+103.)/19.)**2)
  else:lift+=exp(-((y+106.)/7.)**2)*1.44
+ if idx==5:
+  from cranial import skull
+  x,z=skull(x,y,z,cs)
  pos=np.stack([x,y+lift,z],-1)
  regions=[(-52,-9,-10,22,-1),(9,52,-10,22,1),(-36,36,-81,-45,0)]
  omit=np.zeros((len(y)-1,len(y[0])-1),bool)
@@ -354,6 +357,9 @@ def cervical(idx):
  # the mandible and fade the extension along each side of the throat.
  z-=front**2.8*line([0.,0.,0.,.36,3.15,14.,16.,7.,.0])
  z+=.29*front*exp(-((y-516+.002*x*x)/1.7)**2)
+ if idx==5:
+  from cranial import throat
+  x,z=throat(x,y,z)
  occlusion=line([.345,.425,.556,.685,.636,.544,.434,.39,.28])
  occlusion+=.13*front-.085*front**3+.042*muscle
  patch(h,np.stack([x,y,z],-1),pack(occlusion,front,250),flip=True)

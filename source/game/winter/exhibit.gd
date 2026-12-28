@@ -49,6 +49,7 @@ func preview(w):
  w.pair=false;w.solo=true;w.lens=2;w.taken=true
  w.panel("album")
  compose(w)
+ w.actors.shen.acting.replay()
 func leave():
  reading="";read_time=.0
  captions.clear();blurred=false
@@ -222,6 +223,8 @@ func tick(w,dt):
 func handle(w,k):
  if k==KEY_Q or k==KEY_E:
   target=clampf(target+(.134 if k==KEY_E else -.134),-1.19 if final else -3.14,1.19 if final else 3.14)
+ elif k==KEY_R and studio:action(w,"replay")
+ elif k==KEY_G and studio and selected==1:action(w,"gown")
  elif k==KEY_V and studio:action(w,"perform")
  elif k==KEY_B:action(w,"focus")
  elif k==KEY_F:action(w,"lens")
@@ -235,7 +238,20 @@ func handle(w,k):
  return true
 func action(w,id):
  if pending or w.g.gallery.writing:return
+ var actor=w.actors[PEOPLE[selected]]
+ if studio and id in ["walk","model","feeling","perform","stance"]:actor.acting.reset()
+ if studio and id in ["walk","model","stance"]:actor.costume(w.g.models,false)
  match id:
+  "replay":
+   if not studio:return
+   if reading!="":perform(w)
+   step_time=-1.;speed=.0;gesture=0;expression=0
+   actor.acting.replay()
+  "gown":
+   if not studio or selected!=1:return
+   step_time=-1.;speed=.0;gesture=0
+   actor.costume(w.g.models,not actor.in_dress)
+   w.lens=0 if actor.in_dress else 2
   "perform":perform(w);return
   "focus":focus=not focus
   "walk":
@@ -304,7 +320,7 @@ func proof(h,w,u):
  h.word("关闭游戏后只保留选片记录。拍摄时按 J，可以单独保存照片。",87,581,19,u.MUTED)
 func hud(h,w,u):
  u.frame(h,42,40,1516,822,28.)
- h.word(("海风来信    /    人物近景" if studio else "最后一张" if final else "第 %02d 幅   /   "%(selected+1)+TITLE[selected]),78,88,24,u.WHITE,h.bold,0,4)
+ h.word(("眼底微光    /    人物近景" if studio else "最后一张" if final else "第 %02d 幅   /   "%(selected+1)+TITLE[selected]),78,88,24,u.WHITE,h.bold,0,4)
  h.word("Q / E  环绕     C  回正     F  焦距     T  姿势     Y  表情     B  景深     J  存照片",1516,88,18,u.WHITE,h.bold,2,4)
  h.word("全员" if mode==2 else NAMES[selected]+"    /    "+ROLE[selected],78,739,20,u.WHITE,h.bold,0,4)
  var opts=[["save","保存 PNG"],["lens","镜头  /  "+["全身","中景","特写"][w.lens]],["stance","姿势  /  "+["自然","抬手","迎风"][gesture]],["center","机位回正"]]
@@ -315,9 +331,13 @@ func hud(h,w,u):
  if studio:
   if reading!="":
    h.word(reading,800,672,27,u.WHITE,h.bold,1,5)
-  h.word("V  台词      Tab  换人      空格  走动或停下      Esc  回到章节",1516,739,18,u.WHITE,h.bold,2,4)
-  opts[4]=["model","换人  /  "+NAMES[(selected+1)%3]]
-  opts.append(["perform","结束台词" if reading!="" else "台词  /  "+("原声" if selected==0 else "口型")])
+  h.word(("G  风衣或长裙      " if selected==1 else "")+"R  回眸      V  台词      Tab  换人      空格  走动      Esc  章节",1516,739,18,u.WHITE,h.bold,2,4)
+  opts[1]=["lens",["全身","中景","特写"][w.lens]+"  /  F"]
+  opts[2]=["gown","换风衣" if w.actors.shen.in_dress else "换长裙"] if selected==1 else ["stance","换姿势"]
+  opts[3]=["feeling",FACES[expression]+"  /  Y"]
+  opts[4]=["model","换"+NAMES[(selected+1)%3]]
+  opts.append(["replay","回眸  /  R"])
+  opts.append(["perform","结束台词" if reading!="" else "听原声" if selected==0 else "读台词"])
   opts.append(["walk","走一段" if step_time<0. else "停下"])
  else:opts.append(["print","完成番外" if final else "选入摄影展"])
  var gap=1434./opts.size()

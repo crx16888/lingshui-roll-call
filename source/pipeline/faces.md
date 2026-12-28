@@ -1,4 +1,4 @@
-# 海风来信 · 人物制作
+# 0.11.0 眼底微光 · 人物制作
 
 ## 面部几何与许可
 
@@ -6,8 +6,15 @@
 
 - 在扫描坐标上依次绕固定 X、Y、Z 轴旋转 11°、5°、1.15°，正交投射前表面。剔除头套、背面和扫描边缘。以眼线、鼻尖、鼻底、唇缝与颏点做分段三次插值，降噪、校正不对称、调整鼻宽和下颌曲率。截取结果为 `surface.npz`，X 从 −66 到 66 毫米，Y 从 −101 到 56 毫米，每格 0.25 毫米。数值表示朝前深度，单位 0.01 毫米，0 表示裁边。
 - `surface.py` 用三种不同权重把局部深度投到自制头部网格上。原始扫描闭眼，眼球、眼睑、嘴部、口腔和耳廓由 `features.py` 单独构建。眼眶和唇周的软组织曲面向周围皮肤过渡。肤色和眉眼参考为下列合成图，不含扫描对象的照片。沈弦另做了颏宽、唇形、眉眼和发际线适配。
-- `portrait.gdshader` 在局部坐标驱动眼球、眼轮匝肌区域、眉弓、颊部、嘴唇和下颌。颈部按高度在衣领与颅底间逐步接手旋转。头发按曲线生成，发尾会跟随头部、肩膀、风向和步态。表情没有用真人面捕。
+- `portrait.gdshader` 在局部坐标驱动眼球、眼轮匝肌区域、眉弓、颊部、嘴唇和下颌。颈部按高度在衣领与颅底间逐步接手旋转。头发按曲线生成，发尾会跟随头部、肩膀、风向和步态。
 - 林夏与赵原沿用 15 条对白的声音包络，字幕段落按字数与标点估计口型。步行动捕的原作、改动和复现方法见 [WALK_SOURCES.md](WALK_SOURCES.md)。
+
+## 沈弦的轮廓与表情
+
+[全身扫描](BODY_SOURCES.md)取自 Vaishakh I Kuppast 用 40 台 RGB-D 相机采集的第七帧。风衣与长裙共用的头颈轮廓存于 `cranial.npz`，眉眼和鼻唇仍融合上文的局部曲面。长裙与身体合计 122,000 个三角面，仅在自由镜头中展示。站姿上叠加呼吸和裙摆起伏，行走会切回已绑定的风衣。
+
+- [Live Link Face 曲线](FACE_SOURCES.md)来自 Alexandre Donciu-Julin 的两份 MIT 样本。七个片段共 734 个采样，每秒 30 帧，每帧 17 个值。`performance.gd` 调整视线、左右眼睑和嘴角的时序。原始记录没有头部转动变化，游戏按视线补入转头。
+- [Filmic Worlds 笑容扫描](SMILE_SOURCES.md)提供嘴角和抬颊的立体形变。John Hable 解算的四组左右位移经对齐与拟合后，由 `scan_grin.gdshaderinc` 按实时权重混合。全身、五官、笑容和动作取自不同素材，未按游戏中文台词定制面捕。
 
 ## 离线重建
 
@@ -19,7 +26,7 @@ Create one square neutral diffuse reference headshot for a very high-fidelity 3D
 
 ## [沈弦](../game/winter/shen.png)
 
-本次用内置 ImageGen 参照所给造型图重绘面部材质，替换旧版沈弦。下面是本次用于生成合成参考的完整描述。
+沿用 0.10 中用 ImageGen 参照造型图重绘的面部材质。以下为当时生成合成参考的描述。
 
 Game asset, single perfectly square texture. The adult woman in the provided reference is our target. Extract and redraw her FACE with highest possible identity fidelity without any dirt, injury or hair occlusion, aligned into a strictly orthographic front-facing neutral game albedo portrait for UV projection on a 3D mesh. Keep the elegant youthful 25 year old East Asian CGI heroine's exact slender long V-line jaw and narrow softly pointed chin, fine straight slim nose, subtly high cheekbones, calm slightly stern expression, thin dark brown softly arched eyebrows, deep-set expressive narrow long almond dark brown eyes with smoky brown eyeliner tapered up at the outer corners, natural defined lashes. Small soft sculpted rose-peach lips in relaxed closed position, absolutely no smile or dimples. Beautiful, naturalistic skin of fine pore detail, fair ivory peach complexion. Preserve the film character's specific facial proportions and style as much as possible, ultra high-end realistic CGI, subtle pigmentation variation. No cuts, no mud or stains. Absolutely straight-on symmetric pose looking into the lens. Both eyes open, same height. Even shadowless neutral diffuse light, very flat softbox, no cast shadows, no rim lighting. Square ultra close crop from high bare forehead to just below the chin. Full visible chin, both ears visible, head fills frame. Hair pulled completely away from face, tucked behind ears, no bangs. No lettering, no accessories, no scene or clothing visible. Solid neutral peach backdrop.
 
@@ -29,4 +36,4 @@ Create one square neutral diffuse reference headshot for a very high-fidelity 3D
 
 ## 其他人物与说话测试
 
-`others.py` 为赵原、小舟、玩家和售卖员保留原图集，分别校准脸型、眼睑、口腔、耳廓、发帽与颈部。这四人没有套用扫描数据。三位女主可在标题页按 K 再按 8，按 V 测试台词。林夏播放现有录音，沈弦与许棠由文本驱动，未新增配音或面捕。
+`others.py` 为赵原、小舟、玩家和售卖员保留原图集，分别校准脸型、眼睑、口腔、耳廓、发帽与颈部。这四人没有使用上述全身或正脸扫描建模。三位女主可在标题页按 K 再按 8，按 V 测试台词。林夏播放现有录音，沈弦与许棠由文本驱动，未新增配音。

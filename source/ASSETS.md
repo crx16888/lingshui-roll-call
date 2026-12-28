@@ -1,19 +1,22 @@
 # 校园与素材清单
 
-《凌水·晚点名》0.10.0 是以既有校园模型为基础的游戏试玩版。以下清单对应可运行工程。上游素材的完整署名见 [制作与来源](licenses/署名与许可.txt)，公开版已对具名校徽、题字等网格做筛选。上游第三方标识不归入模型许可。
+《凌水·晚点名》0.11.0 是以既有校园模型为基础的游戏试玩版。以下清单对应可运行工程。上游素材的完整署名见 [制作与来源](licenses/署名与许可.txt)，公开版已对具名校徽、题字等网格做筛选。上游第三方标识不归入模型许可。
 
 ## 冬季扩展篇
 
-冬季篇为七位虚构角色制作了八套模型，其中林夏在一馆有独立坐姿版本。三位女主均为虚构成年人。下列两份外部素材采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)，再发行时请保留作者、原作链接、许可和改编说明。
+冬季篇有七位虚构角色，其中三位女主均为成年人。林夏在一馆有独立坐姿，沈弦在自由镜头另有长裙造型。下表前三项采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。再发行时请保留作者、原作链接、许可和改编说明，以及面捕曲线的 MIT 许可原文。
 
 | 原作及作者 | 在游戏中的用途与改编 |
 | --- | --- |
-| [Human face](https://sketchfab.com/3d-models/human-face-40295e89efc84e76aed673bb57bad1e4) · thunk3d.scanner | 经 [Allen AI Objaverse 1.0](https://huggingface.co/datasets/allenai/objaverse) 取得真人面部扫描。配准、截取正脸局部、平滑并重塑后，将深度样本保存在 [surface.npz](pipeline/surface.npz)。[surface.py](pipeline/surface.py) 将样本与三位女主各自的头部网格融合，保留独立的眼睑与口部。颈部另行建模和蒙皮。扫描范围仅限面部 |
+| [Human face](https://sketchfab.com/3d-models/human-face-40295e89efc84e76aed673bb57bad1e4) · thunk3d.scanner | 经 [Allen AI Objaverse 1.0](https://huggingface.co/datasets/allenai/objaverse) 取得真人面部扫描。配准、截取正脸局部、平滑并重塑后，将深度样本保存在 [surface.npz](pipeline/surface.npz)。[surface.py](pipeline/surface.py) 将样本与三位女主各自的头部网格融合，保留独立的眼睑与口部。这份扫描仅用于面部 |
+| [Real Women modelling](https://sketchfab.com/3d-models/real-women-modelling-98a9dc4ab2b742dfa94529b3c2ab6958) · Vaishakh I Kuppast | 从 40 台 RGB-D 相机拍摄的全身扫描取第七帧，提取沈弦两套造型共用的头颈轮廓。另重建长裙与身体，修补、减面并重新着色。详见[全身扫描](pipeline/BODY_SOURCES.md) |
 | [The 100STYLE Dataset](https://www.ianxmason.com/100style/) · Ian Mason | 从同一名表演者的自然前行记录 `Neutral_FW.bvh` 选取片段，对齐落脚时刻，混合并重定向至三位角色。运行时从 [walk_samples.gd](game/winter/walk_samples.gd) 读取步态曲线，按实际速度和支撑脚修正。详见[动捕来源和复现方法](pipeline/WALK_SOURCES.md) |
+| [Live Link Face 样本](pipeline/FACE_SOURCES.md) · Alexandre Donciu-Julin · MIT | 从两份 CSV 提取七段表情曲线，按每秒 30 帧重采样。保留 734 组眼睑、视线、嘴角等数据，不使用原角色、音轨或图像 |
+| [Filmic Worlds 表情扫描](pipeline/SMILE_SOURCES.md) · John Hable · CC0 1.0 | Colin Zargarpour 担任扫描模特。提取左右嘴角与抬颊位移，拟合为两组三维形变系数。游戏不含原头模或贴图 |
 
-[角色烘焙脚本](pipeline/winter_friends.py)组合头面、发束、衣物与关节。角色肤色与五官细节使用合成美术参考。沈弦的面部参考按新造型重绘，人物改为暖栗色长直发、黑色立领外套、腰带和长靴。身体及服装均在工程中建模。可查阅[面部制作记录](pipeline/faces.md)与[初版人物参考](pipeline/portrait-prompt.md)。
+[角色烘焙脚本](pipeline/winter_friends.py)组合头面、发束、衣物与关节。角色肤色与五官细节使用合成美术参考。沈弦的面部参考按新造型重绘，人物改为暖栗色长直发、黑色立领外套、腰带和长靴。风衣造型由工程建模，长裙仅在自由镜头中展示，保留原站姿并叠加呼吸与裙摆摆动。全身、五官和表情来自不同来源，未为中文配音定制面捕。可查阅[面部制作记录](pipeline/faces.md)与[初版人物参考](pipeline/portrait-prompt.md)。
 
-八处冬季场景均由 Godot 实时渲染，《海风来信》自由镜头复用摄影展的海滨栈道。`held_items.py` 生成七种手持道具。`hall.lsc` 使用上游一馆外观和主楼局部。街角橱窗中的三张全景取自原作，`shopfront.webp` 由白天相馆机位渲染。商铺、题卡、设备与剧情均含虚构设计。详见[冬季篇交接](WINTER.md)、[实景取材](PLACES.md)和[街道数据署名](licenses/署名与许可.txt)。
+八处冬季场景均由 Godot 实时渲染，《眼底微光》自由镜头复用摄影展的海滨栈道。`held_items.py` 生成七种手持道具。`hall.lsc` 使用上游一馆外观和主楼局部。街角橱窗中的三张全景取自原作，`shopfront.webp` 由白天相馆机位渲染。商铺、题卡、设备与剧情均含虚构设计。详见[冬季篇交接](WINTER.md)、[实景取材](PLACES.md)和[街道数据署名](licenses/署名与许可.txt)。
 
 ## 校园的两种呈现
 

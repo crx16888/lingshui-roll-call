@@ -1,6 +1,6 @@
 # 《考完见》开发交接
 
-**0.10.0 · 海风来信**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.10.0/GodotProject-0.10.0.zip)
+**0.11.0 · 眼底微光**　[沈弦自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)　·　[直达摄影展](https://crx16888.github.io/lingshui-roll-call/play/?winter=7&voice=zh) ·　[去星海湾](https://crx16888.github.io/lingshui-roll-call/play/?winter=6&voice=zh)　·　[取景笔记](PLACES.md)　·　[从一馆开始](https://crx16888.github.io/lingshui-roll-call/play/?winter=1&voice=zh)　·　[16 页初版设计稿](https://github.com/crx16888/lingshui-roll-call/blob/main/design/Winter-brief.pdf)　·　[可编辑工程](https://github.com/crx16888/lingshui-roll-call/releases/download/v0.11.0/GodotProject-0.11.0.zip)
 
 初版设计稿保留立项时的玩法设想、目标时长、取材链接和验收标准。本页记录实际做出的内容。原作的四章、末班车、最后一圈、战斗模式和校园漫游都在同一工程里。
 
@@ -20,13 +20,15 @@
 
 可在选章页直接玩六个日常短篇。「窗边那一页」改题卡，「趁脆分一半」带早餐，「棋留一手」下棋和画画，「两个人的街」重游街角，「闭上眼听」剪声音明信片，「明年秋天」沿一小段银杏路走回合照。五个主线场景共有 15 张随手记，靠近金色光点按 R 阅读，暂停页可重读。
 
-## 《海风来信》自由镜头
+## 《眼底微光》自由镜头
 
 标题页按 **K → 8**，直接从沈弦的海边特写开始。也可[在网页打开](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。这里可以反复试镜，不写入任务进度、选片或邀请结果。要参加摄影展，请按 **Esc** 回到章节页，再按 **7**。
 
 | 自由镜头按键 | 效果 |
 | --- | --- |
-| 空格 | 切到全身，沿栈道走一段后自然停步。再按一次可提前停下 |
+| R | 回眸微笑。再按一次从头播放，按 V 可切到台词 |
+| G | 仅沈弦可用。切到长裙时显示全身，换回风衣时回到特写 |
+| 空格 | 沈弦自动换回风衣。切到全身，沿栈道走一段后自然停步。再按一次可提前停下 |
 | Tab | 在沈弦、许棠、林夏之间换人 |
 | Q / E、C | 按住环绕人物，按 C 回正 |
 | F、B | F 在全身、中景和特写之间变焦。B 开关景深，需选「均衡」或「精细」画质 |
@@ -36,9 +38,11 @@
 
 沈弦改为暖栗色侧分长直发，配黑色立领外套、腰带和长靴。林夏保留黑长直，许棠的茶棕短发一侧收在耳后。转头、抬手和海风会带动发束，发丝高光随光线移动。
 
-三位成年角色的面部以同一份真人面部扫描的局部曲面为基础，分别调整五官和轮廓。眼睑、口部可独立活动，颈部单独蒙皮，转头时从肩线向上逐渐跟随。身体和衣物由工程建模。沿任务路线行走时，三人使用重定向的真人步行动捕，程序按速度和落脚位置修正步态。脚底仍以当前位置的地面为准，未逐级采样台阶。
+三位成年角色的面部以同一份真人面部扫描的局部曲面为基础，分别调整五官和轮廓。眼睑、口部可独立活动，颈部单独蒙皮，转头时从肩线向上逐渐跟随。沈弦两套造型的头颈轮廓取自同一帧[全身扫描](pipeline/BODY_SOURCES.md)。长裙只在自由镜头中保留扫描站姿，带轻微呼吸和裙摆摆动。换姿势、换人或行走时恢复风衣。
 
-林夏和赵原的 15 段录音按声音强弱和频段估计开口与圆唇。无配音的对白按文字和标点驱动口型。详见[人物素材与改编](ASSETS.md#冬季扩展篇)、[面部建模](pipeline/faces.md)和[步行动捕](pipeline/WALK_SOURCES.md)。
+沿任务路线行走时，三人使用重定向的真人步行动捕，程序按速度和落脚位置修正步态。脚底仍以当前位置的地面为准，未逐级采样台阶。
+
+[真人面捕](pipeline/FACE_SOURCES.md)提供视线、眨眼和表情变化的时间曲线，嘴角和脸颊形变另取自[笑容扫描](pipeline/SMILE_SOURCES.md)。这些记录来自不同的表演者，未按游戏台词逐句采集。林夏和赵原的 15 段录音按声音强弱和频段估计开口与圆唇。无配音的对白按文字和标点驱动口型。详见[人物素材与改编](ASSETS.md#冬季扩展篇)、[面部建模](pipeline/faces.md)和[步行动捕](pipeline/WALK_SOURCES.md)。
 
 ## 摄影展番外《风从海上来》
 
@@ -80,6 +84,9 @@
 | game/winter/gallery.gd、gallery_*.gdshader、exhibit.gd、focus.gdshader | 海滨展场、邀请分支、选片册、自由镜头和景深 |
 | game/winter/sea.gd、sea_*.gdshader | 海面、桥梁、渡船、飞鸟与滨海步道 |
 | pipeline/surface.npz、surface.py、features.py、portrait.py | 扫描曲面融合、头面与颈部几何、五官和配饰 |
+| pipeline/bake_cranial.py、cranial.npz、scan_outfit.py、game/winter/silk.gdshader | 沈弦的头颈轮廓、长裙与呼吸 |
+| pipeline/bake_face.py、game/winter/face_samples.gd、performance.gd | 表情和眼神采样、回眸时序、说话与动作衔接 |
+| pipeline/bake_grin.py、game/winter/scan_grin.gdshaderinc | 微笑、抬颊的三维位移 |
 | pipeline/locks.py、winter_clothes.py、fashion.py | 发束、衣物与关节 |
 | game/winter/portrait.gdshader、strand.gdshader、outerwear.gdshader | 眼睑与嘴部、颈部变形、发丝高光、衣摆和鞋靴 |
 | pipeline/bake_walk.py、game/winter/walk_samples.gd、gait.gd、promenade.gd | 动捕曲线、步态与同行路线 |
@@ -92,7 +99,7 @@
 | friend.gd、hold.gd、puzzles.gd、keepsakes.gd | 人物关节、手持物、三套小游戏、可收集手记 |
 | radio.gd、lines.json、mix/ | 普通话片段、字幕、风声、钢琴与物件音效 |
 | game/code/game.gd、hud.gd、photograph.gd、sound.gd | 原游戏入口、界面转交、留影、混音 |
-| pipeline/hall_bake.py、winter_friends.py、held_items.py | 烘焙一馆外观，生成七位人物、八套模型和七组手持物。工程已带生成后的资源，无须重跑 |
+| pipeline/hall_bake.py、winter_friends.py、held_items.py | 烘焙一馆外观，生成七位人物的基础造型和七组手持物。工程已带生成后的资源，无须重跑 |
 
 新增地点时先定义站位、朝向、室内遮雪区与角色可达范围，再用正常步行和辅助引路各走一遍。室内使用平面碰撞和 0.25 米格点。西门外按路段给出路线，商铺不是全开放。节点坐标是局部游戏坐标，不可用于现实导航。桌面和网页版都要重新生成字体子集，否则新中文字可能缺字。
 

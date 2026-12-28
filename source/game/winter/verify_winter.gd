@@ -257,7 +257,27 @@ func prepare(game):
  var a=w.actors.shen
  var at=a.position
  expect(a.parts.has("neck") and a.parts.neck.material_override==a.physiognomy,"cervical skin")
+ press(KEY_R)
+ var act_peak=Vector4.ZERO
+ var motion=0.
+ var clips={}
+ for i in 197:
+  w.frame(1./30.)
+  clips[a.acting.clip]=true
+  act_peak=act_peak.max(Vector4(a.acting.smile,a.acting.cheeks,a.lips,a.acting.blink))
+  motion=maxf(motion,a.acting.gaze.length())
+ expect(clips.has("smile") and clips.has("laugh") and a.acting.reaction<.0,"capture transitions and completion")
+ expect(act_peak.x>.72 and act_peak.y>.52 and act_peak.z>.36,"coordinated grin, cheek and jaw")
+ expect(act_peak.w>.9 and motion>.095 and a.acting.convergence>.01,"captured blink, shift and convergence")
+ expect(a.lips<.08 and a.acting.smile<.38,"release smile")
+ press(KEY_G);w.frame(.1)
+ expect(a.in_dress and a.fitted.visible and a.parts.coat.layers==0 and a.parts.face.layers!=0 and w.lens==0,"scanned costume with portrait")
+ press(KEY_R);w.frame(.3)
+ expect(a.acting.reaction>.2 and a.in_dress,"capture on fitted body")
+ press(KEY_G);w.frame(.075)
+ expect(not a.in_dress and not a.fitted.visible and a.parts.coat.layers!=0 and w.lens==2,"restore coat and close-up")
  press(KEY_V)
+ expect(a.acting.reaction<.0,"line interrupts timed take")
  var peak=.0
  for tick in 26:
   w.frame(1./60.)
@@ -267,7 +287,8 @@ func prepare(game):
  expect(w.exhibit.reading=="" and w.radio.subtitle("风",.071).y>.35 and w.radio.subtitle("。",.047)==Vector2.ZERO,"pause and rounded lip")
  press(KEY_E);press(KEY_Y);press(KEY_B);w.frame(.14)
  expect(not w.exhibit.focus and w.exhibit.expression==1,"rack focus and expression")
- press(KEY_B);press(KEY_SPACE)
+ press(KEY_B);press(KEY_G);press(KEY_SPACE)
+ expect(not a.in_dress and w.exhibit.step_time>=.0,"walking restores the rigged outfit")
  var steps_made=0
  for j in 168:
   w.frame(1./30.)

@@ -1,4 +1,4 @@
-# 0.10.0 《海风来信》冬季回归测试
+# 0.11.0 《眼底微光》冬季回归测试
 
 在 macOS 或 Linux 上安装 Godot 4.8 和 Python 3。从含有 `game/` 与 `verification/` 的工程目录执行下列命令。使用仓库源码时，先按[开发说明](../README.md)还原地图。首次运行会导入项目资源。
 
@@ -22,6 +22,16 @@ python3 verification/winter_qa.py --godot "$GODOT_BIN" --import
 godot --headless --path game --quit-after 2500 -- --winter-checks
 ```
 
-日志应含 `RESULT WINTER checks=175 failed=0`。其中 9 项检查自由镜头，包括沈弦特写、独立颈部材质、表情和景深状态、步行与停步、换人和变焦、台词口型、台词中断、换人复位、退出后任务进度与选择不变。其余检查包含四段战斗、交替落脚、摄影展选片表情恢复、旧档兼容和语音分析数据。
+日志应含 `RESULT WINTER checks=184 failed=0`。原有 175 项包括战斗、落脚、选片与表情恢复、旧档兼容和自由镜头退出后进度不变。本版在 [verify_winter.gd](../game/winter/verify_winter.gd) 新增以下 9 项。
 
-图形复核时，标题页按 **K → 8** 或打开[自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。按空格走动或停下，Tab 换人，Q / E 环绕，Y 换表情，V 试台词，F 变焦，B 对比景深。景深在「流畅」画质下关闭。Esc 回到章节页，按 **7** 确认摄影展仍能继续任务，空格仍用于选片。
+1. 按 R 后依次出现 `smile` 与 `laugh`，回眸结束。
+2. 微笑、抬颊和下颌张开均达到预期幅度。
+3. 眨眼、视线移动与双眼会聚均生效。
+4. 笑容收回，嘴唇闭合。
+5. 按 G 换上长裙，风衣隐藏、脸部可见，镜头切到全身。
+6. 长裙状态下按 R 仍能播放回眸。
+7. 再按 G 隐藏长裙，恢复风衣与特写。
+8. 按 V 试台词时中断回眸。
+9. 长裙状态按空格恢复可行走的风衣并起步。
+
+图形复核时，标题页按 **K → 8** 或打开[自由镜头](https://crx16888.github.io/lingshui-roll-call/play/?winter=8&voice=zh)。按 R 看回眸微笑，按 G 换长裙后再按 R。按 V 试台词，按空格切回风衣走动或停下，Tab 换人，Q / E 环绕，Y 换表情，F 变焦，B 对比景深。景深在「流畅」画质下关闭。Esc 回到章节页，按 **7** 确认摄影展仍能继续任务，空格仍用于选片。
